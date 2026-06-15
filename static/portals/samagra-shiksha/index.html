@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samagra Shiksha Telangana | Official Portal</title>
+    <meta name="description" content="Official Samagra Shiksha portal of Telangana. Providing quality education, tracking student attendance, managing school infrastructure and teacher portals.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#005bb5',
+                            orange: '#ff7a00',
+                            green: '#00a35c',
+                            yellow: '#ffc107',
+                            light: '#f0f8ff',
+                            dark: '#1e293b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base and Utility Classes */
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        .glass-dark {
+            background: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Abstract Blobs for Background */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: moveBlob 15s infinite alternate ease-in-out;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 40vw; height: 40vw; background: #ff7a00; animation-delay: 0s; }
+        .blob-2 { top: 40%; right: -10%; width: 35vw; height: 35vw; background: #005bb5; animation-delay: -5s; }
+        .blob-3 { bottom: -10%; left: 20%; width: 30vw; height: 30vw; background: #00a35c; animation-delay: -10s; }
+
+        @keyframes moveBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 50px) scale(1.1); }
+            100% { transform: translate(-50px, -20px) scale(0.9); }
+        }
+
+        /* Micro-animations */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .hover-lift:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.1), 0 15px 15px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Hero Background */
+        .hero-bg {
+            background-image: 
+                linear-gradient(135deg, rgba(0, 91, 181, 0.85) 0%, rgba(0, 163, 92, 0.85) 100%), 
+                url('https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        /* Decorative Patterns */
+        .pattern-dots {
+            background-image: radial-gradient(rgba(0, 0, 0, 0.1) 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+
+        /* Marquee */
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+        }
+        .marquee-content {
+            display: inline-flex;
+            animation: scroll 30s linear infinite;
+        }
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Gradient Text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(90deg, #ff7a00, #ffc107);
+        }
+    </style>
+</head>
+<body class="relative text-slate-800">
+
+    <!-- Background Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Header Navigation -->
+    <header class="fixed w-full top-0 z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Seal_of_Telangana.svg" alt="Telangana Logo" class="h-12 w-12 drop-shadow-md">
+                    <div class="flex flex-col">
+                        <span class="font-bold text-xl leading-tight text-brand-blue tracking-wide">Samagra Shiksha</span>
+                        <span class="text-sm font-semibold text-brand-orange">Government of Telangana</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="font-medium text-slate-700 hover:text-brand-blue transition-colors">Home</a>
+                    <a href="#" class="font-medium text-slate-700 hover:text-brand-blue transition-colors">About Us</a>
+                    <a href="#" class="font-medium text-slate-700 hover:text-brand-blue transition-colors">Services</a>
+                    <a href="#" class="font-medium text-slate-700 hover:text-brand-blue transition-colors">Schemes</a>
+                    <a href="#" class="font-medium text-slate-700 hover:text-brand-blue transition-colors">Circulars</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-sm font-medium text-slate-600 hover:text-brand-blue transition-colors">
+                        A- | A | A+
+                    </button>
+                    <div class="h-6 w-px bg-slate-300"></div>
+                    <button class="text-sm font-medium text-slate-600 hover:text-brand-blue transition-colors">
+                        English / తెలుగు
+                    </button>
+                    <a href="#" class="ml-4 px-6 py-2.5 bg-brand-blue text-white font-medium rounded-full hover:bg-blue-700 hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        <i class="fas fa-user-circle mr-2"></i>Login
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-700 hover:text-brand-blue">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- News Ticker -->
+    <div class="mt-20 bg-brand-dark text-white py-2 shadow-md relative z-40">
+        <div class="max-w-7xl mx-auto flex items-center px-4">
+            <div class="font-bold text-sm bg-brand-orange px-3 py-1 rounded mr-4 shrink-0 uppercase tracking-wider">Updates</div>
+            <div class="marquee-wrapper w-full">
+                <div class="marquee-content text-sm space-x-12">
+                    <span><i class="fas fa-bell text-brand-yellow mr-2"></i>New guidelines released for Kasturba Gandhi Balika Vidyalayas admissions 2026-27.</span>
+                    <span><i class="fas fa-bell text-brand-yellow mr-2"></i>Teacher Transfer counseling schedule updated. Check circulars section.</span>
+                    <span><i class="fas fa-bell text-brand-yellow mr-2"></i>U-DISE+ data entry portal is now open for all public and private schools.</span>
+                    <!-- Duplicate for seamless scroll -->
+                    <span><i class="fas fa-bell text-brand-yellow mr-2"></i>New guidelines released for Kasturba Gandhi Balika Vidyalayas admissions 2026-27.</span>
+                    <span><i class="fas fa-bell text-brand-yellow mr-2"></i>Teacher Transfer counseling schedule updated. Check circulars section.</span>
+                    <span><i class="fas fa-bell text-brand-yellow mr-2"></i>U-DISE+ data entry portal is now open for all public and private schools.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-bg py-24 lg:py-32 relative z-10 clip-bottom">
+        <div class="absolute inset-0 pattern-dots opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+            <div class="max-w-3xl text-white">
+                <div class="inline-block px-4 py-1.5 rounded-full glass mb-6 text-sm font-semibold tracking-wider uppercase text-white shadow-sm border-white/20 border">
+                    <i class="fas fa-graduation-cap mr-2"></i> Empowering Education
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-extrabold mb-6 leading-tight drop-shadow-lg">
+                    Shaping the Future <br> of <span class="text-gradient">Telangana</span>
+                </h1>
+                <p class="text-xl mb-10 text-blue-50 font-medium max-w-2xl drop-shadow-md leading-relaxed">
+                    Providing equitable, inclusive, and quality education to every child. Streamlining school administration and empowering teachers across the state.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#" class="px-8 py-4 bg-brand-orange text-white font-bold rounded-full hover:bg-orange-600 hover:shadow-xl hover:shadow-orange-500/30 transition-all transform hover:-translate-y-1 text-lg">
+                        Explore Services <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#" class="px-8 py-4 glass text-white font-bold rounded-full hover:bg-white hover:text-brand-blue transition-all text-lg border border-white/50 shadow-lg">
+                        <i class="fas fa-search mr-2"></i> Check Status
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Overlapping Hero -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-30 mt-16 sm:-mb-24">
+            <div class="glass rounded-2xl p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10 border border-white/40 shadow-2xl">
+                <div class="text-center">
+                    <div class="text-brand-blue text-4xl mb-2"><i class="fas fa-school"></i></div>
+                    <div class="text-3xl font-extrabold text-slate-800 counter" data-target="41000">0</div>
+                    <div class="text-sm text-slate-500 font-medium uppercase tracking-wider mt-1">Total Schools</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-brand-orange text-4xl mb-2"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="text-3xl font-extrabold text-slate-800 counter" data-target="135000">0</div>
+                    <div class="text-sm text-slate-500 font-medium uppercase tracking-wider mt-1">Teachers</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-brand-green text-4xl mb-2"><i class="fas fa-user-graduate"></i></div>
+                    <div class="text-3xl font-extrabold text-slate-800 counter" data-target="6200000">0</div>
+                    <div class="text-sm text-slate-500 font-medium uppercase tracking-wider mt-1">Students</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-brand-yellow text-4xl mb-2"><i class="fas fa-laptop-house"></i></div>
+                    <div class="text-3xl font-extrabold text-slate-800">475</div>
+                    <div class="text-sm text-slate-500 font-medium uppercase tracking-wider mt-1">KGBVs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Services Section -->
+    <section class="pt-32 pb-20 lg:pt-40 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-orange font-bold tracking-widest uppercase text-sm mb-2">Our Offerings</h2>
+                <h3 class="text-4xl font-extrabold text-slate-800">Core Portals & Services</h3>
+                <div class="w-24 h-1.5 bg-brand-blue mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="glass hover-lift rounded-2xl p-8 group border border-slate-200">
+                    <div class="w-16 h-16 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-brand-blue group-hover:text-white transition-all shadow-inner">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">School Infrastructure</h4>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Manage and monitor school facilities, grants, and civil works progress across the state.</p>
+                    <a href="#" class="text-brand-blue font-semibold flex items-center group-hover:text-brand-orange transition-colors">
+                        Access Portal <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass hover-lift rounded-2xl p-8 group border border-slate-200 relative overflow-hidden">
+                    <div class="w-16 h-16 rounded-xl bg-orange-100 text-brand-orange flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-brand-orange group-hover:text-white transition-all shadow-inner">
+                        <i class="fas fa-chalkboard-user"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">Teacher Information System</h4>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Comprehensive MIS for teacher profiles, transfers, attendance, and cumulative service reports.</p>
+                    <a href="#" class="text-brand-blue font-semibold flex items-center group-hover:text-brand-orange transition-colors">
+                        Access Portal <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass hover-lift rounded-2xl p-8 group border border-slate-200">
+                    <div class="w-16 h-16 rounded-xl bg-green-100 text-brand-green flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-brand-green group-hover:text-white transition-all shadow-inner">
+                        <i class="fas fa-clipboard-user"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">Student Attendance</h4>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Daily tracking of student attendance, enrollment statistics, and mid-day meal monitoring.</p>
+                    <a href="#" class="text-brand-blue font-semibold flex items-center group-hover:text-brand-orange transition-colors">
+                        Access Portal <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass hover-lift rounded-2xl p-8 group border border-slate-200">
+                    <div class="w-16 h-16 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all shadow-inner">
+                        <i class="fas fa-school-flag"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">KGBV & Model Schools</h4>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Management systems specifically for Kasturba Gandhi Balika Vidyalayas and Model Schools.</p>
+                    <a href="#" class="text-brand-blue font-semibold flex items-center group-hover:text-brand-orange transition-colors">
+                        Access Portal <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="glass hover-lift rounded-2xl p-8 group border border-slate-200">
+                    <div class="w-16 h-16 rounded-xl bg-yellow-100 text-yellow-600 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-yellow-500 group-hover:text-white transition-all shadow-inner">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">U-DISE+ Data Entry</h4>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Unified District Information System for Education for both public and private institutions.</p>
+                    <a href="#" class="text-brand-blue font-semibold flex items-center group-hover:text-brand-orange transition-colors">
+                        Access Portal <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="glass hover-lift rounded-2xl p-8 group border border-slate-200 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg z-10">New</div>
+                    <div class="w-16 h-16 rounded-xl bg-red-100 text-red-500 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-red-500 group-hover:text-white transition-all shadow-inner">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">Grievance Redressal</h4>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Submit and track complaints, suggestions, or requests regarding educational services.</p>
+                    <a href="#" class="text-brand-blue font-semibold flex items-center group-hover:text-brand-orange transition-colors">
+                        Access Portal <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Split Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="w-full lg:w-1/2 relative">
+                    <div class="absolute inset-0 bg-brand-blue rounded-3xl transform rotate-3 scale-105 opacity-20 z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022&auto=format&fit=crop" alt="Students learning" class="rounded-3xl shadow-2xl relative z-10 w-full object-cover h-[500px]">
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-6 glass rounded-2xl p-5 shadow-xl z-20 flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                        <div class="w-12 h-12 rounded-full bg-brand-green flex items-center justify-center text-white text-xl">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-800">100% Digital</div>
+                            <div class="text-sm text-slate-500">eLearning Integrated</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2">
+                    <h2 class="text-brand-orange font-bold tracking-widest uppercase text-sm mb-2">Initiatives</h2>
+                    <h3 class="text-4xl font-extrabold text-slate-800 mb-6 leading-tight">Digital Education & Innovation</h3>
+                    <p class="text-slate-600 text-lg mb-6 leading-relaxed">
+                        Under Samagra Shiksha, Telangana is leading the way in modernizing education. From smart classrooms to dedicated eLearning portals, we ensure that students have access to the best resources regardless of their location.
+                    </p>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-brand-green mt-1.5 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">T-SAT Vidya Broadcasting</h4>
+                                <p class="text-slate-600 text-sm">Live and recorded educational programs for classes 1 to 10.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-brand-green mt-1.5 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Mana Ooru - Mana Badi</h4>
+                                <p class="text-slate-600 text-sm">Comprehensive school infrastructure development program.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-brand-green mt-1.5 mr-3 text-lg"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Interactive Flat Panels (IFPs)</h4>
+                                <p class="text-slate-600 text-sm">Deployment of smart panels in high schools for interactive learning.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <a href="#" class="inline-flex items-center px-6 py-3 bg-slate-800 text-white font-medium rounded-lg hover:bg-slate-700 transition-colors">
+                        Read more about initiatives <i class="fas fa-long-arrow-alt-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notice Board / Circulars -->
+    <section class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass rounded-3xl p-8 lg:p-12 border border-slate-200/60 shadow-xl">
+                <div class="flex flex-col lg:flex-row justify-between items-center mb-10">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-800">Latest Circulars & GOs</h2>
+                        <p class="text-slate-500 mt-2">Stay updated with official announcements and government orders.</p>
+                    </div>
+                    <a href="#" class="mt-4 lg:mt-0 px-5 py-2.5 bg-brand-blue/10 text-brand-blue font-semibold rounded-full hover:bg-brand-blue hover:text-white transition-colors">
+                        View All <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <div class="divide-y divide-slate-200">
+                    <!-- Item 1 -->
+                    <div class="py-5 flex flex-col md:flex-row md:items-center justify-between group hover:bg-slate-50/50 rounded-lg transition-colors px-4 -mx-4 cursor-pointer">
+                        <div class="flex items-start md:items-center gap-4">
+                            <div class="shrink-0 w-12 h-12 bg-red-100 text-red-600 rounded-lg flex flex-col items-center justify-center border border-red-200">
+                                <span class="text-sm font-bold leading-none">15</span>
+                                <span class="text-[10px] uppercase font-semibold">Jun</span>
+                            </div>
+                            <div>
+                                <span class="inline-block px-2 py-0.5 bg-blue-100 text-brand-blue text-xs font-bold rounded mb-1">Circular</span>
+                                <h4 class="text-slate-800 font-semibold group-hover:text-brand-blue transition-colors">Guidelines for Implementation of Vidya Amrit Mahotsav</h4>
+                                <p class="text-sm text-slate-500 mt-1">Rc.No. 123/Samagra/2026 - Directorate of School Education</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 md:mt-0 shrink-0">
+                            <button class="w-10 h-10 rounded-full border border-slate-200 text-slate-500 flex items-center justify-center hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-colors">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="py-5 flex flex-col md:flex-row md:items-center justify-between group hover:bg-slate-50/50 rounded-lg transition-colors px-4 -mx-4 cursor-pointer">
+                        <div class="flex items-start md:items-center gap-4">
+                            <div class="shrink-0 w-12 h-12 bg-slate-100 text-slate-600 rounded-lg flex flex-col items-center justify-center border border-slate-200">
+                                <span class="text-sm font-bold leading-none">10</span>
+                                <span class="text-[10px] uppercase font-semibold">Jun</span>
+                            </div>
+                            <div>
+                                <span class="inline-block px-2 py-0.5 bg-orange-100 text-brand-orange text-xs font-bold rounded mb-1">G.O. MS</span>
+                                <h4 class="text-slate-800 font-semibold group-hover:text-brand-blue transition-colors">Sanction of funds for Civil Works under Mana Ooru Mana Badi Phase II</h4>
+                                <p class="text-sm text-slate-500 mt-1">G.O.Ms.No. 45 - Finance Department</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 md:mt-0 shrink-0">
+                            <button class="w-10 h-10 rounded-full border border-slate-200 text-slate-500 flex items-center justify-center hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-colors">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="py-5 flex flex-col md:flex-row md:items-center justify-between group hover:bg-slate-50/50 rounded-lg transition-colors px-4 -mx-4 cursor-pointer">
+                        <div class="flex items-start md:items-center gap-4">
+                            <div class="shrink-0 w-12 h-12 bg-slate-100 text-slate-600 rounded-lg flex flex-col items-center justify-center border border-slate-200">
+                                <span class="text-sm font-bold leading-none">05</span>
+                                <span class="text-[10px] uppercase font-semibold">Jun</span>
+                            </div>
+                            <div>
+                                <span class="inline-block px-2 py-0.5 bg-green-100 text-brand-green text-xs font-bold rounded mb-1">Notification</span>
+                                <h4 class="text-slate-800 font-semibold group-hover:text-brand-blue transition-colors">Schedule for State Level Science Exhibition (Inspire Awards)</h4>
+                                <p class="text-sm text-slate-500 mt-1">SCERT Telangana</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 md:mt-0 shrink-0">
+                            <button class="w-10 h-10 rounded-full border border-slate-200 text-slate-500 flex items-center justify-center hover:bg-brand-blue hover:text-white hover:border-brand-blue transition-colors">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark pt-20 pb-10 text-slate-300 relative overflow-hidden">
+        <div class="absolute inset-0 pattern-dots opacity-5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Col 1 -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Seal_of_Telangana.svg" alt="Logo" class="h-10 w-10 opacity-90 filter brightness-0 invert">
+                        <div class="flex flex-col text-white">
+                            <span class="font-bold text-lg leading-tight">Samagra Shiksha</span>
+                            <span class="text-xs text-brand-orange">Telangana</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-6 leading-relaxed">
+                        An integrated scheme for school education extending from pre-school to class XII to ensure inclusive and equitable quality education.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-blue hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-blue hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-blue hover:text-white transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 flex items-center"><div class="w-2 h-2 bg-brand-orange mr-2 rounded-full"></div> Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-brand-orange transition-colors"><i class="fas fa-chevron-right text-xs mr-2 opacity-50"></i> About Department</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors"><i class="fas fa-chevron-right text-xs mr-2 opacity-50"></i> Right to Education (RTE)</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors"><i class="fas fa-chevron-right text-xs mr-2 opacity-50"></i> Scholarships</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors"><i class="fas fa-chevron-right text-xs mr-2 opacity-50"></i> State Awards</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors"><i class="fas fa-chevron-right text-xs mr-2 opacity-50"></i> Tenders & Procurements</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 flex items-center"><div class="w-2 h-2 bg-brand-green mr-2 rounded-full"></div> Important Portals</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-brand-orange transition-colors"><i class="fas fa-chevron-right text-xs mr-2 opacity-50"></i> SCERT Telangana</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors"><i class="fas fa-chevron-right text-xs mr-2 opacity-50"></i> TS TET</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors"><i class="fas fa-chevron-right text-xs mr-2 opacity-50"></i> Board of Secondary Education</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors"><i class="fas fa-chevron-right text-xs mr-2 opacity-50"></i> eOffice Portal</a></li>
+                        <li><a href="#" class="hover:text-brand-orange transition-colors"><i class="fas fa-chevron-right text-xs mr-2 opacity-50"></i> CFMS Telangana</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 flex items-center"><div class="w-2 h-2 bg-brand-blue mr-2 rounded-full"></div> Contact Us</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-brand-orange"></i>
+                            <span>O/o State Project Director,<br>Samagra Shiksha, SCERT Campus,<br>Opp. L.B. Stadium, Basheerbagh,<br>Hyderabad - 500004.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-brand-orange"></i>
+                            <span>040 - 23243144</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-brand-orange"></i>
+                            <span>spdtelangana@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-slate-500">
+                <p>&copy; 2026 Samagra Shiksha, Government of Telangana. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 space-x-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+                    <a href="#" class="hover:text-white transition-colors">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-lg');
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.style.background = 'rgba(255, 255, 255, 0.85)';
+            }
+        });
+
+        // Simple counter animation
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        counters.forEach(counter => {
+            const animate = () => {
+                const value = +counter.getAttribute('data-target');
+                const data = +counter.innerText.replace(/,/g, '');
+                
+                const time = value / speed;
+                if (data < value) {
+                    counter.innerText = Math.ceil(data + time).toLocaleString('en-IN');
+                    setTimeout(animate, 20);
+                } else {
+                    counter.innerText = value.toLocaleString('en-IN') + '+';
+                }
+            }
+            // Trigger animation on load (in real app, use IntersectionObserver)
+            setTimeout(animate, 500);
+        });
+    </script>
+</body>
+</html>

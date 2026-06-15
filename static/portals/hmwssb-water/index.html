@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMWSSB | Hyderabad Metropolitan Water Supply and Sewerage Board</title>
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        water: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        aqua: {
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .glass-panel {
+            background: rgba(12, 74, 110, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(12, 74, 110, 0.9), rgba(12, 74, 110, 0.4));
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-800 selection:bg-water-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-water-600 to-aqua-400 flex items-center justify-center text-white shadow-lg">
+                        <i class="fa-solid fa-droplet text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-xl text-water-900 leading-none tracking-tight">HMWSSB</span>
+                        <span class="text-[10px] font-medium text-water-600 uppercase tracking-wider">Govt. of Telangana</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-water-900 font-medium hover:text-water-500 transition-colors">Home</a>
+                    <a href="#services" class="text-slate-600 font-medium hover:text-water-500 transition-colors">Services</a>
+                    <a href="#initiatives" class="text-slate-600 font-medium hover:text-water-500 transition-colors">Initiatives</a>
+                    <a href="#grievances" class="text-slate-600 font-medium hover:text-water-500 transition-colors">Grievances</a>
+                    <div class="h-6 w-px bg-slate-300"></div>
+                    <button class="bg-water-100 text-water-700 px-5 py-2.5 rounded-full font-semibold hover:bg-water-200 transition-all transform hover:scale-105">
+                        <i class="fa-regular fa-user mr-2"></i> Login
+                    </button>
+                    <button class="bg-gradient-to-r from-water-600 to-water-500 text-white px-5 py-2.5 rounded-full font-semibold shadow-lg shadow-water-500/30 hover:shadow-water-500/50 transition-all transform hover:scale-105">
+                        Pay Bill
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-water-900 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-20 min-h-[90vh] flex items-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1541888087425-ce81dc89240c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Water Dam" class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <!-- Decorative Blobs -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-water-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob z-0"></div>
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-aqua-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000 z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-12 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-white space-y-8">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-sm font-medium text-aqua-400">
+                        <span class="w-2 h-2 rounded-full bg-aqua-400 mr-2 animate-pulse"></span>
+                        Ensuring Sustainable Water Future
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                        Pure Water.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-aqua-400 to-blue-200">Better Life.</span>
+                    </h1>
+                    <p class="text-lg text-blue-100 max-w-xl leading-relaxed">
+                        Welcome to the modernized portal of HMWSSB. Access water supply services, manage your connections, and contribute to a sustainable Hyderabad with ease.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <button class="bg-aqua-500 hover:bg-aqua-400 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all transform hover:-translate-y-1 shadow-lg shadow-aqua-500/30 flex items-center group">
+                            Apply for Connection
+                            <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button class="glass-panel hover:bg-white/20 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all transform hover:-translate-y-1 flex items-center">
+                            Track Status
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/10 mt-8">
+                        <div>
+                            <div class="text-3xl font-bold text-white">2.5M+</div>
+                            <div class="text-sm text-blue-200 mt-1">Connections</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-white">99%</div>
+                            <div class="text-sm text-blue-200 mt-1">Coverage</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-white">24/7</div>
+                            <div class="text-sm text-blue-200 mt-1">Support</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Quick Action Card -->
+                <div class="hidden lg:block">
+                    <div class="glass-card p-8 rounded-3xl shadow-2xl animate-float max-w-md mx-auto">
+                        <h3 class="text-2xl font-bold text-water-900 mb-6">Quick Pay</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-600 mb-1">CAN Number (Customer Account Number)</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fa-solid fa-hashtag text-slate-400"></i>
+                                    </div>
+                                    <input type="text" class="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl focus:ring-water-500 focus:border-water-500 bg-white/50 focus:bg-white transition-colors" placeholder="Enter 9-digit CAN">
+                                </div>
+                            </div>
+                            <button class="w-full bg-water-600 hover:bg-water-700 text-white py-3 rounded-xl font-semibold transition-colors shadow-md flex items-center justify-center">
+                                Fetch Bill <i class="fa-solid fa-file-invoice-dollar ml-2"></i>
+                            </button>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-slate-200">
+                            <p class="text-sm text-center text-slate-500">Need help finding your CAN? <a href="#" class="text-water-600 font-semibold hover:underline">Click here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Wave -->
+        <div class="absolute bottom-0 w-full leading-none z-10">
+            <svg class="block w-full h-12 lg:h-24" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#f8fafc" fill-opacity="1" d="M0,128L48,144C96,160,192,192,288,186.7C384,181,480,139,576,149.3C672,160,768,224,864,240C960,256,1056,224,1152,186.7C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 relative bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-water-600 font-bold tracking-wider uppercase text-sm mb-2">Our Core Services</h2>
+                <h3 class="text-4xl font-extrabold text-slate-900 mb-4">Citizen Services at Your Fingertips</h3>
+                <p class="text-slate-600 text-lg">Access a wide range of services designed for your convenience. Seamless, transparent, and quick.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service Card 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(14,165,233,0.15)] transition-all duration-300 transform hover:-translate-y-2 group border border-slate-100">
+                    <div class="w-16 h-16 rounded-2xl bg-water-50 text-water-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-water-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-faucet-drip"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">New Connection</h4>
+                    <p class="text-slate-500 mb-6 line-clamp-2">Apply for a new water or sewerage connection seamlessly online.</p>
+                    <a href="#" class="text-water-600 font-semibold group-hover:text-water-700 flex items-center">
+                        Apply Now <i class="fa-solid fa-arrow-right ml-2 text-sm transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(14,165,233,0.15)] transition-all duration-300 transform hover:-translate-y-2 group border border-slate-100">
+                    <div class="w-16 h-16 rounded-2xl bg-water-50 text-water-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-water-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-truck-droplet"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Book Water Tanker</h4>
+                    <p class="text-slate-500 mb-6 line-clamp-2">Request a water tanker delivery to your location instantly.</p>
+                    <a href="#" class="text-water-600 font-semibold group-hover:text-water-700 flex items-center">
+                        Book Now <i class="fa-solid fa-arrow-right ml-2 text-sm transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(14,165,233,0.15)] transition-all duration-300 transform hover:-translate-y-2 group border border-slate-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg z-10">24/7</div>
+                    <div class="w-16 h-16 rounded-2xl bg-water-50 text-water-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-water-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Grievances</h4>
+                    <p class="text-slate-500 mb-6 line-clamp-2">Report leakages, open manholes, or contaminated water issues.</p>
+                    <a href="#" class="text-water-600 font-semibold group-hover:text-water-700 flex items-center">
+                        Report Issue <i class="fa-solid fa-arrow-right ml-2 text-sm transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(14,165,233,0.15)] transition-all duration-300 transform hover:-translate-y-2 group border border-slate-100">
+                    <div class="w-16 h-16 rounded-2xl bg-water-50 text-water-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-water-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">Track Application</h4>
+                    <p class="text-slate-500 mb-6 line-clamp-2">Check the real-time status of your applications and requests.</p>
+                    <a href="#" class="text-water-600 font-semibold group-hover:text-water-700 flex items-center">
+                        Check Status <i class="fa-solid fa-arrow-right ml-2 text-sm transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Promo Section -->
+    <section class="py-20 bg-white relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-1/2 h-full bg-water-50 rounded-l-[100px] -z-10 hidden lg:block"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-water-400 to-aqua-400 rounded-3xl transform rotate-3 scale-105 opacity-20 filter blur-lg"></div>
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Mobile App" class="relative rounded-3xl shadow-2xl object-cover h-[500px] w-full">
+                    <!-- Overlay floating card -->
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4 animate-float border border-slate-100">
+                        <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-900">Payment Successful</div>
+                            <div class="text-sm text-slate-500">Bill paid instantly</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-8">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-water-50 text-water-700 font-semibold text-sm">
+                        <i class="fa-brands fa-apple mr-2 text-lg"></i>
+                        <i class="fa-brands fa-google-play mr-2 text-lg"></i>
+                        Download the HMWSSB App
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">Manage your water account on the go.</h2>
+                    <p class="text-lg text-slate-600">
+                        Experience the convenience of our official mobile application. Pay bills, track water consumption, book tankers, and register grievances right from your smartphone.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center text-slate-700">
+                            <i class="fa-solid fa-circle-check text-aqua-500 mr-3 text-xl"></i> Instant bill payments with zero convenience fee
+                        </li>
+                        <li class="flex items-center text-slate-700">
+                            <i class="fa-solid fa-circle-check text-aqua-500 mr-3 text-xl"></i> Live tracking of water tankers
+                        </li>
+                        <li class="flex items-center text-slate-700">
+                            <i class="fa-solid fa-circle-check text-aqua-500 mr-3 text-xl"></i> Real-time grievance status updates
+                        </li>
+                    </ul>
+                    <div class="flex gap-4 pt-4">
+                        <button class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-xl flex items-center transition-colors">
+                            <i class="fa-brands fa-apple text-2xl mr-3"></i>
+                            <div class="text-left">
+                                <div class="text-[10px] leading-none text-slate-300">Download on the</div>
+                                <div class="font-semibold text-sm leading-tight">App Store</div>
+                            </div>
+                        </button>
+                        <button class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-xl flex items-center transition-colors">
+                            <i class="fa-brands fa-google-play text-2xl mr-3"></i>
+                            <div class="text-left">
+                                <div class="text-[10px] leading-none text-slate-300">GET IT ON</div>
+                                <div class="font-semibold text-sm leading-tight">Google Play</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Initiatives Section -->
+    <section id="initiatives" class="py-20 bg-water-900 text-white relative overflow-hidden">
+        <!-- Abstract shapes -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-water-600 rounded-full mix-blend-overlay filter blur-3xl opacity-50"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-aqua-600 rounded-full mix-blend-overlay filter blur-3xl opacity-50"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-aqua-400 font-bold tracking-wider uppercase text-sm mb-2">Sustainable Future</h2>
+                <h3 class="text-4xl font-extrabold mb-4">Our Key Initiatives</h3>
+                <p class="text-water-100 text-lg">Conserving water resources and ensuring a sustainable environment for future generations of Hyderabad.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Initiative 1 -->
+                <div class="glass-panel rounded-3xl p-8 hover:bg-white/10 transition-colors group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rain Water Harvesting" class="w-full h-48 object-cover rounded-2xl mb-6 opacity-80 group-hover:opacity-100 transition-opacity">
+                    <h4 class="text-2xl font-bold mb-3">Rain Water Harvesting</h4>
+                    <p class="text-water-100 mb-4 line-clamp-3">Mandatory implementation and guidance on Rain Water Harvesting (RWH) structures to recharge groundwater levels across the city.</p>
+                    <a href="#" class="text-aqua-400 font-medium group-hover:text-aqua-300">Learn More &rarr;</a>
+                </div>
+
+                <!-- Initiative 2 -->
+                <div class="glass-panel rounded-3xl p-8 hover:bg-white/10 transition-colors group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1582424419914-dfb7ce8ea981?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sewerage Treatment" class="w-full h-48 object-cover rounded-2xl mb-6 opacity-80 group-hover:opacity-100 transition-opacity">
+                    <h4 class="text-2xl font-bold mb-3">Sewerage Treatment (STPs)</h4>
+                    <p class="text-water-100 mb-4 line-clamp-3">Comprehensive network of Sewerage Treatment Plants ensuring 100% treatment of wastewater before it enters natural water bodies.</p>
+                    <a href="#" class="text-aqua-400 font-medium group-hover:text-aqua-300">Learn More &rarr;</a>
+                </div>
+
+                <!-- Initiative 3 -->
+                <div class="glass-panel rounded-3xl p-8 hover:bg-white/10 transition-colors group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1542382103-62029584285b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Save Water Campaign" class="w-full h-48 object-cover rounded-2xl mb-6 opacity-80 group-hover:opacity-100 transition-opacity">
+                    <h4 class="text-2xl font-bold mb-3">Save Water Campaign</h4>
+                    <p class="text-water-100 mb-4 line-clamp-3">Community awareness programs aimed at reducing water wastage and promoting responsible consumption habits.</p>
+                    <a href="#" class="text-aqua-400 font-medium group-hover:text-aqua-300">Learn More &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Branding -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-water-600 to-aqua-400 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-droplet text-xl"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-xl text-white leading-none tracking-tight">HMWSSB</span>
+                            <span class="text-[10px] font-medium text-water-400 uppercase tracking-wider">Govt. of Telangana</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        Ensuring safe, reliable, and continuous water supply and efficient sewerage management for the citizens of Hyderabad Metropolitan Area.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-water-600 hover:text-white transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-water-600 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-water-600 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-water-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-wider">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-water-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Pay Water Bill</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">New Connection</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Tariff & Charges</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Tenders</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-wider">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Register Grievance</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Track Status</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Water Tanker Booking</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">FAQs</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-wider">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-location-dot mt-1 mr-3 text-water-400"></i>
+                            <span class="text-sm">Administrative Building, Khairatabad, Hyderabad - 500004</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone mr-3 text-water-400"></i>
+                            <span class="text-sm font-bold text-white">155 313</span> <span class="text-xs ml-2">(24/7 Customer Care)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-envelope mr-3 text-water-400"></i>
+                            <span class="text-sm">customer.support@hyderabadwater.gov.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-slate-500">
+                    &copy; 2026 Hyderabad Metropolitan Water Supply & Sewerage Board. All rights reserved.
+                </p>
+                <div class="flex space-x-6 text-sm text-slate-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar glass effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+                nav.classList.replace('glass-nav', 'bg-white/95');
+                nav.style.backdropFilter = 'blur(16px)';
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.replace('bg-white/95', 'glass-nav');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Agriculture | Government of Telangana</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        agri: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        earth: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            500: '#d97706',
+                            700: '#b45309',
+                            900: '#78350f',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles for Glassmorphism & Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #15803d; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #166534; 
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 40px 0 rgba(21, 128, 61, 0.15);
+            border-color: rgba(21, 128, 61, 0.3);
+        }
+
+        .icon-wrapper {
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover .icon-wrapper {
+            background-color: #15803d;
+            color: white;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .hero-pattern {
+            background-image: linear-gradient(rgba(20, 83, 45, 0.8), rgba(20, 83, 45, 0.6)), url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+        .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+        .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+        .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+        .stagger-5 { animation-delay: 0.5s; opacity: 0; }
+        .stagger-6 { animation-delay: 0.6s; opacity: 0; }
+    </style>
+</head>
+<body class="bg-earth-50 text-gray-800 antialiased selection:bg-agri-500 selection:text-white">
+
+    <!-- Top Info Bar -->
+    <div class="bg-agri-900 text-agri-50 py-1.5 px-4 text-xs sm:text-sm font-medium flex justify-between items-center z-50 relative">
+        <div class="flex items-center space-x-4">
+            <span><i class="fas fa-phone-alt mr-2"></i> Toll Free: 1800-425-3111</span>
+            <span class="hidden sm:inline"><i class="fas fa-envelope mr-2"></i> dir_agri@telangana.gov.in</span>
+        </div>
+        <div class="flex items-center space-x-3">
+            <a href="#" class="hover:text-agri-300 transition-colors">Skip to Main Content</a>
+            <span class="opacity-50">|</span>
+            <div class="flex space-x-1">
+                <button class="w-6 h-6 rounded bg-agri-800 hover:bg-agri-700 flex items-center justify-center text-xs">A-</button>
+                <button class="w-6 h-6 rounded bg-agri-800 hover:bg-agri-700 flex items-center justify-center text-xs">A</button>
+                <button class="w-6 h-6 rounded bg-agri-800 hover:bg-agri-700 flex items-center justify-center text-xs">A+</button>
+            </div>
+            <span class="opacity-50">|</span>
+            <button class="hover:text-agri-300 transition-colors flex items-center"><i class="fas fa-language mr-1"></i> తెలుగు</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav sticky top-0 z-40 w-full transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                    <img class="h-12 w-auto drop-shadow-md" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Telangana_State_Emblem.svg/1200px-Telangana_State_Emblem.svg.png" alt="Telangana Govt Logo">
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold text-agri-900 leading-tight">Department of Agriculture</span>
+                        <span class="text-xs font-semibold text-earth-700 uppercase tracking-wider">Government of Telangana</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#" class="px-3 py-2 rounded-md text-sm font-semibold text-agri-700 hover:bg-agri-50 hover:text-agri-900 transition-colors">Home</a>
+                    <div class="relative group">
+                        <button class="px-3 py-2 rounded-md text-sm font-semibold text-gray-600 hover:bg-agri-50 hover:text-agri-900 transition-colors inline-flex items-center">
+                            About Us <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="relative group">
+                        <button class="px-3 py-2 rounded-md text-sm font-semibold text-gray-600 hover:bg-agri-50 hover:text-agri-900 transition-colors inline-flex items-center">
+                            Schemes <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                    </div>
+                    <a href="#" class="px-3 py-2 rounded-md text-sm font-semibold text-gray-600 hover:bg-agri-50 hover:text-agri-900 transition-colors">Services</a>
+                    <a href="#" class="px-3 py-2 rounded-md text-sm font-semibold text-gray-600 hover:bg-agri-50 hover:text-agri-900 transition-colors">OLMS</a>
+                    <a href="#" class="px-3 py-2 rounded-md text-sm font-semibold text-gray-600 hover:bg-agri-50 hover:text-agri-900 transition-colors">Contact</a>
+                    
+                    <button class="ml-4 bg-agri-600 hover:bg-agri-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg shadow-agri-600/30 transition-all hover:-translate-y-0.5">
+                        <i class="fas fa-user-circle mr-2"></i> Login
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-600 hover:text-agri-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative pt-20 pb-32 flex items-center justify-center min-h-[600px] hero-pattern overflow-hidden">
+        <!-- Abstract shape overlays -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-agri-500/20 blur-3xl mix-blend-overlay"></div>
+            <div class="absolute bottom-10 right-10 w-80 h-80 rounded-full bg-earth-500/20 blur-3xl mix-blend-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
+            <span class="inline-block py-1 px-3 rounded-full bg-agri-500/30 border border-agri-400/50 text-agri-100 text-sm font-semibold tracking-wider mb-4 backdrop-blur-sm">
+                Empowering Telangana's Farmers
+            </span>
+            <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 drop-shadow-lg leading-tight">
+                Cultivating <span class="text-agri-300">Prosperity,</span><br> Harvesting <span class="text-earth-500">Growth.</span>
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-agri-50 max-w-3xl mx-auto mb-10 drop-shadow-md">
+                Access comprehensive agricultural services, from seed subsidies and crop insurance to real-time market prices and financial support through Rythu Bharosa.
+            </p>
+            
+            <!-- Unified Search / Action Bar -->
+            <div class="max-w-2xl mx-auto bg-white/10 backdrop-blur-md p-2 rounded-full border border-white/20 shadow-2xl flex items-center">
+                <div class="pl-4 text-white/70">
+                    <i class="fas fa-search"></i>
+                </div>
+                <input type="text" placeholder="Search for schemes, services, or circulars..." class="w-full bg-transparent border-none focus:ring-0 text-white placeholder-white/70 px-4 py-3 outline-none">
+                <button class="bg-agri-500 hover:bg-agri-400 text-white px-8 py-3 rounded-full font-semibold transition-colors flex-shrink-0">
+                    Search
+                </button>
+            </div>
+            
+            <div class="mt-8 flex flex-wrap justify-center gap-4 text-sm text-agri-100">
+                <span class="opacity-70">Popular:</span>
+                <a href="#" class="hover:text-white hover:underline transition-all">Rythu Bandhu Status</a>
+                <a href="seed-subsidy.html" class="hover:text-white hover:underline transition-all">Seed Subsidy Application</a>
+                <a href="#" class="hover:text-white hover:underline transition-all">Daily Market Prices</a>
+            </div>
+        </div>
+
+        <!-- Wave transition to next section -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg class="relative block w-full h-[60px] md:h-[100px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,120.22,192.4,110.53c52.7-8.29,104.5-23.77,155-39.75Z" fill="#fdf8f6"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Core Services Grid -->
+    <section class="py-16 md:py-24 relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 animate-fade-in-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Citizen & Farmer Services</h2>
+            <div class="h-1 w-24 bg-gradient-to-r from-agri-400 to-agri-600 mx-auto rounded-full"></div>
+            <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Quick access to essential agricultural services and welfare schemes provided by the Government of Telangana.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            
+            <!-- Service 1 -->
+            <a href="#" class="glass-card rounded-2xl p-6 group animate-fade-in-up stagger-1 block cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-wrapper w-14 h-14 rounded-xl bg-agri-100 text-agri-700 flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-hand-holding-dollar"></i>
+                    </div>
+                    <span class="bg-agri-50 text-agri-700 text-xs font-bold px-2.5 py-1 rounded-full border border-agri-200">Popular</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-agri-700 transition-colors">Rythu Bharosa / Bandhu</h3>
+                <p class="text-gray-600 text-sm mb-4">Check your investment support status, eligibility criteria, and recent disbursement details.</p>
+                <div class="flex items-center text-agri-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                    Check Status <i class="fas fa-arrow-right ml-2"></i>
+                </div>
+            </a>
+
+            <!-- Service 2 -->
+            <a href="seed-subsidy.html" class="glass-card rounded-2xl p-6 group animate-fade-in-up stagger-2 block cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-wrapper w-14 h-14 rounded-xl bg-earth-100 text-earth-700 flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-earth-700 transition-colors">Seed Subsidies</h3>
+                <p class="text-gray-600 text-sm mb-4">Apply for high-yielding varieties of seeds at subsidized rates for the current Kharif/Rabi season.</p>
+                <div class="flex items-center text-earth-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                    Apply Now <i class="fas fa-arrow-right ml-2"></i>
+                </div>
+            </a>
+
+            <!-- Service 3 -->
+            <a href="#" class="glass-card rounded-2xl p-6 group animate-fade-in-up stagger-3 block cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-wrapper w-14 h-14 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-umbrella-beach"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-700 transition-colors">Crop Insurance</h3>
+                <p class="text-gray-600 text-sm mb-4">Secure your crops against natural calamities. View premium details and file claims online.</p>
+                <div class="flex items-center text-blue-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                    View Schemes <i class="fas fa-arrow-right ml-2"></i>
+                </div>
+            </a>
+
+            <!-- Service 4 -->
+            <a href="#" class="glass-card rounded-2xl p-6 group animate-fade-in-up stagger-4 block cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-wrapper w-14 h-14 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-purple-700 transition-colors">Market Prices (e-NAM)</h3>
+                <p class="text-gray-600 text-sm mb-4">Get daily updates on agricultural commodity prices across various market yards in Telangana.</p>
+                <div class="flex items-center text-purple-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                    Check Prices <i class="fas fa-arrow-right ml-2"></i>
+                </div>
+            </a>
+
+            <!-- Service 5 -->
+            <a href="#" class="glass-card rounded-2xl p-6 group animate-fade-in-up stagger-5 block cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-wrapper w-14 h-14 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-amber-700 transition-colors">Soil & Input Testing</h3>
+                <p class="text-gray-600 text-sm mb-4">Access soil health cards, schedule testing, and verify quality control for fertilizers and pesticides.</p>
+                <div class="flex items-center text-amber-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                    Get Soil Card <i class="fas fa-arrow-right ml-2"></i>
+                </div>
+            </a>
+
+            <!-- Service 6 -->
+            <a href="#" class="glass-card rounded-2xl p-6 group animate-fade-in-up stagger-6 block cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-wrapper w-14 h-14 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mb-4">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2.5 py-1 rounded-full border border-gray-200">Business</span>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-teal-700 transition-colors">OLMS Portal</h3>
+                <p class="text-gray-600 text-sm mb-4">Online License Management System for seed, fertilizer, and pesticide dealers/manufacturers.</p>
+                <div class="flex items-center text-teal-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                    Login to OLMS <i class="fas fa-arrow-right ml-2"></i>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Information & Stats Section -->
+    <section class="py-16 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left: Content -->
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6">Modernizing Agriculture for a Sustainable Future</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        The Department of Agriculture is dedicated to empowering the farming community by providing timely inputs, technical guidance, and financial support. We leverage technology to ensure transparency and efficiency in all our services.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-agri-100 flex items-center justify-center mt-1">
+                                <i class="fas fa-check text-agri-600 text-xs"></i>
+                            </div>
+                            <span class="ml-3 text-gray-700">Providing technical guidance through Rythu Chaitanya Yatras</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-agri-100 flex items-center justify-center mt-1">
+                                <i class="fas fa-check text-agri-600 text-xs"></i>
+                            </div>
+                            <span class="ml-3 text-gray-700">Ensuring quality control of seeds, fertilizers, and pesticides</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-agri-100 flex items-center justify-center mt-1">
+                                <i class="fas fa-check text-agri-600 text-xs"></i>
+                            </div>
+                            <span class="ml-3 text-gray-700">Direct benefit transfers for crop investment support</span>
+                        </li>
+                    </ul>
+                    <button class="border-2 border-agri-600 text-agri-700 hover:bg-agri-600 hover:text-white px-6 py-2.5 rounded-full font-semibold transition-colors">
+                        Read More About Us
+                    </button>
+                </div>
+
+                <!-- Right: Stats Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-agri-50 rounded-2xl p-6 border border-agri-100 text-center transform transition-transform hover:-translate-y-1">
+                        <div class="text-4xl font-bold text-agri-700 mb-2">60L+</div>
+                        <div class="text-sm font-semibold text-gray-600">Farmers Benefited</div>
+                    </div>
+                    <div class="bg-earth-50 rounded-2xl p-6 border border-earth-100 text-center transform transition-transform hover:-translate-y-1 mt-8">
+                        <div class="text-4xl font-bold text-earth-700 mb-2">2604</div>
+                        <div class="text-sm font-semibold text-gray-600">Rythu Vedikas</div>
+                    </div>
+                    <div class="bg-blue-50 rounded-2xl p-6 border border-blue-100 text-center transform transition-transform hover:-translate-y-1 -mt-8">
+                        <div class="text-4xl font-bold text-blue-700 mb-2">100%</div>
+                        <div class="text-sm font-semibold text-gray-600">Digital Crop Survey</div>
+                    </div>
+                    <div class="bg-purple-50 rounded-2xl p-6 border border-purple-100 text-center transform transition-transform hover:-translate-y-1">
+                        <div class="text-4xl font-bold text-purple-700 mb-2">₹70k Cr</div>
+                        <div class="text-sm font-semibold text-gray-600">Direct Transfers</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest News & Updates -->
+    <section class="py-16 bg-earth-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900">Latest Updates & Circulars</h2>
+                    <p class="text-gray-600 mt-2">Stay informed with the recent government orders and announcements.</p>
+                </div>
+                <a href="#" class="hidden sm:inline-flex items-center text-agri-600 font-semibold hover:text-agri-800">
+                    View All Updates <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- News Item -->
+                <div class="bg-white rounded-xl p-5 border border-gray-200 hover:shadow-lg transition-shadow">
+                    <span class="text-xs font-bold text-agri-600 mb-2 block">June 15, 2026</span>
+                    <h4 class="font-bold text-gray-900 mb-2">Kharif Season Crop Loan Guidelines Issued</h4>
+                    <p class="text-sm text-gray-600 mb-4 line-clamp-2">The state government has released the revised guidelines for the distribution of crop loans for the upcoming Kharif season.</p>
+                    <a href="#" class="text-sm text-agri-600 font-semibold hover:underline">Read Order (PDF)</a>
+                </div>
+                <!-- News Item -->
+                <div class="bg-white rounded-xl p-5 border border-gray-200 hover:shadow-lg transition-shadow">
+                    <span class="text-xs font-bold text-earth-600 mb-2 block">June 10, 2026</span>
+                    <h4 class="font-bold text-gray-900 mb-2">Seed Subsidy Allocation for 2026-27</h4>
+                    <p class="text-sm text-gray-600 mb-4 line-clamp-2">Mandal-wise allocation of subsidized seeds has been published. Farmers can approach their respective AEOs.</p>
+                    <a href="#" class="text-sm text-agri-600 font-semibold hover:underline">Download List</a>
+                </div>
+                <!-- News Item -->
+                <div class="bg-white rounded-xl p-5 border border-gray-200 hover:shadow-lg transition-shadow">
+                    <span class="text-xs font-bold text-blue-600 mb-2 block">June 02, 2026</span>
+                    <h4 class="font-bold text-gray-900 mb-2">Extension of PMFBY Registration Deadline</h4>
+                    <p class="text-sm text-gray-600 mb-4 line-clamp-2">The deadline for registering for the Pradhan Mantri Fasal Bima Yojana (Crop Insurance) has been extended.</p>
+                    <a href="#" class="text-sm text-agri-600 font-semibold hover:underline">View Notification</a>
+                </div>
+            </div>
+            
+            <a href="#" class="sm:hidden mt-6 inline-flex items-center text-agri-600 font-semibold hover:text-agri-800 w-full justify-center">
+                View All Updates <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-agri-900 text-white pt-16 pb-8 border-t-4 border-earth-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Branding -->
+                <div class="col-span-1 md:col-span-2 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img class="h-10 w-auto brightness-0 invert opacity-90" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Telangana_State_Emblem.svg/1200px-Telangana_State_Emblem.svg.png" alt="Logo">
+                        <div>
+                            <div class="font-bold text-lg leading-tight">Agriculture Dept.</div>
+                            <div class="text-xs text-gray-400">Govt. of Telangana</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">
+                        Committed to the sustainable growth of agriculture and the welfare of farmers in Telangana through innovation and targeted support.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-agri-800 flex items-center justify-center hover:bg-agri-700 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-agri-800 flex items-center justify-center hover:bg-agri-700 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-agri-800 flex items-center justify-center hover:bg-agri-700 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-agri-700 pb-2">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> About Department</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> Organizational Chart</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> RTI Act</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> Tenders & Notifications</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> Contact Directory</a></li>
+                    </ul>
+                </div>
+
+                <!-- Related Portals -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-agri-700 pb-2">Related Portals</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> Telangana State Portal</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> Horticulture Department</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> e-NAM Portal</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> PJTSAU University</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors flex items-center"><i class="fas fa-angle-right mr-2 text-xs"></i> Kisan Portal (Govt of India)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-agri-700 pb-2">Contact Us</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-agri-500"></i>
+                            <span>Office of the Director of Agriculture,<br>Ground Floor, D-Block, Fathe Maidan,<br>Basheer Bagh, Hyderabad - 500001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-agri-500"></i>
+                            <span>1800-425-3111 (Toll Free)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-agri-500"></i>
+                            <span>dir_agri@telangana.gov.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-agri-800 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-xs text-gray-500">
+                    &copy; 2026 Department of Agriculture, Government of Telangana. All Rights Reserved.<br>
+                    <span class="mt-1 block">Designed & Developed by National Informatics Centre (NIC).</span>
+                </div>
+                <div class="flex space-x-4 text-xs text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+                    <a href="#" class="hover:text-white transition-colors">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.style.background = 'rgba(255, 255, 255, 0.85)';
+            }
+        });
+        
+        // Simple entry animation trigger
+        document.addEventListener("DOMContentLoaded", () => {
+            const elements = document.querySelectorAll('.animate-fade-in-up');
+            elements.forEach(el => {
+                el.style.opacity = '1';
+            });
+        });
+    </script>
+</body>
+</html>

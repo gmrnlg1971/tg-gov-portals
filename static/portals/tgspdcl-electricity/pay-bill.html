@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pay Bill | TGSPDCL</title>
+    <script src="/static/tailwindcss.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        electric: {
+                            blue: '#0EA5E9',
+                            dark: '#0B1120',
+                            accent: '#38BDF8'
+                        },
+                        lightning: {
+                            yellow: '#EAB308',
+                            glow: '#FEF08A'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(15, 23, 32, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.4) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 10px 40px -10px rgba(56, 189, 248, 0.2);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #38BDF8, #EAB308);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        /* Hide bill details initially */
+        #billDetails { display: none; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative">
+    <!-- Decorative Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-electric-blue/10 blur-[100px] animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-lightning-yellow/5 blur-[120px] animate-blob" style="animation-delay: 2s"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-[60%] h-[60%] rounded-full bg-purple-900/10 blur-[150px] animate-blob" style="animation-delay: 4s"></div>
+    </div>
+
+    <!-- Navigation (Simplified) -->
+    <nav class="glass sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex-shrink-0 flex items-center gap-3 group cursor-pointer hover:opacity-80 transition-opacity">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric-blue to-blue-700 flex items-center justify-center shadow-[0_0_15px_rgba(14,165,233,0.5)]">
+                        <i class="fas fa-bolt text-lightning-yellow text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-white leading-tight">TGSPDCL</h1>
+                        <p class="text-xs text-electric-accent font-medium tracking-wider"><i class="fas fa-arrow-left mr-1"></i> Back to Home</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full relative z-10">
+        
+        <div class="text-center mb-10">
+            <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">
+                <span class="gradient-text">Quick Bill Payment</span>
+            </h2>
+            <p class="text-slate-300">Enter your 14-digit Unique Service Number (USC) to view and pay your electricity bill securely.</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-8 md:p-12 mb-8">
+            <!-- Search Form -->
+            <form id="searchForm" class="flex flex-col md:flex-row gap-4">
+                <div class="relative flex-grow">
+                    <i class="fas fa-file-invoice absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="uscNumber" required pattern="[0-9]{14}" placeholder="Enter 14-digit USC Number" class="w-full bg-slate-900/50 border border-white/10 rounded-xl text-white px-12 py-4 focus:outline-none focus:ring-2 focus:ring-electric-accent/50 transition-all font-mono tracking-wider">
+                </div>
+                <button type="submit" class="bg-gradient-to-r from-electric-blue to-blue-600 hover:from-blue-500 hover:to-blue-400 text-white px-8 py-4 rounded-xl font-semibold transition-colors shadow-lg shadow-electric-blue/30 whitespace-nowrap flex items-center justify-center gap-2">
+                    <i class="fas fa-search"></i> Fetch Bill
+                </button>
+            </form>
+        </div>
+
+        <!-- Bill Details & Payment UI (Hidden Initially) -->
+        <div id="billDetails" class="glass-card rounded-3xl p-8 md:p-12 animate-[slideInDown_0.5s_ease-out]">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-semibold text-slate-400 mb-1">Consumer Details</h3>
+                    <p class="text-2xl font-bold text-white mb-4" id="consumerName">K. Venkat Rao</p>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span class="text-slate-400">USC Number</span>
+                            <span class="text-white font-mono" id="displayUsc">12345678901234</span>
+                        </div>
+                        <div class="flex justify-between border-b border-white/5 pb-2">
+                            <span class="text-slate-400">Category</span>
+                            <span class="text-white">LT-I (Domestic)</span>
+                        </div>
+                        <div class="flex justify-between pb-2">
+                            <span class="text-slate-400">Address</span>
+                            <span class="text-white text-right max-w-[200px]">12-3-45, Banjara Hills, Hyderabad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/50 rounded-2xl p-6 border border-white/5 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">Unpaid</div>
+                    <h3 class="text-lg font-semibold text-slate-400 mb-1">Bill Amount</h3>
+                    <p class="text-4xl font-extrabold text-white mb-2">₹<span id="billAmount">1,450.00</span></p>
+                    <p class="text-sm text-rose-400 mb-4"><i class="fas fa-clock mr-1"></i> Due Date: <span class="font-semibold">20-Jun-2026</span></p>
+                    
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <i class="fas fa-info-circle"></i> Includes late payment surcharge if applicable.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods Mockup -->
+            <div class="border-t border-white/10 pt-8">
+                <h3 class="text-lg font-semibold text-white mb-4">Select Payment Method</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="paymentMethod" class="peer hidden" checked>
+                        <div class="bg-slate-900/40 border border-white/10 rounded-xl p-4 text-center peer-checked:border-electric-accent peer-checked:bg-electric-blue/10 transition-all h-full flex flex-col items-center justify-center">
+                            <i class="fas fa-qrcode text-2xl text-emerald-400 mb-2"></i>
+                            <div class="text-sm font-medium text-white">UPI / QR</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="paymentMethod" class="peer hidden">
+                        <div class="bg-slate-900/40 border border-white/10 rounded-xl p-4 text-center peer-checked:border-electric-accent peer-checked:bg-electric-blue/10 transition-all h-full flex flex-col items-center justify-center">
+                            <i class="fas fa-credit-card text-2xl text-blue-400 mb-2"></i>
+                            <div class="text-sm font-medium text-white">Credit/Debit</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="paymentMethod" class="peer hidden">
+                        <div class="bg-slate-900/40 border border-white/10 rounded-xl p-4 text-center peer-checked:border-electric-accent peer-checked:bg-electric-blue/10 transition-all h-full flex flex-col items-center justify-center">
+                            <i class="fas fa-university text-2xl text-purple-400 mb-2"></i>
+                            <div class="text-sm font-medium text-white">Net Banking</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="paymentMethod" class="peer hidden">
+                        <div class="bg-slate-900/40 border border-white/10 rounded-xl p-4 text-center peer-checked:border-electric-accent peer-checked:bg-electric-blue/10 transition-all h-full flex flex-col items-center justify-center">
+                            <i class="fas fa-wallet text-2xl text-amber-400 mb-2"></i>
+                            <div class="text-sm font-medium text-white">Wallets</div>
+                        </div>
+                    </label>
+                </div>
+                
+                <button onclick="processPayment()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white text-lg px-8 py-4 rounded-xl font-bold transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_30px_rgba(16,185,129,0.5)] transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                    <i class="fas fa-shield-alt"></i> Proceed to Pay ₹<span id="btnAmount">1,450.00</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const usc = document.getElementById('uscNumber').value;
+            if(usc.length === 14) {
+                document.getElementById('displayUsc').textContent = usc;
+                
+                // Show loading state on button
+                const btn = e.target.querySelector('button');
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Fetching...';
+                btn.disabled = true;
+
+                // Simulate API call
+                setTimeout(() => {
+                    document.getElementById('billDetails').style.display = 'block';
+                    // Scroll to bill details
+                    document.getElementById('billDetails').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                    btn.innerHTML = originalHtml;
+                    btn.disabled = false;
+                }, 800);
+            }
+        });
+
+        function processPayment() {
+            alert('Redirecting to secure payment gateway...');
+        }
+        
+        // Auto-fetch if USC is in URL (for seamless integration from index page)
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const usc = urlParams.get('usc');
+            if(usc && usc.length === 14) {
+                document.getElementById('uscNumber').value = usc;
+                document.getElementById('searchForm').dispatchEvent(new Event('submit'));
+            }
+        });
+    </script>
+</body>
+</html>

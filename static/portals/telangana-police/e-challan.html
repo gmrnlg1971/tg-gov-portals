@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Challan Portal | Telangana State Police</title>
+    <meta name="description" content="Official E-Challan portal of the Telangana State Police. Check and pay traffic fines online.">
+    <script src="/static/tailwindcss.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        police: {
+                            blue: '#0B1B3D',
+                            light: '#1A2F5A',
+                            accent: '#E53935',
+                            gold: '#D4AF37',
+                            green: '#10B981',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1541887834771-3e4b78c80081?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f8fafc;
+        }
+        .glass-nav {
+            background: rgba(11, 27, 61, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+        .challan-card {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .challan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+        }
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #E53935;
+            width: 24px;
+            height: 24px;
+            -webkit-animation: spin 1s linear infinite; /* Safari */
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        #results-container {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        #results-container.show {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen relative">
+    
+    <!-- Background Elements -->
+    <div class="fixed top-0 left-0 w-full h-full -z-10 bg-slate-50">
+        <div class="absolute top-0 right-0 w-1/2 h-96 bg-police-blue/5 rounded-bl-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-1/2 h-96 bg-police-accent/5 rounded-tr-full blur-3xl"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-4 group">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center p-1 shadow-lg group-hover:scale-105 transition-transform duration-300">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/e/eb/Telangana_Police_Logo.png/220px-Telangana_Police_Logo.png" alt="Telangana Police Logo" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <h1 class="text-white font-bold text-lg leading-tight group-hover:text-police-gold transition-colors">Telangana State Police</h1>
+                        <p class="text-police-gold text-xs font-medium tracking-wider uppercase">Duty • Honor • Compassion</p>
+                    </div>
+                </a>
+
+                <!-- Nav Links (Desktop) -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-gray-300 hover:text-white font-medium text-sm transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-0.5 after:bg-police-gold hover:after:w-full after:transition-all after:duration-300">Home</a>
+                    <a href="#" class="text-police-gold font-semibold text-sm relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-full after:h-0.5 after:bg-police-gold">E-Challan</a>
+                    <a href="index.html#services" class="text-gray-300 hover:text-white font-medium text-sm transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-0.5 after:bg-police-gold hover:after:w-full after:transition-all after:duration-300">Services</a>
+                    <button class="bg-police-accent hover:bg-red-700 text-white px-6 py-2 rounded-full font-semibold text-sm transition-all duration-300 shadow-lg shadow-police-accent/30 hover:shadow-police-accent/50 hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-solid fa-user"></i> Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-32 pb-16 px-4">
+        <div class="container mx-auto max-w-4xl">
+            
+            <!-- Header Section -->
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-police-blue/10 text-police-blue mb-4 shadow-inner">
+                    <i class="fa-solid fa-money-check-dollar text-3xl"></i>
+                </div>
+                <h2 class="text-4xl font-extrabold text-police-blue mb-3">Traffic E-Challan Portal</h2>
+                <p class="text-gray-600 text-lg">Check pending traffic violations and make secure online payments.</p>
+            </div>
+
+            <!-- Search Box -->
+            <div class="glass-card rounded-3xl p-8 md:p-10 shadow-2xl relative overflow-hidden mb-12">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-police-blue via-police-gold to-police-accent"></div>
+                
+                <form id="search-form" class="relative z-10" onsubmit="handleSearch(event)">
+                    <div class="flex flex-col md:flex-row gap-4 items-end">
+                        <div class="w-full">
+                            <label for="vehicle_no" class="block text-sm font-semibold text-gray-700 mb-2">Vehicle Number</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+                                    <i class="fa-solid fa-car"></i>
+                                </div>
+                                <input type="text" id="vehicle_no" name="vehicle_no" class="w-full pl-11 pr-4 py-4 rounded-xl border border-gray-300 bg-white/50 focus:bg-white focus:ring-2 focus:ring-police-blue focus:border-transparent outline-none transition-all text-gray-800 font-medium uppercase tracking-wide text-lg shadow-sm placeholder:normal-case placeholder:tracking-normal placeholder:text-gray-400 placeholder:text-base" placeholder="e.g. TS 09 XX 1234" required>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2 ml-1"><i class="fa-solid fa-circle-info text-police-blue mr-1"></i> Enter your vehicle number without spaces for best results.</p>
+                        </div>
+                        
+                        <div class="w-full md:w-auto">
+                            <button type="submit" id="search-btn" class="w-full md:w-auto bg-police-blue hover:bg-police-light text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-3 group whitespace-nowrap min-w-[160px]">
+                                <span id="btn-text">Get Challans</span>
+                                <i id="btn-icon" class="fa-solid fa-magnifying-glass group-hover:scale-110 transition-transform"></i>
+                                <div id="btn-loader" class="loader hidden"></div>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Area -->
+            <div id="results-container">
+                <!-- Summary -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 bg-white/60 p-4 rounded-xl border border-gray-200">
+                    <div class="mb-4 md:mb-0">
+                        <h3 class="text-xl font-bold text-gray-800" id="result-title">Vehicle: <span class="text-police-blue" id="display-vehicle-no">TS09XX1234</span></h3>
+                        <p class="text-gray-500 text-sm">Found <strong class="text-police-accent" id="challan-count">2</strong> pending challans.</p>
+                    </div>
+                    <div class="text-left md:text-right">
+                        <p class="text-sm text-gray-500 font-medium">Total Pending Amount</p>
+                        <p class="text-2xl font-extrabold text-police-accent" id="total-amount">₹ 1,170</p>
+                    </div>
+                </div>
+
+                <!-- Challan Cards List -->
+                <div class="space-y-6">
+                    
+                    <!-- Card 1 -->
+                    <div class="challan-card glass-card rounded-2xl overflow-hidden flex flex-col md:flex-row">
+                        <div class="w-full md:w-1/3 h-48 md:h-auto relative">
+                            <!-- Mock Photo -->
+                            <img src="https://images.unsplash.com/photo-1541887834771-3e4b78c80081?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Traffic Violation" class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3 bg-red-600/90 text-white text-xs font-bold px-3 py-1 rounded-md backdrop-blur-sm">UNPAID</div>
+                            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-3">
+                                <p class="text-white text-xs font-mono">IMG_TS_09_XX_1234_1</p>
+                            </div>
+                        </div>
+                        <div class="p-6 md:p-8 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <p class="text-sm font-semibold text-gray-500">Challan No: <span class="text-police-blue font-mono tracking-tight">TS24001928374</span></p>
+                                        <h4 class="text-xl font-bold text-gray-900 mt-1">Over-speeding</h4>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-extrabold text-gray-900">₹1,035</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 mt-4">
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Date & Time</p>
+                                        <p class="text-sm font-medium text-gray-700 flex items-center gap-2 mt-1"><i class="fa-regular fa-clock text-police-gold"></i> 12 Jun 2026, 14:30</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Location</p>
+                                        <p class="text-sm font-medium text-gray-700 flex items-center gap-2 mt-1"><i class="fa-solid fa-location-dot text-police-gold"></i> Outer Ring Road, Gachibowli</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end gap-3">
+                                <button class="text-police-blue hover:text-police-light font-semibold text-sm px-4 py-2 rounded-lg hover:bg-police-blue/5 transition-colors">
+                                    View Image
+                                </button>
+                                <button class="bg-police-green hover:bg-green-600 text-white px-6 py-2 rounded-lg font-semibold text-sm transition-colors shadow-md hover:shadow-lg flex items-center gap-2">
+                                    Pay Now <i class="fa-solid fa-arrow-right-long"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="challan-card glass-card rounded-2xl overflow-hidden flex flex-col md:flex-row">
+                        <div class="w-full md:w-1/3 h-48 md:h-auto relative">
+                            <!-- Mock Photo -->
+                            <img src="https://images.unsplash.com/photo-1517409257635-4428784fcce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Traffic Violation" class="w-full h-full object-cover">
+                            <div class="absolute top-3 left-3 bg-red-600/90 text-white text-xs font-bold px-3 py-1 rounded-md backdrop-blur-sm">UNPAID</div>
+                            <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-3">
+                                <p class="text-white text-xs font-mono">IMG_TS_09_XX_1234_2</p>
+                            </div>
+                        </div>
+                        <div class="p-6 md:p-8 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <p class="text-sm font-semibold text-gray-500">Challan No: <span class="text-police-blue font-mono tracking-tight">TS24001552301</span></p>
+                                        <h4 class="text-xl font-bold text-gray-900 mt-1">Without Helmet / Seatbelt</h4>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-extrabold text-gray-900">₹135</p>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 mt-4">
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Date & Time</p>
+                                        <p class="text-sm font-medium text-gray-700 flex items-center gap-2 mt-1"><i class="fa-regular fa-clock text-police-gold"></i> 05 May 2026, 09:15</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Location</p>
+                                        <p class="text-sm font-medium text-gray-700 flex items-center gap-2 mt-1"><i class="fa-solid fa-location-dot text-police-gold"></i> Jubilee Hills Checkpost</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end gap-3">
+                                <button class="text-police-blue hover:text-police-light font-semibold text-sm px-4 py-2 rounded-lg hover:bg-police-blue/5 transition-colors">
+                                    View Image
+                                </button>
+                                <button class="bg-police-green hover:bg-green-600 text-white px-6 py-2 rounded-lg font-semibold text-sm transition-colors shadow-md hover:shadow-lg flex items-center gap-2">
+                                    Pay Now <i class="fa-solid fa-arrow-right-long"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bulk Pay -->
+                    <div class="flex justify-between items-center bg-white/80 p-6 rounded-2xl border border-gray-200 mt-8">
+                        <div>
+                            <p class="text-gray-600 font-medium">Clear all pending challans for this vehicle</p>
+                        </div>
+                        <button class="bg-police-blue hover:bg-police-light text-white px-8 py-3 rounded-xl font-bold text-lg transition-colors shadow-lg hover:shadow-xl flex items-center gap-2">
+                            Pay Total ₹1,170
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Empty State / Guidelines -->
+            <div id="guidelines" class="glass-card rounded-2xl p-8 mt-12">
+                <h4 class="text-lg font-bold text-police-blue mb-4 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-police-gold"></i> Traffic Guidelines & Information</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-600 leading-relaxed">
+                    <div>
+                        <ul class="space-y-3">
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-police-green mt-1"></i> <span>Always wear a helmet while riding a two-wheeler. Both rider and pillion.</span></li>
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-police-green mt-1"></i> <span>Fasten seatbelts while driving a four-wheeler.</span></li>
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-police-green mt-1"></i> <span>Do not jump red signals or overspeed. Follow speed limits strictly.</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="space-y-3">
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-police-green mt-1"></i> <span>Never drink and drive. It risks your life and others.</span></li>
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-police-green mt-1"></i> <span>Do not use mobile phones while driving.</span></li>
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-police-green mt-1"></i> <span>Give way to emergency vehicles like ambulances and fire engines.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-police-blue pt-16 pb-8 border-t-4 border-police-gold mt-auto">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center mt-12 pt-8 border-t border-white/10">
+                <p class="text-gray-400 text-sm">&copy; 2026 Telangana State Police. All Rights Reserved.</p>
+                <p class="text-gray-500 text-xs mt-2">Designed for Citizens. Serving with Pride.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleSearch(e) {
+            e.preventDefault();
+            
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+            const btnLoader = document.getElementById('btn-loader');
+            const resultsContainer = document.getElementById('results-container');
+            const vehicleInput = document.getElementById('vehicle_no');
+            const displayVehicleNo = document.getElementById('display-vehicle-no');
+            const guidelines = document.getElementById('guidelines');
+            
+            // Loading state
+            btnText.textContent = 'Searching...';
+            btnIcon.classList.add('hidden');
+            btnLoader.classList.remove('hidden');
+            resultsContainer.classList.remove('show');
+            guidelines.style.display = 'none';
+
+            // Simulate API call delay
+            setTimeout(() => {
+                // Formatting input to upper case without spaces
+                const rawVal = vehicleInput.value.toUpperCase();
+                displayVehicleNo.textContent = rawVal;
+                
+                // Reset button
+                btnText.textContent = 'Get Challans';
+                btnIcon.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+                
+                // Show results
+                resultsContainer.classList.add('show');
+                
+            }, 800);
+        }
+    </script>
+</body>
+</html>

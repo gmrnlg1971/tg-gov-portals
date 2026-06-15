@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Mines & Geology | Govt of Telangana</title>
+    <script src="/static/tailwindcss.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f1115',
+                            grey: '#1a1d24',
+                            lightgrey: '#2a2f3a',
+                            gold: '#D4AF37',
+                            goldhover: '#B8962E',
+                            brown: '#8B5A2B',
+                            copper: '#C17745'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')",
+                        'texture': "url('https://www.transparenttextures.com/patterns/cubes.png')"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f1115;
+            color: #ffffff;
+        }
+        .glass {
+            background: rgba(26, 29, 36, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        .glass-card {
+            background: linear-gradient(145deg, rgba(42, 47, 58, 0.4) 0%, rgba(26, 29, 36, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #F4E0A0 0%, #D4AF37 50%, #B87333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-overlay {
+            background: linear-gradient(to right, #0f1115 0%, rgba(15, 17, 21, 0.8) 50%, rgba(15, 17, 21, 0.4) 100%);
+        }
+        .gold-glow {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1115;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2f3a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-brand-gold selection:text-brand-dark">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-4">
+                    <!-- Placeholder logo using an icon -->
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-gold to-brand-copper flex items-center justify-center text-brand-dark shadow-lg">
+                        <i data-lucide="gem" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-serif font-bold text-white leading-tight">Mines & Geology</h1>
+                        <p class="text-xs text-brand-gold uppercase tracking-wider font-semibold">Government of Telangana</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors">Services</a>
+                    <a href="#about" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors">About Us</a>
+                    <a href="#" class="text-sm font-medium text-gray-300 hover:text-brand-gold transition-colors">E-Citizen</a>
+                    <button class="px-5 py-2.5 rounded-md bg-brand-gold hover:bg-brand-goldhover text-brand-dark font-semibold text-sm transition-all duration-300 gold-glow hover:scale-105 shadow-xl">
+                        TS-eMining Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-hero-pattern bg-cover bg-center bg-no-repeat opacity-40 mix-blend-luminosity"></div>
+            <div class="absolute inset-0 hero-overlay"></div>
+            <!-- Grid texture overlay -->
+            <div class="absolute inset-0 bg-texture opacity-20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-gold/10 border border-brand-gold/20 text-brand-gold text-xs font-semibold uppercase tracking-widest mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse shadow-[0_0_8px_#D4AF37]"></span>
+                        Sustainable Mining Portal
+                    </div>
+                    <h2 class="text-5xl md:text-7xl font-serif font-bold leading-tight mb-6">
+                        Excavating Growth, <br />
+                        <span class="text-gradient">Securing the Future.</span>
+                    </h2>
+                    <p class="text-lg text-gray-400 mb-8 leading-relaxed max-w-xl">
+                        The Department of Mines and Geology drives Telangana's economic prosperity through sustainable mineral resource management, transparent regulatory frameworks, and seamless digital service delivery.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="px-8 py-4 rounded-md bg-brand-gold text-brand-dark font-bold hover:bg-brand-goldhover transition-all gold-glow flex items-center gap-2 group shadow-xl">
+                            Apply for Concession
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button class="px-8 py-4 rounded-md glass border border-brand-gold/30 hover:border-brand-gold/80 hover:bg-brand-lightgrey text-white font-semibold transition-all flex items-center gap-2 group">
+                            <i data-lucide="truck" class="w-5 h-5 text-brand-gold group-hover:animate-bounce"></i>
+                            Sand Booking (TSMDC)
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Hero Right Card -->
+                <div class="hidden lg:block relative">
+                    <div class="absolute -inset-0.5 bg-gradient-to-br from-brand-gold to-brand-copper rounded-2xl blur-lg opacity-30 animate-pulse"></div>
+                    <div class="relative glass p-8 rounded-2xl border border-white/10 shadow-2xl">
+                        <h3 class="text-xl font-bold text-white mb-6 border-b border-white/10 pb-4">Live Portal Statistics</h3>
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-center group">
+                                <div class="flex items-center gap-4">
+                                    <div class="p-3 rounded-lg bg-brand-gold/10 text-brand-gold border border-brand-gold/20 group-hover:scale-110 transition-transform"><i data-lucide="file-check"></i></div>
+                                    <span class="text-gray-300 font-medium">Active Leases</span>
+                                </div>
+                                <span class="text-2xl font-bold text-white font-serif">4,289</span>
+                            </div>
+                            <div class="flex justify-between items-center group">
+                                <div class="flex items-center gap-4">
+                                    <div class="p-3 rounded-lg bg-brand-copper/10 text-brand-copper border border-brand-copper/20 group-hover:scale-110 transition-transform"><i data-lucide="truck"></i></div>
+                                    <span class="text-gray-300 font-medium">E-Permits Issued Today</span>
+                                </div>
+                                <span class="text-2xl font-bold text-white font-serif">12,450</span>
+                            </div>
+                            <div class="flex justify-between items-center group">
+                                <div class="flex items-center gap-4">
+                                    <div class="p-3 rounded-lg bg-green-500/10 text-green-400 border border-green-500/20 group-hover:scale-110 transition-transform"><i data-lucide="coins"></i></div>
+                                    <span class="text-gray-300 font-medium">Revenue (FY 23-24)</span>
+                                </div>
+                                <span class="text-2xl font-bold text-white font-serif">₹7.2K Cr</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce text-gray-500">
+            <span class="text-xs uppercase tracking-widest font-semibold">Scroll</span>
+            <i data-lucide="mouse" class="w-5 h-5"></i>
+        </div>
+    </section>
+
+    <!-- Core Services -->
+    <section id="services" class="py-24 relative bg-brand-dark">
+        <!-- Decorative bg elements -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-copper/5 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-flex items-center justify-center p-2 bg-brand-gold/10 rounded-full mb-4">
+                    <i data-lucide="layout-grid" class="w-5 h-5 text-brand-gold"></i>
+                </div>
+                <h2 class="text-sm font-bold text-brand-gold uppercase tracking-widest mb-2">Citizen & Business</h2>
+                <h3 class="text-4xl font-serif font-bold text-white mb-6">Our Core Services</h3>
+                <p class="text-gray-400 text-lg">Streamlined, transparent, and fully digital platforms for mining concessions, transportation permits, and mineral regulation.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <a href="#" class="block glass-card p-8 rounded-2xl group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+                        <i data-lucide="pickaxe" class="w-32 h-32 text-brand-gold -rotate-12"></i>
+                    </div>
+                    <div class="w-16 h-16 rounded-xl bg-brand-lightgrey border border-white/5 flex items-center justify-center mb-6 group-hover:bg-brand-gold/10 group-hover:border-brand-gold/30 transition-all duration-300 shadow-lg">
+                        <i data-lucide="file-signature" class="w-8 h-8 text-brand-gold group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 font-serif">Mineral Concessions</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-8">Apply for, renew, and manage mining leases and quarry licenses seamlessly through the integrated TS-eMining portal framework.</p>
+                    <div class="flex items-center text-brand-gold text-sm font-bold uppercase tracking-wider">
+                        Access Portal <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Service 2 -->
+                <a href="#" class="block glass-card p-8 rounded-2xl group relative overflow-hidden">
+                    <div class="w-16 h-16 rounded-xl bg-brand-lightgrey border border-white/5 flex items-center justify-center mb-6 group-hover:bg-brand-gold/10 group-hover:border-brand-gold/30 transition-all duration-300 shadow-lg">
+                        <i data-lucide="smartphone-nfc" class="w-8 h-8 text-brand-gold group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 font-serif">E-Permits & Transit</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-8">Generate electronic transit passes, monitor dispatch operations, and verify mineral transportation across the state in real-time.</p>
+                    <div class="flex items-center text-brand-gold text-sm font-bold uppercase tracking-wider">
+                        Generate Permit <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Service 3 -->
+                <a href="#" class="block glass-card p-8 rounded-2xl group relative overflow-hidden">
+                    <div class="w-16 h-16 rounded-xl bg-brand-lightgrey border border-white/5 flex items-center justify-center mb-6 group-hover:bg-brand-gold/10 group-hover:border-brand-gold/30 transition-all duration-300 shadow-lg">
+                        <i data-lucide="shovel" class="w-8 h-8 text-brand-gold group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 font-serif">Sand Booking (TSMDC)</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-8">The official portal for bulk and retail sand booking, tracking delivery fleet, and managing stockyards with high transparency.</p>
+                    <div class="flex items-center text-brand-gold text-sm font-bold uppercase tracking-wider">
+                        Book Sand <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Service 4 -->
+                <a href="#" class="block glass-card p-8 rounded-2xl group relative overflow-hidden">
+                    <div class="w-16 h-16 rounded-xl bg-brand-lightgrey border border-white/5 flex items-center justify-center mb-6 group-hover:bg-brand-gold/10 group-hover:border-brand-gold/30 transition-all duration-300 shadow-lg">
+                        <i data-lucide="wallet" class="w-8 h-8 text-brand-gold group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 font-serif">Royalty & DMF Payments</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-8">Secure, direct payment gateway for seigniorage fees, royalties, District Mineral Foundation funds, and regulatory penalties.</p>
+                    <div class="flex items-center text-brand-gold text-sm font-bold uppercase tracking-wider">
+                        Make Payment <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Service 5 -->
+                <a href="#" class="block glass-card p-8 rounded-2xl group relative overflow-hidden">
+                    <div class="w-16 h-16 rounded-xl bg-brand-lightgrey border border-white/5 flex items-center justify-center mb-6 group-hover:bg-brand-gold/10 group-hover:border-brand-gold/30 transition-all duration-300 shadow-lg">
+                        <i data-lucide="map" class="w-8 h-8 text-brand-gold group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 font-serif">Geological Data & Maps</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-8">Access detailed mineral exploration reports, interactive geological maps, block auction details, and prospective areas.</p>
+                    <div class="flex items-center text-brand-gold text-sm font-bold uppercase tracking-wider">
+                        View Maps <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Service 6 -->
+                <a href="#" class="block glass-card p-8 rounded-2xl group relative overflow-hidden">
+                    <div class="w-16 h-16 rounded-xl bg-brand-lightgrey border border-white/5 flex items-center justify-center mb-6 group-hover:bg-brand-gold/10 group-hover:border-brand-gold/30 transition-all duration-300 shadow-lg">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-brand-gold group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3 font-serif">Vigilance & Reporting</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-8">Report illegal mining activities, verify permits through QR scans, and view enforcement squad actions and transparency reports.</p>
+                    <div class="flex items-center text-brand-gold text-sm font-bold uppercase tracking-wider">
+                        Report Issue <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-2 transition-transform"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Information / Map Section -->
+    <section id="about" class="py-24 border-y border-white/5 bg-brand-grey relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-gray-300 text-xs font-semibold uppercase tracking-widest mb-6">
+                        <i data-lucide="info" class="w-4 h-4 text-brand-gold"></i>
+                        About the Department
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-serif font-bold mb-6">Regulating Resources, <br/><span class="text-gradient">Maximizing Value.</span></h2>
+                    <p class="text-gray-300 mb-8 leading-relaxed text-lg">
+                        Telangana is endowed with rich mineral wealth including Coal, Limestone, Granite, Quartz, and Feldspar. The department is committed to scientific exploitation while prioritizing environmental sustainability and community welfare through the District Mineral Foundation (DMF).
+                    </p>
+                    <div class="bg-brand-dark/50 p-6 rounded-xl border border-white/5 mb-8">
+                        <ul class="space-y-5">
+                            <li class="flex items-start gap-4">
+                                <div class="mt-1 p-1 rounded-full bg-brand-gold/20 text-brand-gold shrink-0">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-white font-bold mb-1">100% Digital Processing of Leases</h5>
+                                    <p class="text-sm text-gray-400">Eliminating manual interventions for faster approvals.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="mt-1 p-1 rounded-full bg-brand-gold/20 text-brand-gold shrink-0">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-white font-bold mb-1">Drone & Satellite Monitoring</h5>
+                                    <p class="text-sm text-gray-400">Advanced technological surveillance to curb illegal mining.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <div class="mt-1 p-1 rounded-full bg-brand-gold/20 text-brand-gold shrink-0">
+                                    <i data-lucide="check" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="text-white font-bold mb-1">Transparent e-Auctioning</h5>
+                                    <p class="text-sm text-gray-400">Fair and competitive allocation of mineral blocks.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <button class="text-white border-b-2 border-brand-gold pb-1 hover:text-brand-gold transition-colors font-bold uppercase tracking-wider text-sm flex items-center gap-2 group">
+                        Read Detailed Policy 
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-2 transition-transform"></i>
+                    </button>
+                </div>
+                
+                <div class="relative rounded-2xl overflow-hidden border border-white/10 group shadow-2xl">
+                    <!-- Placeholder map/mining image -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-transparent z-10"></div>
+                    <div class="absolute inset-0 bg-brand-gold/20 mix-blend-overlay z-10 group-hover:opacity-0 transition-opacity duration-700"></div>
+                    <img src="https://images.unsplash.com/photo-1587582423116-ec07293f0395?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Mining Map" class="w-full h-[600px] object-cover scale-105 group-hover:scale-100 transition-transform duration-1000">
+                    
+                    <!-- Floating stat box -->
+                    <div class="absolute bottom-8 left-8 right-8 z-20 glass p-6 rounded-xl border border-white/20 shadow-2xl backdrop-blur-xl">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <p class="text-xs text-brand-gold uppercase tracking-widest font-bold mb-2">Statewide Coverage</p>
+                                <p class="text-2xl font-serif font-bold text-white flex items-center gap-3">
+                                    <i data-lucide="map-pinned" class="w-8 h-8 text-brand-gold"></i> 33 Districts Monitored
+                                </p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-gray-400 uppercase tracking-widest font-bold mb-1">Mineral Blocks</p>
+                                <p class="text-xl font-bold text-white">150+ <span class="text-sm font-normal text-gray-400">Identified</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0a0c0f] pt-20 pb-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-gold to-brand-copper flex items-center justify-center text-brand-dark shadow-lg">
+                            <i data-lucide="gem" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif font-bold text-white leading-none">Mines & Geology</h4>
+                            <span class="text-xs text-brand-gold uppercase tracking-widest font-semibold mt-1 block">Govt of Telangana</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-8 max-w-sm">
+                        Ensuring sustainable extraction, transparent regulation, and maximum revenue generation from Telangana's abundant mineral wealth.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-gold hover:bg-brand-gold/10 transition-all">
+                            <i data-lucide="twitter" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-gold hover:bg-brand-gold/10 transition-all">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:border-brand-gold hover:bg-brand-gold/10 transition-all">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-2">
+                    <h5 class="text-white font-bold mb-6 uppercase text-sm tracking-widest border-b border-white/10 pb-3 inline-block">Quick Links</h5>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-gold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> About Department</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-gold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Mineral Policy</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-gold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> TS-eMining Portal</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-gold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Tenders & Auctions</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h5 class="text-white font-bold mb-6 uppercase text-sm tracking-widest border-b border-white/10 pb-3 inline-block">Resources</h5>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-gold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Acts & Rules</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-gold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> GOs & Circulars</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-gold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Geological Maps</a></li>
+                        <li><a href="#" class="text-sm text-gray-400 hover:text-brand-gold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> RTI Data</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h5 class="text-white font-bold mb-6 uppercase text-sm tracking-widest border-b border-white/10 pb-3 inline-block">Contact Us</h5>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-4 p-3 rounded-lg bg-white/5 border border-white/5">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-brand-gold shrink-0 mt-0.5"></i>
+                            <span class="text-sm text-gray-300 leading-relaxed">8th Floor, BRKR Bhavan, Secretariat Road, Hyderabad, Telangana 500063</span>
+                        </li>
+                        <li class="flex items-center gap-4 p-3 rounded-lg bg-white/5 border border-white/5">
+                            <i data-lucide="phone" class="w-5 h-5 text-brand-gold shrink-0"></i>
+                            <span class="text-sm text-gray-300">040-23456789</span>
+                        </li>
+                        <li class="flex items-center gap-4 p-3 rounded-lg bg-white/5 border border-white/5">
+                            <i data-lucide="mail" class="w-5 h-5 text-brand-gold shrink-0"></i>
+                            <span class="text-sm text-gray-300">dir_mines@telangana.gov.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-gray-500">
+                    &copy; 2026 <span class="text-gray-300 font-semibold">Department of Mines & Geology</span>, Govt of Telangana. All rights reserved.
+                </p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#" class="text-gray-500 hover:text-brand-gold transition-colors text-sm font-medium">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-brand-gold transition-colors text-sm font-medium">Terms of Use</a>
+                    <a href="#" class="text-gray-500 hover:text-brand-gold transition-colors text-sm font-medium">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Lucide Icons & Scripts -->
+    <script>
+        // Initialize icons
+        lucide.createIcons();
+        
+        // Navbar blur and shrink on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-2xl', 'bg-[#0f1115]/90', 'backdrop-blur-xl');
+                nav.classList.remove('bg-transparent', 'border-white/10');
+                nav.classList.add('border-white/5');
+            } else {
+                nav.classList.remove('shadow-2xl', 'bg-[#0f1115]/90', 'backdrop-blur-xl', 'border-white/5');
+                nav.classList.add('bg-transparent', 'border-white/10');
+            }
+        });
+    </script>
+</body>
+</html>

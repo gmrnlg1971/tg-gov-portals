@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Development & Child Welfare Department | Govt of Telangana</title>
+    <meta name="description" content="Official portal for the Women Development & Child Welfare Department, Government of Telangana. Focused on nurturing children and empowering women.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="/static/tailwindcss.js"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            rose: '#E11D48',      /* Primary Deep Pink */
+                            blush: '#FFE4E6',     /* Soft Pink */
+                            lavender: '#F3E8FF',  /* Soft Purple */
+                            plum: '#7E22CE',      /* Deep Purple */
+                            gold: '#D97706',      /* Accent Gold */
+                            dark: '#1E293B',      /* Slate */
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .glass-dark {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #E11D48, #7E22CE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bg-gradient-mesh {
+            background-color: #fdf2f8;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(330,100%,90%,1) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(270,100%,90%,1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(330,100%,90%,1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(270,100%,90%,1) 0px, transparent 50%);
+        }
+
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Micro animations */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-brand-dark antialiased selection:bg-brand-rose selection:text-white">
+
+    <!-- Top Info Bar -->
+    <div class="bg-brand-rose text-white text-xs sm:text-sm font-medium py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <a href="#" class="hover:text-brand-blush transition-colors flex items-center gap-1">
+                    <i class="ph ph-phone"></i> 181 (Women Helpline)
+                </a>
+                <a href="#" class="hover:text-brand-blush transition-colors flex items-center gap-1">
+                    <i class="ph ph-phone"></i> 1098 (Child Helpline)
+                </a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="opacity-80">Government of Telangana</span>
+                <div class="flex items-center gap-2">
+                    <button class="hover:text-brand-blush transition-colors">A-</button>
+                    <button class="hover:text-brand-blush transition-colors">A</button>
+                    <button class="hover:text-brand-blush transition-colors">A+</button>
+                    <button class="hover:text-brand-blush transition-colors ml-2" title="High Contrast Mode"><i class="ph ph-moon"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 glass border-b border-white/20 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Telangana_State_Emblem.svg" alt="Telangana Emblem" class="h-12 w-auto drop-shadow-sm">
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg font-bold leading-tight text-brand-dark">WDCW Department</span>
+                        <span class="text-xs font-medium text-slate-500 uppercase tracking-wide">Government of Telangana</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-4 items-center">
+                    <a href="#" class="px-3 py-2 text-sm font-semibold text-brand-rose bg-brand-blush rounded-full transition-colors">Home</a>
+                    <a href="#" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-brand-rose hover:bg-brand-blush/50 rounded-full transition-colors">About Us</a>
+                    <div class="relative group">
+                        <button class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-brand-rose hover:bg-brand-blush/50 rounded-full transition-colors flex items-center gap-1">
+                            Services <i class="ph ph-caret-down text-xs"></i>
+                        </button>
+                        <!-- Dropdown -->
+                        <div class="absolute left-0 mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left glass rounded-xl shadow-xl border border-white/40 overflow-hidden">
+                            <a href="#" class="block px-4 py-3 text-sm text-slate-700 hover:bg-brand-blush hover:text-brand-rose">ICDS Programs</a>
+                            <a href="#" class="block px-4 py-3 text-sm text-slate-700 hover:bg-brand-blush hover:text-brand-rose">Child Protection (ICPS)</a>
+                            <a href="#" class="block px-4 py-3 text-sm text-slate-700 hover:bg-brand-blush hover:text-brand-rose">Women Welfare</a>
+                        </div>
+                    </div>
+                    <a href="#" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-brand-rose hover:bg-brand-blush/50 rounded-full transition-colors">Schemes</a>
+                    <a href="#" class="px-3 py-2 text-sm font-medium text-slate-600 hover:text-brand-rose hover:bg-brand-blush/50 rounded-full transition-colors">Recruitment</a>
+                    <a href="#" class="px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-brand-rose to-brand-plum rounded-full hover:shadow-lg hover:shadow-brand-rose/30 transition-all hover:-translate-y-0.5">Login Portal</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <button class="md:hidden p-2 text-slate-600 hover:text-brand-rose hover:bg-brand-blush rounded-full transition-colors">
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-mesh">
+        <!-- Abstract Background Elements -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-brand-rose/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-float"></div>
+        <div class="absolute bottom-10 left-10 w-72 h-72 bg-brand-plum/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-float" style="animation-delay: 2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-16 lg:py-0">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="max-w-2xl animate-slide-up">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/60 border border-brand-rose/20 text-brand-rose text-sm font-semibold mb-6 backdrop-blur-md">
+                        <i class="ph-fill ph-heart text-brand-rose"></i> Nurturing the Future
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold leading-tight mb-6 text-brand-dark">
+                        Empowering Women, <br>
+                        <span class="text-gradient">Protecting Children.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-lg font-medium">
+                        Dedicated to the holistic development, protection, and welfare of women and children across Telangana through integrated health, nutrition, and empowerment programs.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#services" class="px-6 py-3.5 text-base font-semibold text-white bg-gradient-to-r from-brand-rose to-brand-plum rounded-full shadow-lg shadow-brand-rose/25 hover:shadow-xl hover:shadow-brand-rose/40 transition-all hover:-translate-y-1 flex items-center gap-2">
+                            Explore Services <i class="ph ph-arrow-right font-bold"></i>
+                        </a>
+                        <a href="#" class="px-6 py-3.5 text-base font-semibold text-brand-plum bg-white rounded-full border border-brand-lavender hover:border-brand-plum/30 shadow-sm hover:shadow-md transition-all hover:-translate-y-1 flex items-center gap-2">
+                            <i class="ph ph-play-circle text-xl"></i> Watch Impact
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Image Grid -->
+                <div class="relative lg:h-[600px] flex items-center justify-center animate-fade-in" style="animation-delay: 0.3s;">
+                    <!-- Main Image container with glass card styling -->
+                    <div class="relative z-10 p-2 bg-white/40 backdrop-blur-md rounded-3xl border border-white shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mother and Child" class="rounded-2xl object-cover w-full h-[300px] sm:h-[400px] lg:h-[500px]">
+                        
+                        <!-- Floating Achievement Badge -->
+                        <div class="absolute -bottom-6 -left-6 glass px-6 py-4 rounded-2xl shadow-xl flex items-center gap-4 animate-float" style="animation-delay: 1s;">
+                            <div class="w-12 h-12 bg-brand-rose/10 rounded-full flex items-center justify-center text-brand-rose text-2xl">
+                                <i class="ph-fill ph-users-three"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-500 uppercase">Beneficiaries</p>
+                                <p class="text-xl font-bold text-brand-dark">2.5M+</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Schemes / Services Section -->
+    <section id="services" class="py-24 bg-white relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-dark mb-4">Core Initiatives & Services</h2>
+                <div class="h-1.5 w-20 bg-brand-rose mx-auto rounded-full mb-6"></div>
+                <p class="text-slate-600 font-medium">Discover our primary programs designed to provide nutritional support, pre-school education, and protective services across the state.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1: Anganwadi / ICDS -->
+                <div class="bg-slate-50 rounded-3xl p-8 hover-lift border border-slate-100 group">
+                    <div class="w-16 h-16 bg-brand-blush text-brand-rose rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                        <i class="ph-fill ph-baby"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3 font-serif">Anganwadi Services (ICDS)</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Early childhood care and education, supplementary nutrition, and immunization at thousands of centers.</p>
+                    <a href="#" class="inline-flex items-center font-semibold text-brand-rose hover:text-brand-plum transition-colors">
+                        Learn more <i class="ph ph-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2: Arogya Lakshmi -->
+                <div class="bg-slate-50 rounded-3xl p-8 hover-lift border border-slate-100 group">
+                    <div class="w-16 h-16 bg-brand-lavender text-brand-plum rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                        <i class="ph-fill ph-bowl-food"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3 font-serif">Arogya Lakshmi</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Providing one full nutritious meal every day to pregnant and lactating mothers to prevent maternal mortality.</p>
+                    <a href="#" class="inline-flex items-center font-semibold text-brand-plum hover:text-brand-rose transition-colors">
+                        Learn more <i class="ph ph-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3: Poshan Abhiyaan -->
+                <div class="bg-slate-50 rounded-3xl p-8 hover-lift border border-slate-100 group">
+                    <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                        <i class="ph-fill ph-plant"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3 font-serif">POSHAN Abhiyaan</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">India's flagship program to improve nutritional outcomes for children, pregnant women and lactating mothers.</p>
+                    <a href="#" class="inline-flex items-center font-semibold text-orange-600 hover:text-orange-700 transition-colors">
+                        Learn more <i class="ph ph-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 4: Women Helplines -->
+                <div class="bg-slate-50 rounded-3xl p-8 hover-lift border border-slate-100 group">
+                    <div class="w-16 h-16 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                        <i class="ph-fill ph-shield-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3 font-serif">Women Protection & Helplines</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Institutional care, counseling, and immediate rescue via the 181 Women Helpline and Sakhi Centers.</p>
+                    <a href="#" class="inline-flex items-center font-semibold text-red-600 hover:text-red-700 transition-colors">
+                        Learn more <i class="ph ph-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 5: Kalyana Lakshmi / Shaadi Mubarak -->
+                <div class="bg-slate-50 rounded-3xl p-8 hover-lift border border-slate-100 group">
+                    <div class="w-16 h-16 bg-yellow-100 text-yellow-600 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                        <i class="ph-fill ph-coins"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3 font-serif">Kalyana Lakshmi</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Financial assistance to unmarried girls aged 18+ from poorer families for their marriage expenses.</p>
+                    <a href="#" class="inline-flex items-center font-semibold text-yellow-600 hover:text-yellow-700 transition-colors">
+                        Learn more <i class="ph ph-arrow-right ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Card 6: Recruitment -->
+                <div class="bg-slate-50 rounded-3xl p-8 hover-lift border border-slate-100 group">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform">
+                        <i class="ph-fill ph-briefcase"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3 font-serif">Recruitment & Admin</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">Latest notifications for Anganwadi Teachers and Helpers. Apply online and track your application status.</p>
+                    <a href="#" class="inline-flex items-center font-semibold text-blue-600 hover:text-blue-700 transition-colors">
+                        Learn more <i class="ph ph-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Action Banner / Glassmorphism -->
+    <section class="py-20 relative">
+        <!-- Background Image -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542894565-d6d7e008df74?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center bg-fixed">
+            <div class="absolute inset-0 bg-brand-plum/80 mix-blend-multiply"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="glass-dark rounded-3xl p-10 md:p-16 text-center text-white border border-white/20 shadow-2xl">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold mb-6">Track Your Application</h2>
+                <p class="text-lg text-brand-lavender mb-10 max-w-2xl mx-auto">Have you applied for an Anganwadi position or a welfare scheme? Enter your Application ID to check your current status instantly.</p>
+                
+                <form class="flex flex-col sm:flex-row gap-4 justify-center max-w-2xl mx-auto">
+                    <input type="text" placeholder="Enter Application ID..." class="flex-1 px-6 py-4 rounded-full bg-white/10 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-brand-rose focus:bg-white/20 transition-all backdrop-blur-sm">
+                    <button type="button" class="px-8 py-4 bg-brand-rose text-white font-bold rounded-full hover:bg-white hover:text-brand-rose transition-colors shadow-lg">
+                        Check Status
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-slate-200">
+                <div class="text-center px-4">
+                    <div class="text-4xl md:text-5xl font-bold text-brand-plum mb-2 font-serif">35.7K</div>
+                    <div class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Anganwadi Centers</div>
+                </div>
+                <div class="text-center px-4">
+                    <div class="text-4xl md:text-5xl font-bold text-brand-rose mb-2 font-serif">1.8M</div>
+                    <div class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Children Enrolled</div>
+                </div>
+                <div class="text-center px-4">
+                    <div class="text-4xl md:text-5xl font-bold text-orange-500 mb-2 font-serif">450K</div>
+                    <div class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Mothers Supported</div>
+                </div>
+                <div class="text-center px-4">
+                    <div class="text-4xl md:text-5xl font-bold text-green-500 mb-2 font-serif">33</div>
+                    <div class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Districts Covered</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-slate-300 py-16 border-t-4 border-brand-rose">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Branding -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Telangana_State_Emblem.svg" alt="Emblem" class="h-10 w-auto brightness-0 invert opacity-80">
+                        <div class="flex flex-col text-white">
+                            <span class="font-serif text-lg font-bold">WDCW Portal</span>
+                            <span class="text-xs text-brand-lavender uppercase">Govt of Telangana</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6">Committed to the empowerment of women and the holistic development of children through comprehensive nutritional, educational, and protective services.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-serif text-lg">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-brand-rose transition-colors">Chief Minister's Office</a></li>
+                        <li><a href="#" class="hover:text-brand-rose transition-colors">T-WEB Portal</a></li>
+                        <li><a href="#" class="hover:text-brand-rose transition-colors">Government Orders (GOs)</a></li>
+                        <li><a href="#" class="hover:text-brand-rose transition-colors">RTI Information</a></li>
+                        <li><a href="#" class="hover:text-brand-rose transition-colors">Tenders & Procurements</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-serif text-lg">Key Portals</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-brand-rose transition-colors">Anganwadi Recruitment</a></li>
+                        <li><a href="#" class="hover:text-brand-rose transition-colors">Employee Login</a></li>
+                        <li><a href="#" class="hover:text-brand-rose transition-colors">Child Adoption Resource</a></li>
+                        <li><a href="#" class="hover:text-brand-rose transition-colors">Sakhi Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 font-serif text-lg">Contact Us</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-map-pin text-brand-rose text-lg mt-0.5"></i>
+                            <span>Directorate of Women Development & Child Welfare, <br>Ameerpet, Hyderabad - 500073</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-envelope-simple text-brand-rose text-lg"></i>
+                            <a href="mailto:dir_wdcw@telangana.gov.in" class="hover:text-white transition-colors">dir_wdcw@telangana.gov.in</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-phone text-brand-rose text-lg"></i>
+                            <span>040-23733665</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Women Development & Child Welfare Dept, Govt of Telangana. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+                    <a href="#" class="hover:text-white transition-colors">Accessibility Statement</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arogyasri Dashboard | Telangana Health</title>
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        nature: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            background-image: radial-gradient(at 0% 0%, hsla(199,89%,74%,0.2) 0px, transparent 50%),
+                              radial-gradient(at 100% 100%, hsla(142,71%,73%,0.2) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0284c7 0%, #16a34a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .status-badge {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #0ea5e9;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Dashboard Header -->
+    <header class="glass-header sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <img class="h-10 w-auto" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Seal_of_Telangana.svg/1200px-Seal_of_Telangana.svg.png" alt="State Seal">
+                <div>
+                    <h1 class="font-heading font-bold text-lg text-medical-900 leading-none">Rajiv Aarogyasri</h1>
+                    <span class="text-xs font-medium text-nature-600 uppercase tracking-wide">Beneficiary Portal</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="text-sm font-medium text-gray-500 hover:text-medical-600 transition-colors"><i class="fas fa-arrow-left mr-1"></i> Back to Main</a>
+                <div class="h-8 w-8 rounded-full bg-medical-100 flex items-center justify-center text-medical-600 cursor-pointer hover:bg-medical-200 transition-colors">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+        
+        <div class="mb-8">
+            <h2 class="text-3xl font-heading font-extrabold text-gray-900 mb-2">Coverage <span class="gradient-text">Status</span></h2>
+            <p class="text-gray-500">Check your family's health insurance coverage and recent claims history.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Search Panel -->
+            <div class="lg:col-span-1">
+                <div class="glass-panel rounded-2xl p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-medical-100 rounded-full blur-3xl -mr-10 -mt-10 opacity-60"></div>
+                    
+                    <h3 class="text-lg font-bold text-gray-800 mb-4 relative z-10">Search Beneficiary</h3>
+                    
+                    <form id="searchForm" class="relative z-10" onsubmit="handleSearch(event)">
+                        <div class="mb-4">
+                            <label for="rationCard" class="block text-sm font-medium text-gray-600 mb-1">Ration Card Number</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                                    <i class="fas fa-id-card"></i>
+                                </div>
+                                <input type="text" id="rationCard" class="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl bg-white/50 focus:ring-2 focus:ring-medical-500 focus:border-medical-500 transition-shadow outline-none backdrop-blur-sm placeholder-gray-400" placeholder="e.g. WAPXXXXXXXXX" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-medical-600 hover:bg-medical-700 text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-medical-500/30 transition-all active:scale-[0.98] flex justify-center items-center gap-2">
+                            <span id="btnText">Check Status</span>
+                            <div id="btnLoader" class="loader"></div>
+                        </button>
+                    </form>
+
+                    <div class="mt-6 pt-6 border-t border-gray-200/50 relative z-10">
+                        <div class="flex items-start gap-3 text-sm text-gray-500">
+                            <i class="fas fa-info-circle text-medical-500 mt-0.5"></i>
+                            <p>Enter your 12-digit Ration Card number to access real-time coverage details.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Area -->
+            <div class="lg:col-span-2 hidden opacity-0 transition-opacity duration-500" id="resultsArea">
+                
+                <!-- Status Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-nature-500 relative overflow-hidden">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Coverage Status</p>
+                                <h4 class="text-2xl font-bold text-gray-900 mt-1">Active</h4>
+                            </div>
+                            <div class="w-3 h-3 rounded-full bg-nature-500 status-badge mt-2"></div>
+                        </div>
+                        <p class="text-sm text-gray-600"><span class="font-medium">Family Name:</span> <span id="resName">P. Ramesh & Family</span></p>
+                        <p class="text-sm text-gray-600 mt-1"><span class="font-medium">Valid Upto:</span> 31 Dec 2026</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-6 border-l-4 border-l-medical-500">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Available Balance</p>
+                                <h4 class="text-2xl font-bold text-gray-900 mt-1">₹ 9,45,000</h4>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-medical-50 flex items-center justify-center text-medical-600">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-1.5 mt-2">
+                            <div class="bg-medical-500 h-1.5 rounded-full" style="width: 94.5%"></div>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-2">₹55,000 utilized out of ₹10,00,000</p>
+                    </div>
+                </div>
+
+                <!-- Claims Table -->
+                <div class="glass-panel rounded-2xl overflow-hidden">
+                    <div class="px-6 py-5 border-b border-gray-200/50 flex justify-between items-center bg-white/40">
+                        <h3 class="text-lg font-bold text-gray-800">Recent Claims</h3>
+                        <button class="text-sm font-medium text-medical-600 hover:text-medical-800"><i class="fas fa-download mr-1"></i> Statement</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50/50 text-xs uppercase tracking-wider text-gray-500 border-b border-gray-200/50">
+                                    <th class="px-6 py-4 font-medium">Date</th>
+                                    <th class="px-6 py-4 font-medium">Patient</th>
+                                    <th class="px-6 py-4 font-medium">Hospital</th>
+                                    <th class="px-6 py-4 font-medium">Amount</th>
+                                    <th class="px-6 py-4 font-medium">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+                                <tr class="hover:bg-white/40 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap">12 May 2026</td>
+                                    <td class="px-6 py-4 font-medium">P. Ramesh</td>
+                                    <td class="px-6 py-4">NIMS Hospital, Punjagutta</td>
+                                    <td class="px-6 py-4 font-medium">₹ 45,000</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Approved
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-white/40 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap">03 Mar 2026</td>
+                                    <td class="px-6 py-4 font-medium">P. Lakshmi</td>
+                                    <td class="px-6 py-4">Gandhi Hospital, Secunderabad</td>
+                                    <td class="px-6 py-4 font-medium">₹ 10,000</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Approved
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-6 text-center text-sm text-gray-500 glass-header">
+        <p>&copy; 2026 Department of Health, Medical & Family Welfare, Govt of Telangana.</p>
+    </footer>
+
+    <script>
+        function handleSearch(e) {
+            e.preventDefault();
+            const btnText = document.getElementById('btnText');
+            const btnLoader = document.getElementById('btnLoader');
+            const resultsArea = document.getElementById('resultsArea');
+            const input = document.getElementById('rationCard');
+
+            if(!input.value.trim()) return;
+
+            // Show loader
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'block';
+            resultsArea.classList.remove('hidden');
+            resultsArea.classList.remove('opacity-100');
+            resultsArea.classList.add('opacity-0');
+
+            // Mock API Call delay
+            setTimeout(() => {
+                btnText.style.display = 'block';
+                btnLoader.style.display = 'none';
+                
+                // Show results
+                resultsArea.classList.remove('hidden');
+                // trigger reflow
+                void resultsArea.offsetWidth;
+                resultsArea.classList.add('opacity-100');
+            }, 800);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telangana ePASS - Electronic Payment & Application System of Scholarships</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    
+    <!-- Custom Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        },
+                        accent: {
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(20, 184, 166, 0.2);
+            border-color: rgba(20, 184, 166, 0.3);
+        }
+
+        /* Custom Gradients */
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+        }
+        
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(to right, #0d9488, #2563eb);
+        }
+
+        /* Micro-animations */
+        .icon-wrapper {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .glass-card:hover .icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+            background-color: #14b8a6;
+            color: white;
+        }
+
+        /* Decorative shapes */
+        .shape-blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 overflow-x-hidden selection:bg-brand-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-4 rounded-2xl">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Emblem_of_Telangana.svg/1200px-Emblem_of_Telangana.svg.png" alt="Telangana Logo" class="h-12 w-auto">
+                    <div class="flex flex-col">
+                        <span class="font-heading font-bold text-2xl text-slate-900 leading-tight">ePASS</span>
+                        <span class="text-xs font-medium text-brand-600 uppercase tracking-wider">Govt. of Telangana</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Schemes</a>
+                    <a href="#status" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Track Status</a>
+                    <a href="#" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Institutions</a>
+                    <div class="h-6 w-px bg-slate-300"></div>
+                    <button class="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 flex items-center gap-2">
+                        <i class="fa-regular fa-user"></i> Login
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-600 hover:text-slate-900 focus:outline-none p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center bg-gradient-primary">
+        <!-- Animated Background Blobs -->
+        <div class="shape-blob bg-brand-300 w-96 h-96 rounded-full top-0 left-0 animate-blob mix-blend-multiply"></div>
+        <div class="shape-blob bg-blue-300 w-96 h-96 rounded-full top-20 right-20 animate-blob animation-delay-2000 mix-blend-multiply"></div>
+        <div class="shape-blob bg-purple-300 w-80 h-80 rounded-full -bottom-20 left-40 animate-blob animation-delay-4000 mix-blend-multiply"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Hero Content -->
+                <div class="lg:w-1/2 lg:pr-12 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-100 text-brand-700 font-medium text-sm mb-6 border border-brand-200">
+                        <span class="relative flex h-3 w-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-500"></span>
+                        </span>
+                        Direct Benefit Transfer (DBT) Active
+                    </div>
+                    <h1 class="font-heading text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-[1.1]">
+                        Empowering Education.<br>
+                        <span class="text-gradient">Bridging Futures.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        The Electronic Payment & Application System of Scholarships ensures transparent, efficient, and timely financial aid for students across Telangana.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-slate-900 hover:bg-slate-800 text-white px-8 py-4 rounded-xl font-medium transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1 flex items-center justify-center gap-3">
+                            Apply for Scholarship <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button class="glass hover:bg-white text-slate-800 px-8 py-4 rounded-xl font-medium transition-all flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-magnifying-glass"></i> Check Status
+                        </button>
+                    </div>
+
+                    <!-- Quick Stats in Hero -->
+                    <div class="mt-12 grid grid-cols-3 gap-6 pt-8 border-t border-slate-200/60">
+                        <div>
+                            <div class="text-2xl font-bold text-slate-900 font-heading">2M+</div>
+                            <div class="text-sm text-slate-500 font-medium">Students Benefited</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-slate-900 font-heading">₹4.5K Cr</div>
+                            <div class="text-sm text-slate-500 font-medium">Funds Disbursed</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-slate-900 font-heading">15K+</div>
+                            <div class="text-sm text-slate-500 font-medium">Institutions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image/Graphic -->
+                <div class="lg:w-1/2 relative hidden md:block">
+                    <div class="relative w-full aspect-square max-w-lg mx-auto animate-float">
+                        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop" alt="Students" class="rounded-3xl shadow-2xl object-cover w-full h-full border-4 border-white/50">
+                        
+                        <!-- Floating Badges -->
+                        <div class="absolute -bottom-6 -left-6 glass-card p-4 rounded-2xl flex items-center gap-4 animate-fade-in-up" style="animation-delay: 0.5s;">
+                            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-xl">
+                                <i class="fa-solid fa-check-double"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">Aadhaar Linked</div>
+                                <div class="text-xs text-slate-500">Secure Biometric Verification</div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -top-6 -right-6 glass-card p-4 rounded-2xl flex items-center gap-4 animate-fade-in-up" style="animation-delay: 0.8s;">
+                            <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xl">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold text-slate-900">100% DBT</div>
+                                <div class="text-xs text-slate-500">Direct to Bank Account</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Services Section -->
+    <section id="services" class="py-24 relative bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-brand-600 font-semibold tracking-wide uppercase text-sm mb-3">Our Services</h2>
+                <h3 class="font-heading text-4xl font-bold text-slate-900 mb-6">Comprehensive Scholarship Schemes</h3>
+                <p class="text-slate-600 text-lg">Catering to diverse educational needs, ePASS provides financial assistance across various levels of education and welfare categories.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <a href="#" class="block group">
+                    <div class="glass-card h-full rounded-3xl p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+                        <div class="icon-wrapper w-14 h-14 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl mb-6 relative z-10">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h4 class="font-heading text-xl font-bold text-slate-900 mb-3 group-hover:text-brand-600 transition-colors">Post-Matric Scholarships</h4>
+                        <p class="text-slate-600 mb-6 leading-relaxed">Financial aid for students pursuing Degree, PG, Engineering, Medicine, and other professional courses.</p>
+                        <div class="flex items-center text-brand-600 font-medium text-sm">
+                            Apply Now <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-2"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="#" class="block group">
+                    <div class="glass-card h-full rounded-3xl p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+                        <div class="icon-wrapper w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-6 relative z-10">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                        <h4 class="font-heading text-xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">Pre-Matric Scholarships</h4>
+                        <p class="text-slate-600 mb-6 leading-relaxed">Support for students in lower classes to reduce dropout rates and encourage foundational education.</p>
+                        <div class="flex items-center text-blue-600 font-medium text-sm">
+                            Apply Now <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-2"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="#" class="block group">
+                    <div class="glass-card h-full rounded-3xl p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+                        <div class="icon-wrapper w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-6 relative z-10">
+                            <i class="fa-solid fa-plane-departure"></i>
+                        </div>
+                        <h4 class="font-heading text-xl font-bold text-slate-900 mb-3 group-hover:text-purple-600 transition-colors">Overseas Scholarships</h4>
+                        <p class="text-slate-600 mb-6 leading-relaxed">Funding for meritorious students aiming to pursue higher education in top universities abroad.</p>
+                        <div class="flex items-center text-purple-600 font-medium text-sm">
+                            View Details <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-2"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="#" class="block group">
+                    <div class="glass-card h-full rounded-3xl p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-pink-50 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+                        <div class="icon-wrapper w-14 h-14 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center text-2xl mb-6 relative z-10">
+                            <i class="fa-solid fa-ring"></i>
+                        </div>
+                        <h4 class="font-heading text-xl font-bold text-slate-900 mb-3 group-hover:text-pink-600 transition-colors">Kalyana Lakshmi & Shaadi Mubarak</h4>
+                        <p class="text-slate-600 mb-6 leading-relaxed">Welfare scheme providing financial assistance for marriages to alleviate distress in poor families.</p>
+                        <div class="flex items-center text-pink-600 font-medium text-sm">
+                            Apply Now <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-2"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 5 -->
+                <a href="#" class="block group">
+                    <div class="glass-card h-full rounded-3xl p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-orange-50 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+                        <div class="icon-wrapper w-14 h-14 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center text-2xl mb-6 relative z-10">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h4 class="font-heading text-xl font-bold text-slate-900 mb-3 group-hover:text-orange-600 transition-colors">Corporate Admissions</h4>
+                        <p class="text-slate-600 mb-6 leading-relaxed">Facilitates admissions for deserving students into top-tier corporate educational institutions.</p>
+                        <div class="flex items-center text-orange-600 font-medium text-sm">
+                            Register <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-2"></i>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Card 6 -->
+                <a href="#" class="block group">
+                    <div class="glass-card h-full rounded-3xl p-8 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-teal-50 rounded-bl-full -mr-16 -mt-16 transition-transform group-hover:scale-110"></div>
+                        <div class="icon-wrapper w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-6 relative z-10">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <h4 class="font-heading text-xl font-bold text-slate-900 mb-3 group-hover:text-teal-600 transition-colors">Skill Upgradation</h4>
+                        <p class="text-slate-600 mb-6 leading-relaxed">Coaching support for competitive exams like GRE, GMAT, IELTS, TOEFL, and civil services.</p>
+                        <div class="flex items-center text-teal-600 font-medium text-sm">
+                            Explore <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-2"></i>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracker / Status Section -->
+    <section id="status" class="py-24 bg-slate-900 relative overflow-hidden">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="glass-dark rounded-3xl p-8 lg:p-12 border border-slate-700/50">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+                    <div class="lg:w-1/2">
+                        <span class="inline-block py-1 px-3 rounded-full bg-brand-500/20 text-brand-400 text-sm font-semibold mb-4 border border-brand-500/30">Real-time Tracking</span>
+                        <h3 class="font-heading text-3xl lg:text-4xl font-bold text-white mb-4">Track Your Application Status</h3>
+                        <p class="text-slate-400 text-lg mb-8">Enter your details to instantly view the current status of your scholarship application, document verification, or fund disbursement.</p>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-800/50 rounded-2xl p-4 border border-slate-700">
+                                <i class="fa-solid fa-file-invoice text-brand-400 text-2xl mb-2"></i>
+                                <div class="text-white font-semibold">Application Status</div>
+                            </div>
+                            <div class="bg-slate-800/50 rounded-2xl p-4 border border-slate-700">
+                                <i class="fa-solid fa-building-columns text-blue-400 text-2xl mb-2"></i>
+                                <div class="text-white font-semibold">Bank Remittance</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/2 w-full">
+                        <div class="bg-white rounded-3xl p-8 shadow-2xl">
+                            <h4 class="font-heading text-xl font-bold text-slate-900 mb-6">Quick Status Check</h4>
+                            <form class="space-y-5">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">Application Number</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all" placeholder="Enter your application ID">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">Academic Year</label>
+                                    <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition-all appearance-none bg-white">
+                                        <option>2023-2024</option>
+                                        <option>2022-2023</option>
+                                        <option>2021-2022</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3.5 rounded-xl transition-colors shadow-lg shadow-brand-500/30">
+                                    Get Status
+                                </button>
+                            </form>
+                            <div class="mt-6 text-center">
+                                <a href="#" class="text-sm text-brand-600 font-medium hover:underline">Having trouble? File a Grievance</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Links & Notices -->
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Notifications -->
+                <div class="glass-card rounded-3xl p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="font-heading text-2xl font-bold text-slate-900 flex items-center gap-3">
+                            <i class="fa-regular fa-bell text-brand-600"></i> Latest Updates
+                        </h4>
+                        <a href="#" class="text-sm font-medium text-brand-600 hover:underline">View All</a>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-brand-200 transition-colors">
+                            <span class="text-xs font-semibold text-red-500 bg-red-50 px-2 py-1 rounded-md mb-2 inline-block">NEW</span>
+                            <p class="text-slate-700 text-sm font-medium">Last date for fresh applications for Post-Matric scholarships extended to 31st August.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-brand-200 transition-colors">
+                            <span class="text-xs font-semibold text-brand-600 bg-brand-50 px-2 py-1 rounded-md mb-2 inline-block">NOTICE</span>
+                            <p class="text-slate-700 text-sm font-medium">Mandatory biometric authentication for all renewal students at designated MeeSeva centers.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-brand-200 transition-colors">
+                            <span class="text-xs font-semibold text-brand-600 bg-brand-50 px-2 py-1 rounded-md mb-2 inline-block">UPDATE</span>
+                            <p class="text-slate-700 text-sm font-medium">Overseas scholarship applications for Spring intake are now open.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Action Buttons -->
+                <div class="grid grid-cols-2 gap-4">
+                    <a href="#" class="glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:bg-brand-50 transition-colors group">
+                        <div class="w-16 h-16 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                        </div>
+                        <h5 class="font-bold text-slate-900 mb-1">Upload Documents</h5>
+                        <p class="text-xs text-slate-500">Submit required certificates</p>
+                    </a>
+                    <a href="#" class="glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:bg-blue-50 transition-colors group">
+                        <div class="w-16 h-16 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-fingerprint"></i>
+                        </div>
+                        <h5 class="font-bold text-slate-900 mb-1">Biometric Auth</h5>
+                        <p class="text-xs text-slate-500">MeeSeva authentication info</p>
+                    </a>
+                    <a href="#" class="glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:bg-orange-50 transition-colors group">
+                        <div class="w-16 h-16 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h5 class="font-bold text-slate-900 mb-1">Grievances</h5>
+                        <p class="text-xs text-slate-500">Register or track complaints</p>
+                    </a>
+                    <a href="#" class="glass-card rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:bg-purple-50 transition-colors group">
+                        <div class="w-16 h-16 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-building-user"></i>
+                        </div>
+                        <h5 class="font-bold text-slate-900 mb-1">College Logins</h5>
+                        <p class="text-xs text-slate-500">Portal for institutions</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 pt-20 pb-10 border-t-4 border-brand-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Emblem_of_Telangana.svg/1200px-Emblem_of_Telangana.svg.png" alt="Telangana Logo" class="h-10 w-auto opacity-90">
+                        <span class="font-heading font-bold text-2xl text-white">ePASS</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Electronic Payment & Application System of Scholarships. An initiative by the Government of Telangana to ensure seamless financial aid for students.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition-colors">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-brand-600 hover:text-white transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">About ePASS</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Eligible Colleges</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Fee Structure</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Student Bank Details</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Downloads</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">User Manuals</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Lodge a Grievance</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Track Grievance Status</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-brand-400 text-sm transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-brand-500 mt-1"></i>
+                            <span class="text-slate-400 text-sm">Project Monitoring Unit,<br>SPIU, Ground Floor,<br>DSS Bhavan, Masab Tank,<br>Hyderabad</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brand-500"></i>
+                            <span class="text-slate-400 text-sm">040-23390228 (General Issues)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brand-500"></i>
+                            <span class="text-slate-400 text-sm">help.telanganaepass@cgg.gov.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm text-center md:text-left">
+                    &copy; 2026 Government of Telangana. Designed & Developed by Centre for Good Governance (CGG).
+                </p>
+                <div class="flex space-x-6 text-sm text-slate-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+                    <a href="#" class="hover:text-white transition-colors">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for interactivity -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('py-0');
+                navbar.firstElementChild.classList.add('shadow-md', 'bg-white/90');
+                navbar.firstElementChild.classList.remove('mt-4', 'glass');
+            } else {
+                navbar.classList.remove('py-0');
+                navbar.firstElementChild.classList.remove('shadow-md', 'bg-white/90');
+                navbar.firstElementChild.classList.add('mt-4', 'glass');
+            }
+        });
+    </script>
+</body>
+</html>

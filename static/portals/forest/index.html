@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telangana Forest Department</title>
+    <script src="/static/tailwindcss.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f2f7f4',
+                            100: '#e1efe6',
+                            200: '#c5e0d0',
+                            300: '#9bc8af',
+                            400: '#6ca988',
+                            500: '#4a8d67',
+                            600: '#367050',
+                            700: '#2d5a42',
+                            800: '#264836',
+                            900: '#203b2d',
+                            950: '#112119',
+                        },
+                        earth: {
+                            400: '#b48a66',
+                            500: '#9b734d',
+                            600: '#825c3a',
+                        }
+                    },
+                    backgroundImage: {
+                        'pattern-overlay': "url('data:image/svg+xml,%3Csvg width=\\'60\\' height=\\'60\\' viewBox=\\'0 0 60 60\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'none\\' fill-rule=\\'evenodd\\'%3E%3Cg fill=\\'%232d5a42\\' fill-opacity=\\'0.03\\'%3E%3Cpath d=\\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(225, 239, 230, 0.5);
+            box-shadow: 0 10px 30px rgba(32, 59, 45, 0.05);
+        }
+        .glass-dark {
+            background: rgba(17, 33, 25, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+        
+        /* Micro-animations */
+        .hover-lift {
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(32, 59, 45, 0.08);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #4a8d67;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        
+        /* Gradient text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, #2d5a42, #6ca988);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f2f7f4; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6ca988; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a8d67; 
+        }
+    </style>
+</head>
+<body class="bg-forest-50 text-forest-900 font-sans antialiased overflow-x-hidden bg-pattern-overlay selection:bg-forest-200 selection:text-forest-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-500" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <div class="flex items-center gap-4 group cursor-pointer">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-forest-600 to-forest-800 text-white flex items-center justify-center shadow-lg group-hover:shadow-forest-500/30 transition-shadow">
+                        <i class="fa-solid fa-leaf text-2xl group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-serif font-bold leading-none text-forest-900 drop-shadow-sm transition-colors" id="nav-title">Forest Department</h1>
+                        <p class="text-[10px] md:text-xs font-semibold text-forest-600 uppercase tracking-[0.15em] mt-1" id="nav-subtitle">Govt. of Telangana</p>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex space-x-10 items-center">
+                    <a href="#" class="nav-link text-forest-900 font-medium text-sm tracking-wide" id="link-1">Home</a>
+                    <a href="#" class="nav-link text-forest-900 font-medium text-sm tracking-wide" id="link-2">About Us</a>
+                    <a href="#" class="nav-link text-forest-900 font-medium text-sm tracking-wide" id="link-3">Services</a>
+                    <a href="#" class="nav-link text-forest-900 font-medium text-sm tracking-wide" id="link-4">Haritha Haram</a>
+                    <a href="#" class="nav-link text-forest-900 font-medium text-sm tracking-wide" id="link-5">Ecotourism</a>
+                    <button class="bg-forest-800 hover:bg-forest-700 text-white px-7 py-3 rounded-full text-sm font-semibold transition-all shadow-md hover:shadow-xl hover:-translate-y-0.5 flex items-center gap-2">
+                        <i class="fa-regular fa-user"></i> Citizen Login
+                    </button>
+                </div>
+                
+                <div class="lg:hidden flex items-center">
+                    <button class="text-forest-900 focus:outline-none p-2 rounded-full hover:bg-forest-100 transition-colors" id="mobile-menu-btn">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-[100svh] flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Parallax effect -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80" alt="Lush Forest" class="w-full h-full object-cover scale-105 animate-[pulse_20s_ease-in-out_infinite_alternate]" />
+            <div class="absolute inset-0 bg-gradient-to-r from-forest-950/90 via-forest-900/60 to-forest-900/20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-16">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center glass-dark py-1.5 px-4 rounded-full mb-8 fade-in-up border border-forest-400/30 shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse mr-3"></span>
+                    <span class="text-forest-100 text-xs font-bold tracking-[0.2em] uppercase">Preserving Nature, Securing Future</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-serif font-extrabold text-white leading-[1.1] mb-6 fade-in-up delay-100 drop-shadow-lg">
+                    Telanganaku <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-forest-300 to-green-200">Haritha Haram</span>
+                </h1>
+                <p class="text-lg md:text-xl text-forest-50 mb-10 font-light max-w-2xl leading-relaxed fade-in-up delay-200 drop-shadow">
+                    A flagship initiative to increase the green cover of the state from 24% to 33%. Join hands in restoring our ecological balance through our citizen services.
+                </p>
+                <div class="flex flex-wrap gap-5 fade-in-up delay-300">
+                    <button class="bg-white text-forest-900 px-8 py-4 rounded-full font-bold transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.3)] flex items-center gap-2 group">
+                        Explore Services <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <button class="glass-dark hover:bg-white/10 text-white px-8 py-4 rounded-full font-medium transition-all flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                            <i class="fa-solid fa-play text-xs"></i>
+                        </div>
+                        Watch the Vision
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center animate-bounce text-white/70">
+            <span class="text-[10px] tracking-[0.2em] uppercase mb-3 font-semibold">Discover More</span>
+            <i class="fa-solid fa-arrow-down-long"></i>
+        </div>
+    </section>
+
+    <!-- Key Stats / Quick Info -->
+    <div class="relative z-20 -mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-up delay-300">
+        <div class="glass-panel rounded-3xl p-8 md:p-10 grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-forest-200/50 relative overflow-hidden">
+            <!-- Decorative blur -->
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-forest-300 rounded-full mix-blend-multiply filter blur-2xl opacity-30"></div>
+            
+            <div class="text-center px-4 hover:-translate-y-2 transition-transform cursor-pointer duration-300 group">
+                <div class="w-14 h-14 mx-auto bg-forest-50 border border-forest-100 text-forest-600 rounded-2xl flex items-center justify-center mb-4 shadow-sm group-hover:bg-forest-600 group-hover:text-white transition-colors duration-300">
+                    <i class="fa-solid fa-tree text-2xl"></i>
+                </div>
+                <h3 class="text-4xl font-extrabold text-forest-900 font-serif tracking-tight">33<span class="text-forest-400 text-2xl">%</span></h3>
+                <p class="text-sm text-forest-600 font-medium mt-2">Green Cover Goal</p>
+            </div>
+            <div class="text-center px-4 hover:-translate-y-2 transition-transform cursor-pointer duration-300 group">
+                <div class="w-14 h-14 mx-auto bg-earth-400/10 border border-earth-400/20 text-earth-600 rounded-2xl flex items-center justify-center mb-4 shadow-sm group-hover:bg-earth-600 group-hover:text-white transition-colors duration-300">
+                    <i class="fa-solid fa-paw text-2xl"></i>
+                </div>
+                <h3 class="text-4xl font-extrabold text-forest-900 font-serif tracking-tight">12<span class="text-forest-400 text-2xl">+</span></h3>
+                <p class="text-sm text-forest-600 font-medium mt-2">Wildlife Sanctuaries</p>
+            </div>
+            <div class="text-center px-4 hover:-translate-y-2 transition-transform cursor-pointer duration-300 group">
+                <div class="w-14 h-14 mx-auto bg-forest-50 border border-forest-100 text-forest-600 rounded-2xl flex items-center justify-center mb-4 shadow-sm group-hover:bg-forest-600 group-hover:text-white transition-colors duration-300">
+                    <i class="fa-solid fa-leaf text-2xl"></i>
+                </div>
+                <h3 class="text-4xl font-extrabold text-forest-900 font-serif tracking-tight">280<span class="text-forest-400 text-2xl">Cr+</span></h3>
+                <p class="text-sm text-forest-600 font-medium mt-2">Saplings Planted</p>
+            </div>
+            <div class="text-center px-4 hover:-translate-y-2 transition-transform cursor-pointer duration-300 group">
+                <div class="w-14 h-14 mx-auto bg-earth-400/10 border border-earth-400/20 text-earth-600 rounded-2xl flex items-center justify-center mb-4 shadow-sm group-hover:bg-earth-600 group-hover:text-white transition-colors duration-300">
+                    <i class="fa-solid fa-campground text-2xl"></i>
+                </div>
+                <h3 class="text-4xl font-extrabold text-forest-900 font-serif tracking-tight">15<span class="text-forest-400 text-2xl">+</span></h3>
+                <p class="text-sm text-forest-600 font-medium mt-2">Ecotourism Spots</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Services Section -->
+    <section class="pt-32 pb-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="w-8 h-0.5 bg-earth-500"></span>
+                        <span class="text-earth-600 font-bold tracking-[0.2em] uppercase text-xs">Citizen Services</span>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-forest-900">Explore Our <span class="text-gradient">Digital Portal</span></h2>
+                </div>
+                <p class="text-forest-600 text-lg md:text-right max-w-sm">
+                    Access official services seamlessly, from eco-tourism bookings to timber transit permits.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-[2rem] p-3 hover-lift border border-forest-100/60 shadow-sm group relative">
+                    <div class="h-56 relative rounded-[1.5rem] overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Haritha Haram" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-900/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
+                            <i class="fa-solid fa-seedling text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <h3 class="text-2xl font-bold text-forest-900 font-serif mb-3">Haritha Haram</h3>
+                        <p class="text-forest-600/80 text-sm mb-6 line-clamp-2 leading-relaxed">Participate in the flagship afforestation program. Request saplings, geo-tag plantations, and track survival rates across Telangana.</p>
+                        <a href="#" class="inline-flex items-center justify-center w-full py-3.5 rounded-xl bg-forest-50 text-forest-700 font-semibold hover:bg-forest-600 hover:text-white transition-colors group/link border border-forest-100">
+                            Access Portal <i class="fa-solid fa-arrow-right ml-2 transform group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-[2rem] p-3 hover-lift border border-forest-100/60 shadow-sm group relative">
+                    <div class="h-56 relative rounded-[1.5rem] overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Wildlife Sanctuary" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-900/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
+                            <i class="fa-solid fa-hippo text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <h3 class="text-2xl font-bold text-forest-900 font-serif mb-3">Wildlife Sanctuaries</h3>
+                        <p class="text-forest-600/80 text-sm mb-6 line-clamp-2 leading-relaxed">Book safari tickets, reserve accommodation at forest guest houses, and explore the rich biodiversity of Telangana safely.</p>
+                        <a href="#" class="inline-flex items-center justify-center w-full py-3.5 rounded-xl bg-forest-50 text-forest-700 font-semibold hover:bg-forest-600 hover:text-white transition-colors group/link border border-forest-100">
+                            Book Tickets <i class="fa-solid fa-arrow-right ml-2 transform group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-[2rem] p-3 hover-lift border border-forest-100/60 shadow-sm group relative">
+                    <div class="h-56 relative rounded-[1.5rem] overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1590001155093-a3c66ab0c3ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Timber Transit" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-900/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
+                            <i class="fa-solid fa-truck-fast text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <h3 class="text-2xl font-bold text-forest-900 font-serif mb-3">Timber Transit</h3>
+                        <p class="text-forest-600/80 text-sm mb-6 line-clamp-2 leading-relaxed">Apply for online transit permits for timber and bamboo. Track application status and verify e-permits with zero hassle.</p>
+                        <a href="#" class="inline-flex items-center justify-center w-full py-3.5 rounded-xl bg-forest-50 text-forest-700 font-semibold hover:bg-forest-600 hover:text-white transition-colors group/link border border-forest-100">
+                            Apply e-Permit <i class="fa-solid fa-arrow-right ml-2 transform group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-[2rem] p-3 hover-lift border border-forest-100/60 shadow-sm group relative">
+                    <div class="h-56 relative rounded-[1.5rem] overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ecotourism" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-900/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
+                            <i class="fa-solid fa-map-location-dot text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <h3 class="text-2xl font-bold text-forest-900 font-serif mb-3">Ecotourism Spots</h3>
+                        <p class="text-forest-600/80 text-sm mb-6 line-clamp-2 leading-relaxed">Discover pristine nature trails, spectacular waterfalls, and camping sites curated for sustainable tourism experiences.</p>
+                        <a href="#" class="inline-flex items-center justify-center w-full py-3.5 rounded-xl bg-forest-50 text-forest-700 font-semibold hover:bg-forest-600 hover:text-white transition-colors group/link border border-forest-100">
+                            Explore Destinations <i class="fa-solid fa-arrow-right ml-2 transform group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="bg-white rounded-[2rem] p-3 hover-lift border border-forest-100/60 shadow-sm group relative">
+                    <div class="h-56 relative rounded-[1.5rem] overflow-hidden mb-5">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nursery Management" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-900/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white border border-white/30">
+                            <i class="fa-solid fa-plant-wilt text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <h3 class="text-2xl font-bold text-forest-900 font-serif mb-3">Nursery Info</h3>
+                        <p class="text-forest-600/80 text-sm mb-6 line-clamp-2 leading-relaxed">Locate the nearest government nurseries, check live sapling availability, and learn about native plant species for your area.</p>
+                        <a href="#" class="inline-flex items-center justify-center w-full py-3.5 rounded-xl bg-forest-50 text-forest-700 font-semibold hover:bg-forest-600 hover:text-white transition-colors group/link border border-forest-100">
+                            Find Nursery <i class="fa-solid fa-arrow-right ml-2 transform group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- View All Services -->
+                <div class="rounded-[2rem] p-3 hover-lift group relative overflow-hidden flex">
+                    <div class="absolute inset-0 bg-gradient-to-br from-forest-800 to-forest-950 z-0"></div>
+                    <div class="absolute inset-0 bg-pattern-overlay opacity-20 z-0"></div>
+                    
+                    <div class="relative z-10 w-full rounded-[1.5rem] border border-white/10 flex flex-col items-center justify-center text-center p-10">
+                        <div class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-sm text-white flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-500 border border-white/20">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white font-serif mb-3">All Services</h3>
+                        <p class="text-forest-200 text-sm mb-8 leading-relaxed max-w-xs">Access NOCs, sawmill licenses, forest fire alerts, grievance redressal and more.</p>
+                        <button class="bg-white text-forest-900 hover:bg-forest-100 px-8 py-3.5 rounded-xl font-bold transition-colors w-full">
+                            View Directory
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency/Contact Banner -->
+    <section class="py-10 relative overflow-hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24">
+        <div class="relative rounded-[2.5rem] overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Forest Background" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-900/90 to-forest-800/80"></div>
+            </div>
+            
+            <div class="relative z-10 p-10 md:p-16 flex flex-col lg:flex-row items-center justify-between gap-10">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-500/20 text-red-300 text-xs font-bold uppercase tracking-wider mb-4 border border-red-500/30">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                        Emergency Response
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-serif font-bold text-white mb-4 leading-tight">Report Forest Fire or Wildlife Emergency</h2>
+                    <p class="text-forest-200 text-lg font-light">Our specialized task force is available 24/7 for immediate assistance, rescue operations, and reporting of environmental crimes.</p>
+                </div>
+                <div class="flex-shrink-0 flex flex-col w-full lg:w-auto">
+                    <a href="tel:18004255364" class="bg-white hover:bg-forest-50 text-forest-900 px-8 py-5 rounded-2xl font-extrabold text-2xl transition-transform hover:scale-105 flex items-center justify-center gap-4 shadow-xl">
+                        <div class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+                            <i class="fa-solid fa-phone-volume animate-pulse"></i>
+                        </div>
+                        1800-425-5364
+                    </a>
+                    <p class="text-center text-white/60 text-xs mt-4 uppercase tracking-widest">Toll Free Helpline</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-forest-950 text-forest-200 pt-24 pb-12 border-t border-forest-800 relative overflow-hidden">
+        <div class="absolute inset-0 bg-pattern-overlay opacity-5 z-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
+                <div class="lg:col-span-4">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-forest-600 to-forest-800 text-white flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-leaf text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-serif font-bold text-white leading-none">Forest Department</h4>
+                            <p class="text-[10px] text-forest-400 uppercase tracking-widest mt-1">Telangana State</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-forest-400 mb-8 leading-relaxed font-light">
+                        Aranya Bhavan, Saifabad, Hyderabad, Telangana - 500004. <br><br>
+                        Dedicated to the protection, conservation, and sustainable development of forests and wildlife for future generations.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-full bg-forest-900 border border-forest-800 flex items-center justify-center hover:bg-forest-700 hover:border-forest-600 hover:text-white transition-all"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-forest-900 border border-forest-800 flex items-center justify-center hover:bg-forest-700 hover:border-forest-600 hover:text-white transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-forest-900 border border-forest-800 flex items-center justify-center hover:bg-forest-700 hover:border-forest-600 hover:text-white transition-all"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-forest-900 border border-forest-800 flex items-center justify-center hover:bg-forest-700 hover:border-forest-600 hover:text-white transition-all"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-2 lg:col-start-6">
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Quick Links</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-forest-400 hover:text-white transition-colors text-sm flex items-center group"><span class="w-1.5 h-1.5 rounded-full bg-forest-700 mr-3 group-hover:bg-forest-400 transition-colors"></span> About Us</a></li>
+                        <li><a href="#" class="text-forest-400 hover:text-white transition-colors text-sm flex items-center group"><span class="w-1.5 h-1.5 rounded-full bg-forest-700 mr-3 group-hover:bg-forest-400 transition-colors"></span> Acts & Rules</a></li>
+                        <li><a href="#" class="text-forest-400 hover:text-white transition-colors text-sm flex items-center group"><span class="w-1.5 h-1.5 rounded-full bg-forest-700 mr-3 group-hover:bg-forest-400 transition-colors"></span> Tenders</a></li>
+                        <li><a href="#" class="text-forest-400 hover:text-white transition-colors text-sm flex items-center group"><span class="w-1.5 h-1.5 rounded-full bg-forest-700 mr-3 group-hover:bg-forest-400 transition-colors"></span> RTI Act</a></li>
+                        <li><a href="#" class="text-forest-400 hover:text-white transition-colors text-sm flex items-center group"><span class="w-1.5 h-1.5 rounded-full bg-forest-700 mr-3 group-hover:bg-forest-400 transition-colors"></span> Contact Info</a></li>
+                    </ul>
+                </div>
+                
+                <div class="lg:col-span-3">
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Major Initiatives</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-forest-400 hover:text-white transition-colors text-sm flex items-center group"><span class="w-1.5 h-1.5 rounded-full bg-forest-700 mr-3 group-hover:bg-forest-400 transition-colors"></span> Telanganaku Haritha Haram</a></li>
+                        <li><a href="#" class="text-forest-400 hover:text-white transition-colors text-sm flex items-center group"><span class="w-1.5 h-1.5 rounded-full bg-forest-700 mr-3 group-hover:bg-forest-400 transition-colors"></span> Urban Forest Parks</a></li>
+                        <li><a href="#" class="text-forest-400 hover:text-white transition-colors text-sm flex items-center group"><span class="w-1.5 h-1.5 rounded-full bg-forest-700 mr-3 group-hover:bg-forest-400 transition-colors"></span> CAFA Funds</a></li>
+                        <li><a href="#" class="text-forest-400 hover:text-white transition-colors text-sm flex items-center group"><span class="w-1.5 h-1.5 rounded-full bg-forest-700 mr-3 group-hover:bg-forest-400 transition-colors"></span> Biodiversity Board</a></li>
+                    </ul>
+                </div>
+                
+                <div class="lg:col-span-3">
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm">Stay Updated</h4>
+                    <p class="text-sm text-forest-400 mb-4 font-light">Subscribe to receive monthly updates on conservation efforts.</p>
+                    <form class="flex flex-col gap-3">
+                        <div class="relative">
+                            <input type="email" placeholder="Your Email Address" class="w-full bg-forest-900/50 border border-forest-800 rounded-xl pl-4 pr-12 py-3.5 focus:outline-none focus:border-forest-500 text-white text-sm transition-colors">
+                            <button type="submit" class="absolute right-2 top-2 bottom-2 bg-forest-700 hover:bg-forest-600 text-white rounded-lg px-4 text-sm font-medium transition-colors flex items-center justify-center">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-forest-800/80 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-forest-500 font-light">
+                <p>&copy; 2026 Telangana Forest Department. Designed for Citizen Portal.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-forest-300 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-forest-300 transition-colors">Terms of Use</a>
+                    <a href="#" class="hover:text-forest-300 transition-colors">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const title = document.getElementById('nav-title');
+            const subtitle = document.getElementById('nav-subtitle');
+            
+            if (window.scrollY > 20) {
+                navbar.classList.add('glass-card');
+                navbar.classList.remove('glass');
+                // Make text match the darker theme when scrolled over light backgrounds
+                // But keeping it forest-900 works well for glass-card on white bg
+            } else {
+                navbar.classList.remove('glass-card');
+                navbar.classList.add('glass');
+            }
+        });
+    </script>
+</body>
+</html>

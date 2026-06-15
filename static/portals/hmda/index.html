@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HMDA | Hyderabad Metropolitan Development Authority</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Official Portal of the Hyderabad Metropolitan Development Authority (HMDA). Access Master Plans, LRS/BRS, DPMS Approvals, and Lake Protection initiatives.">
+    <meta name="keywords" content="HMDA, Hyderabad, Urban Planning, DPMS, LRS, BRS, Master Plan, Lake Protection">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6', // Primary Teal
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                            950: '#042f2e',
+                        },
+                        accent: {
+                            500: '#f59e0b', // Amber for highlights
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Smooth interactions */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -10px rgba(20, 184, 166, 0.3);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(135deg, #0f766e, #2dd4bf);
+        }
+        
+        /* Hide scrollbar but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animation Delays for Staggering */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased selection:bg-brand-500 selection:text-white font-sans overflow-x-hidden">
+
+    <!-- Ambient Background blobs -->
+    <div class="fixed inset-0 w-full h-full z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-brand-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob delay-2000"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-accent-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob delay-4000"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="fixed w-full z-50 transition-all duration-300" id="main-header">
+        <div class="glass-dark border-b-0 border-white/10 shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo & Branding -->
+                    <div class="flex items-center gap-4 cursor-pointer hover:opacity-90 transition">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-brand-400 to-brand-700 flex items-center justify-center text-white shadow-lg shadow-brand-500/30">
+                            <i class="fa-solid fa-city text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-white font-bold text-xl leading-tight tracking-wide">HMDA</h1>
+                            <p class="text-brand-200 text-xs font-medium uppercase tracking-wider">Govt. of Telangana</p>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Navigation -->
+                    <nav class="hidden md:flex items-center space-x-8">
+                        <a href="#" class="text-gray-200 hover:text-white font-medium text-sm transition-colors relative group">
+                            Home
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-400 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <a href="#services" class="text-gray-200 hover:text-white font-medium text-sm transition-colors relative group">
+                            Services
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-400 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <a href="#initiatives" class="text-gray-200 hover:text-white font-medium text-sm transition-colors relative group">
+                            Initiatives
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-400 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <a href="#" class="text-gray-200 hover:text-white font-medium text-sm transition-colors relative group">
+                            Tenders
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-400 transition-all duration-300 group-hover:w-full"></span>
+                        </a>
+                        <button class="bg-brand-500 hover:bg-brand-400 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:-translate-y-0.5">
+                            Login / Register
+                        </button>
+                    </nav>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden flex items-center">
+                        <button id="mobile-menu-btn" class="text-white p-2 focus:outline-none">
+                            <i class="fa-solid fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden glass-dark border-t border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-brand-800">Home</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-brand-800">Services</a>
+                <a href="#initiatives" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-brand-800">Initiatives</a>
+                <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-brand-800">Tenders</a>
+                <button class="w-full text-left px-3 py-2 rounded-md text-base font-medium bg-brand-600 text-white mt-4">Login / Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <!-- Placeholder for Hyderabad Cityscape -->
+            <img src="https://images.unsplash.com/photo-1587326442654-e0c34e892b1a?q=80&w=2070&auto=format&fit=crop" alt="Hyderabad Skyline" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-r from-gray-950/90 via-gray-900/80 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-2xl opacity-0 animate-fade-in-up">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/20 border border-brand-400/30 backdrop-blur-sm mb-6">
+                    <span class="flex h-2 w-2 rounded-full bg-brand-400 animate-pulse"></span>
+                    <span class="text-brand-100 text-xs font-semibold tracking-wider uppercase">Building Tomorrow's Hyderabad</span>
+                </div>
+                
+                <h2 class="text-4xl md:text-6xl font-bold text-white leading-tight mb-6">
+                    Sustainable Planning for a <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 to-brand-500">Global City</span>
+                </h2>
+                
+                <p class="text-lg text-gray-300 mb-8 max-w-xl leading-relaxed">
+                    Welcome to the Hyderabad Metropolitan Development Authority portal. Access unified services for master planning, layout approvals, and environmental conservation in one seamless platform.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#services" class="inline-flex justify-center items-center gap-2 bg-brand-500 hover:bg-brand-400 text-white px-8 py-3.5 rounded-full font-semibold transition-all shadow-lg shadow-brand-500/30 hover:shadow-brand-500/50 hover:-translate-y-1">
+                        Explore Services
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#" class="inline-flex justify-center items-center gap-2 glass text-white hover:bg-white/20 px-8 py-3.5 rounded-full font-semibold transition-all hover:-translate-y-1">
+                        <i class="fa-solid fa-map-location-dot text-brand-300"></i>
+                        View Master Plan 2031
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Quick Stats / Highlights Cards -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 opacity-0 animate-fade-in-up delay-200">
+                <div class="glass p-5 rounded-2xl border-white/10 hover:bg-white/10 transition-colors cursor-default">
+                    <div class="text-brand-300 text-3xl mb-2"><i class="fa-solid fa-chart-area"></i></div>
+                    <div class="text-white font-bold text-2xl">10,472</div>
+                    <div class="text-gray-300 text-sm">Sq.Km Jurisdiction</div>
+                </div>
+                <div class="glass p-5 rounded-2xl border-white/10 hover:bg-white/10 transition-colors cursor-default">
+                    <div class="text-brand-300 text-3xl mb-2"><i class="fa-solid fa-building-circle-check"></i></div>
+                    <div class="text-white font-bold text-2xl">DPMS</div>
+                    <div class="text-gray-300 text-sm">Online Approvals</div>
+                </div>
+                <div class="glass p-5 rounded-2xl border-white/10 hover:bg-white/10 transition-colors cursor-default">
+                    <div class="text-brand-300 text-3xl mb-2"><i class="fa-solid fa-water"></i></div>
+                    <div class="text-white font-bold text-2xl">3000+</div>
+                    <div class="text-gray-300 text-sm">Lakes Protected</div>
+                </div>
+                <div class="glass p-5 rounded-2xl border-white/10 hover:bg-white/10 transition-colors cursor-default">
+                    <div class="text-brand-300 text-3xl mb-2"><i class="fa-solid fa-road"></i></div>
+                    <div class="text-white font-bold text-2xl">158 Km</div>
+                    <div class="text-gray-300 text-sm">Outer Ring Road</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Curve Divider -->
+        <div class="absolute bottom-0 w-full leading-none z-10">
+            <svg class="w-full h-12 md:h-24 text-gray-50 fill-current" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,115.1,188.42,106.1,235.34,98.81,280.45,78.29,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Marquee Updates -->
+    <div class="bg-brand-900 text-white py-2 flex items-center px-4 relative z-20">
+        <div class="bg-accent-500 text-brand-950 font-bold px-4 py-1 text-xs uppercase tracking-wider rounded-md mr-4 whitespace-nowrap z-10 shadow-sm">
+            Latest Updates
+        </div>
+        <div class="overflow-hidden relative flex-1">
+            <div class="animate-[marquee_20s_linear_infinite] whitespace-nowrap text-sm font-medium flex gap-8">
+                <span><i class="fa-solid fa-circle-info text-accent-500 mr-2"></i> LRS 2020 layout regularization application deadline has been extended.</span>
+                <span><i class="fa-solid fa-circle-info text-accent-500 mr-2"></i> New Draft Master Plan 2041 available for public feedback.</span>
+                <span><i class="fa-solid fa-circle-info text-accent-500 mr-2"></i> Mandatory Green Building certification for high-rises implemented.</span>
+                <span><i class="fa-solid fa-circle-info text-accent-500 mr-2"></i> Outer Ring Road toll plaza FASTag integration completed.</span>
+            </div>
+        </div>
+    </div>
+    
+    <style>
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+
+    <!-- Core Services Grid -->
+    <section id="services" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 intersect-fade">
+                <h3 class="text-brand-600 font-bold tracking-widest uppercase text-sm mb-2">E-Governance</h3>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900">Core <span class="text-gradient">Services</span></h2>
+                <div class="h-1 w-20 bg-brand-500 mx-auto mt-4 rounded-full"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto text-lg">Streamlined digital access to all HMDA permissions, plans, and administrative services.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <a href="#" class="glass-card p-8 rounded-3xl hover-lift group border border-gray-100 intersect-fade">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-inner group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">DPMS</h3>
+                    <p class="text-gray-600 text-sm mb-6 leading-relaxed">Development Permission Management System for automated building and layout approvals.</p>
+                    <div class="flex items-center text-sm font-semibold text-brand-600">
+                        Access Portal <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Service Card 2 -->
+                <a href="#" class="glass-card p-8 rounded-3xl hover-lift group border border-gray-100 intersect-fade delay-100">
+                    <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-inner group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-map"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">Master Plan</h3>
+                    <p class="text-gray-600 text-sm mb-6 leading-relaxed">View and download interactive land use maps, zoning regulations, and metropolitan development plans.</p>
+                    <div class="flex items-center text-sm font-semibold text-brand-600">
+                        View Maps <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Service Card 3 -->
+                <a href="#" class="glass-card p-8 rounded-3xl hover-lift group border border-gray-100 intersect-fade delay-200">
+                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-inner group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-stamp"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">LRS / BRS</h3>
+                    <p class="text-gray-600 text-sm mb-6 leading-relaxed">Layout Regularization Scheme & Building Regularization Scheme application status and payments.</p>
+                    <div class="flex items-center text-sm font-semibold text-brand-600">
+                        Check Status <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Service Card 4 -->
+                <a href="#" class="glass-card p-8 rounded-3xl hover-lift group border border-gray-100 intersect-fade">
+                    <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-inner group-hover:bg-amber-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-gavel"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">E-Tenders</h3>
+                    <p class="text-gray-600 text-sm mb-6 leading-relaxed">Participate in transparent bidding for infrastructure projects, toll collections, and development works.</p>
+                    <div class="flex items-center text-sm font-semibold text-brand-600">
+                        View Tenders <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Service Card 5 -->
+                <a href="#" class="glass-card p-8 rounded-3xl hover-lift group border border-gray-100 intersect-fade delay-100">
+                    <div class="w-14 h-14 bg-cyan-50 text-cyan-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-inner group-hover:bg-cyan-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">Lake Protection</h3>
+                    <p class="text-gray-600 text-sm mb-6 leading-relaxed">Initiatives for conservation of water bodies, FTL demarcations, and Buddha Purnima Project updates.</p>
+                    <div class="flex items-center text-sm font-semibold text-brand-600">
+                        Learn More <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+
+                <!-- Service Card 6 -->
+                <a href="#" class="glass-card p-8 rounded-3xl hover-lift group border border-gray-100 intersect-fade delay-200">
+                    <div class="w-14 h-14 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-inner group-hover:bg-rose-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-tree-city"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-brand-600 transition-colors">Urban Forestry</h3>
+                    <p class="text-gray-600 text-sm mb-6 leading-relaxed">Information on urban parks, green cover initiatives, and Haritha Haram programs in HMDA limits.</p>
+                    <div class="flex items-center text-sm font-semibold text-brand-600">
+                        Explore Parks <i class="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Search / Check Status Banner -->
+    <section class="py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-brand-900 z-0"></div>
+        <!-- Decorative Pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-3xl font-bold text-white mb-8">Track Your Application Status</h2>
+            <div class="bg-white/10 backdrop-blur-md p-2 rounded-full flex flex-col sm:flex-row gap-2 border border-white/20 shadow-2xl focus-within:ring-2 focus-within:ring-brand-400 transition-all">
+                <select class="bg-transparent text-white border-none outline-none px-4 py-3 cursor-pointer appearance-none font-medium sm:w-1/3">
+                    <option value="dpms" class="text-gray-900">DPMS File No</option>
+                    <option value="lrs" class="text-gray-900">LRS Application No</option>
+                    <option value="brs" class="text-gray-900">BRS Application No</option>
+                </select>
+                <div class="w-px h-8 bg-white/20 hidden sm:block self-center"></div>
+                <input type="text" placeholder="Enter Application ID / File Number" class="bg-transparent border-none outline-none text-white px-4 py-3 flex-1 placeholder-gray-400 font-mono">
+                <button class="bg-brand-500 hover:bg-brand-400 text-white px-8 py-3 rounded-full font-bold transition-colors">
+                    Track <i class="fa-solid fa-magnifying-glass ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Initiatives / Highlights -->
+    <section id="initiatives" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="lg:w-1/2 intersect-fade">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl group">
+                        <img src="https://images.unsplash.com/photo-1577085731086-538411eb8515?q=80&w=2070&auto=format&fit=crop" alt="Outer Ring Road" class="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-105" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/40 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-8">
+                            <span class="bg-brand-500 text-white px-3 py-1 text-xs font-bold uppercase rounded-md mb-3 inline-block">Flagship Project</span>
+                            <h3 class="text-3xl font-bold text-white mb-2">Outer Ring Road (ORR)</h3>
+                            <p class="text-gray-200 text-sm">A 158-kilometer, 8-lane ring road expressway encircling the City of Hyderabad, designed to reduce congestion and improve regional connectivity.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 space-y-8 intersect-fade delay-200">
+                    <div>
+                        <h3 class="text-brand-600 font-bold tracking-widest uppercase text-sm mb-2">Development Focus</h3>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6">Sustainable Urban Growth</h2>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            HMDA is committed to building a resilient, future-ready metropolis. Our initiatives balance rapid infrastructure expansion with environmental conservation to enhance the quality of life for all citizens.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600">
+                                <i class="fa-solid fa-leaf text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900">Green City Initiative</h4>
+                                <p class="text-gray-600 text-sm mt-1">Development of urban forest blocks, median plantations, and massive afforestation drives under Telanganaku Haritha Haram.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600">
+                                <i class="fa-solid fa-train-subway text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900">Transit Oriented Development</h4>
+                                <p class="text-gray-600 text-sm mt-1">Integrating land use with transport infrastructure, focusing on high-density development along transit corridors.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600">
+                                <i class="fa-solid fa-shield-halved text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900">Lake Protection & Rejuvenation</h4>
+                                <p class="text-gray-600 text-sm mt-1">Survey, demarcation, and notification of Full Tank Levels (FTL) for over 3,000 lakes to prevent encroachment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 text-gray-300 pt-16 pb-8 relative border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                
+                <!-- Brand Info -->
+                <div class="col-span-1 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-400 to-brand-700 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-city"></i>
+                        </div>
+                        <h2 class="text-white font-bold text-xl tracking-wide">HMDA</h2>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">
+                        Hyderabad Metropolitan Development Authority, ensuring planned, integrated and sustainable development of the region.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-500 hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> About HMDA</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Right to Information (RTI)</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Citizen Charter</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Downloads / Forms</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-angle-right text-xs"></i> Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Related Portals -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">Related Portals</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-link text-xs"></i> Telangana State Portal</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-link text-xs"></i> GHMC</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-link text-xs"></i> HMWSSB</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-link text-xs"></i> Telangana Police</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition-colors flex items-center gap-2"><i class="fa-solid fa-link text-xs"></i> Dharani Portal</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">Contact Us</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-brand-400"></i>
+                            <span>Block 'A', HMDA Complex, Swarna Jayanti Complex, Ameerpet, Hyderabad - 500038</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brand-400"></i>
+                            <span>Toll Free: 1800-425-0000</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brand-400"></i>
+                            <a href="mailto:info@hmda.gov.in" class="hover:text-white transition-colors">info@hmda.gov.in</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 Hyderabad Metropolitan Development Authority. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+                    <a href="#" class="hover:text-white transition-colors">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        const header = document.getElementById('main-header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('py-0');
+                header.querySelector('.glass-dark').classList.add('bg-gray-950/90');
+                header.querySelector('.glass-dark').classList.remove('border-b-0');
+            } else {
+                header.querySelector('.glass-dark').classList.remove('bg-gray-950/90');
+                header.querySelector('.glass-dark').classList.add('border-b-0');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    entry.target.style.opacity = "1";
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.intersect-fade').forEach((element) => {
+            element.style.opacity = "0";
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>

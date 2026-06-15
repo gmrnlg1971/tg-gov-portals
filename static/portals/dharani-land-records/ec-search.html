@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Encumbrance Certificate (EC) Search - Dharani">
+    <title>EC Search | Dharani</title>
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        earth: {
+                            500: '#b45309',
+                            600: '#92400e',
+                            700: '#78350f',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+        .glass-dark {
+            background: rgba(20, 83, 45, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(20, 83, 45, 0.8), rgba(20, 83, 45, 0.6)), url('https://images.unsplash.com/photo-1605810230434-7631ac76ec81?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #15803d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #14532d;
+        }
+    </style>
+</head>
+<body class="antialiased bg-stone-50 text-stone-800 flex flex-col min-h-screen hero-bg">
+    
+    <!-- Navbar -->
+    <header class="w-full top-0 z-50">
+        <nav class="glass-panel py-3 px-4 m-4 rounded-2xl border border-stone-200">
+            <div class="container mx-auto flex justify-between items-center">
+                <!-- Logo Area -->
+                <a href="index.html" class="flex items-center gap-4 cursor-pointer group">
+                    <div class="w-12 h-12 rounded-full bg-brand-50 flex items-center justify-center border border-brand-200 overflow-hidden shadow-sm group-hover:shadow-md transition duration-300">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Seal_of_Telangana.svg" alt="Telangana Govt Logo" class="w-9 h-9 object-contain">
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-serif font-bold text-brand-900 leading-none group-hover:text-brand-700 transition">Dharani</h1>
+                        <p class="text-[0.65rem] font-semibold text-earth-600 tracking-wider uppercase mt-1">Government of Telangana</p>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-6 text-sm font-semibold text-brand-900">
+                    <a href="index.html" class="hover:text-brand-600 transition flex items-center gap-1"><i class="ph ph-arrow-left"></i> Back to Home</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4 relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-10 left-10 w-64 h-64 bg-gold-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute bottom-10 right-10 w-64 h-64 bg-brand-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+
+        <div class="w-full max-w-4xl opacity-0 animate-slide-up relative z-10">
+            
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-serif font-bold text-white mb-2">Encumbrance Certificate (EC) Search</h2>
+                <p class="text-white/80 font-medium">Verify property history and check for any registered liabilities</p>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-8 md:p-10 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-500 via-gold-400 to-brand-500"></div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Options Panel -->
+                    <div class="border-b md:border-b-0 md:border-r border-stone-200 pb-8 md:pb-0 md:pr-8">
+                        <h3 class="text-xl font-bold text-brand-900 mb-6 flex items-center gap-2">
+                            <i class="ph-fill ph-magnifying-glass text-gold-500"></i> Search Criteria
+                        </h3>
+
+                        <div class="space-y-4">
+                            <!-- Radio option 1 -->
+                            <label class="flex items-start gap-4 p-4 rounded-xl border-2 border-brand-500 bg-brand-50 cursor-pointer transition-all">
+                                <div class="flex items-center h-5">
+                                    <input type="radio" name="searchType" value="document" checked class="w-4 h-4 text-brand-600 focus:ring-brand-500 border-stone-300">
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-bold text-brand-900">Document Number</h4>
+                                    <p class="text-xs text-stone-500 mt-1">Search using the registered document number and year of registration.</p>
+                                </div>
+                                <i class="ph-fill ph-file-text text-2xl text-brand-500"></i>
+                            </label>
+
+                            <!-- Radio option 2 -->
+                            <label class="flex items-start gap-4 p-4 rounded-xl border-2 border-stone-100 hover:border-stone-300 cursor-pointer transition-all opacity-70 hover:opacity-100">
+                                <div class="flex items-center h-5">
+                                    <input type="radio" name="searchType" value="property" class="w-4 h-4 text-brand-600 focus:ring-brand-500 border-stone-300">
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="text-sm font-bold text-stone-800">Property Details</h4>
+                                    <p class="text-xs text-stone-500 mt-1">Search using District, Mandal, Village and Survey Number.</p>
+                                </div>
+                                <i class="ph-fill ph-map-pin text-2xl text-stone-400"></i>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Input Form Panel -->
+                    <div>
+                        <form class="space-y-6">
+                            
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-stone-600 uppercase tracking-wider">Document Number <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="ph ph-hash text-stone-400"></i>
+                                    </div>
+                                    <input type="text" placeholder="e.g. 1234" class="w-full pl-10 pr-4 py-3 bg-stone-50/50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all shadow-inner outline-none">
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-stone-600 uppercase tracking-wider">Year of Registration <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="ph ph-calendar text-stone-400"></i>
+                                    </div>
+                                    <select class="w-full pl-10 pr-4 py-3 bg-stone-50/50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all shadow-inner outline-none appearance-none cursor-pointer">
+                                        <option value="" disabled selected>Select Year</option>
+                                        <option value="2026">2026</option>
+                                        <option value="2025">2025</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2022">2022</option>
+                                        <option value="2021">2021</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-xs font-bold text-stone-600 uppercase tracking-wider">SRO (Sub-Registrar Office) <span class="text-red-500">*</span></label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="ph ph-buildings text-stone-400"></i>
+                                    </div>
+                                    <select class="w-full pl-10 pr-4 py-3 bg-stone-50/50 border border-stone-200 rounded-xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all shadow-inner outline-none appearance-none cursor-pointer">
+                                        <option value="" disabled selected>Select SRO</option>
+                                        <option value="1">SRO Hyderabad South</option>
+                                        <option value="2">SRO Banjara Hills</option>
+                                        <option value="3">SRO Kukatpally</option>
+                                        <option value="4">SRO Medchal</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="button" class="w-full bg-gradient-to-r from-brand-600 to-brand-800 hover:from-brand-700 hover:to-brand-900 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-brand-500/30 transform transition-all hover:-translate-y-1 flex items-center justify-center gap-2 mt-4 group">
+                                <span>Fetch EC Details</span>
+                                <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Footer notice -->
+                <div class="mt-8 pt-6 border-t border-stone-200 flex items-start gap-3">
+                    <i class="ph-fill ph-info text-blue-500 text-xl mt-0.5"></i>
+                    <p class="text-xs text-stone-500 leading-relaxed">
+                        <strong class="text-stone-700">Note:</strong> Encumbrance Certificates are available for transactions registered from 01-01-1983 onwards. For earlier transactions, please approach the concerned SRO manually. The digital EC is for informational purposes and subject to physical verification of records.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Simple -->
+    <footer class="w-full text-center py-6 text-white/60 text-sm z-10 relative">
+        <p>&copy; 2026 Government of Telangana. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

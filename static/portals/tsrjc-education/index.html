@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TREIS | Telangana Residential Educational Institutions Society</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        treis: {
+                            blue: '#0056b3',
+                            lightBlue: '#007bff',
+                            darkBlue: '#003d82',
+                            orange: '#ff6b00',
+                            lightOrange: '#ff8533',
+                            darkOrange: '#e66000'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 2s infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Glassmorphism & Animations -->
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f4f7f6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 123, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 107, 0, 0.08) 0%, transparent 40%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            transition: all 0.6s ease;
+        }
+
+        .glass-card:hover::before {
+            left: 150%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px 0 rgba(0, 86, 179, 0.12);
+            border-color: rgba(0, 123, 255, 0.3);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #0056b3, #007bff);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #003d82, #0056b3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ff6b00, #ff8533);
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #e66000, #ff6b00);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 0, 0.4);
+        }
+
+        /* Gradients */
+        .gradient-text {
+            background: linear-gradient(to right, #0056b3, #007bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gradient-text-orange {
+            background: linear-gradient(to right, #ff6b00, #ff8533);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #0056b3 0%, #002855 100%);
+        }
+
+        /* Decorative Blobs */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.5;
+            border-radius: 50%;
+        }
+        .blob-blue {
+            top: -10%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: rgba(0, 123, 255, 0.4);
+        }
+        .blob-orange {
+            bottom: 10%;
+            right: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 107, 0, 0.3);
+        }
+
+        /* Ticker */
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background-color: rgba(255, 107, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 107, 0, 0.2);
+        }
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            padding-right: 100%;
+            animation-iteration-count: infinite;
+            animation-timing-function: linear;
+            animation-name: ticker;
+            animation-duration: 25s;
+        }
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* Image Hero Mask */
+        .hero-img-container {
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased relative">
+
+    <!-- Background Blobs -->
+    <div class="blob blob-blue animate-float"></div>
+    <div class="blob blob-orange animate-float-delayed"></div>
+
+    <!-- Notification Ticker -->
+    <div class="ticker-wrap py-2 z-50 relative">
+        <div class="ticker flex gap-8 text-sm font-medium text-treis-darkOrange items-center">
+            <span class="flex items-center gap-2"><i class="fas fa-bell animate-pulse-slow"></i> TSRJC CET 2026 Results have been declared. Click on 'Results' to download your scorecard.</span>
+            <span class="flex items-center gap-2"><i class="fas fa-bullhorn animate-pulse-slow"></i> Counselling schedule for MPC and BiPC streams will be announced shortly.</span>
+            <span class="flex items-center gap-2"><i class="fas fa-star animate-pulse-slow"></i> New specialized courses introduced for the academic year 2026-2027.</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full z-40 transition-all duration-300 top-[40px]" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Brand -->
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-treis-blue to-treis-lightBlue flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-extrabold tracking-tight text-gray-900 leading-tight">TREIS</h1>
+                        <p class="text-xs font-semibold text-treis-blue uppercase tracking-wider">Govt. of Telangana</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-treis-blue font-semibold transition-colors">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-treis-blue font-semibold transition-colors">About Us</a>
+                    <a href="#institutions" class="text-gray-700 hover:text-treis-blue font-semibold transition-colors">Institutions</a>
+                    <a href="#services" class="text-gray-700 hover:text-treis-blue font-semibold transition-colors">Services</a>
+                    
+                    <button class="btn-primary px-6 py-2.5 rounded-full font-semibold text-sm flex items-center gap-2">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gray-700 hover:text-treis-blue focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-treis-blue text-sm font-semibold shadow-sm animate-float">
+                        <span class="w-2 h-2 rounded-full bg-treis-orange animate-pulse"></span>
+                        Admissions for 2026-2027 Open
+                    </div>
+                    <h2 class="text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight">
+                        Empowering the <br>
+                        <span class="gradient-text">Youth of Telangana</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 font-medium max-w-lg leading-relaxed">
+                        Providing high-quality, free residential education to nurture brilliant minds and shape the leaders of tomorrow through holistic development and excellence.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button class="btn-primary px-8 py-4 rounded-xl font-bold text-lg flex items-center gap-3">
+                            Apply for TSRJC CET <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="glass px-8 py-4 rounded-xl font-bold text-lg text-treis-blue flex items-center gap-3 hover:bg-white/80 transition-all">
+                            <i class="fas fa-play-circle text-xl"></i> Watch Video
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-gray-200/60 mt-8">
+                        <div>
+                            <p class="text-3xl font-extrabold text-gray-900">35</p>
+                            <p class="text-sm text-gray-500 font-medium">Institutions</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-gray-900">15k+</p>
+                            <p class="text-sm text-gray-500 font-medium">Students</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-gray-900">100%</p>
+                            <p class="text-sm text-gray-500 font-medium">Free Education</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="relative lg:h-[600px] flex items-center justify-center hero-img-container">
+                    <!-- Modern 3D/Abstract Composition or High-Quality Photo representation -->
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden shadow-2xl glass p-2 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Students" class="w-full h-full object-cover rounded-2xl">
+                        
+                        <!-- Floating Badges -->
+                        <div class="absolute top-6 -left-6 glass-card px-4 py-3 rounded-2xl flex items-center gap-3 animate-float-delayed">
+                            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                                <i class="fas fa-check-circle text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-bold">Results</p>
+                                <p class="text-sm font-extrabold text-gray-800">Declared Now</p>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute bottom-10 -right-6 glass-card px-4 py-3 rounded-2xl flex items-center gap-3 animate-float">
+                            <div class="w-10 h-10 rounded-full bg-treis-lightOrange/20 flex items-center justify-center text-treis-orange">
+                                <i class="fas fa-trophy text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-bold">Excellence</p>
+                                <p class="text-sm font-extrabold text-gray-800">Top State Ranks</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Services Section -->
+    <section id="services" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h3 class="text-treis-orange font-bold tracking-widest uppercase text-sm mb-2">Student Portal</h3>
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-4">Essential <span class="gradient-text">Services</span></h2>
+                <p class="text-gray-600 font-medium text-lg">Access all crucial applications, resources, and updates for the TSRJC Common Entrance Test and admissions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Service Card 1 -->
+                <a href="#" class="glass-card rounded-3xl p-8 group block">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 text-treis-blue flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-treis-blue group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Apply Online</h3>
+                    <p class="text-gray-600 text-sm font-medium mb-6 line-clamp-2">Submit your application for the TSRJC CET 2026. Secure your future with quality education.</p>
+                    <div class="text-treis-blue font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Start Application <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Service Card 2 -->
+                <a href="#" class="glass-card rounded-3xl p-8 group block">
+                    <div class="w-16 h-16 rounded-2xl bg-orange-50 text-treis-orange flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-treis-orange group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Hall Tickets</h3>
+                    <p class="text-gray-600 text-sm font-medium mb-6 line-clamp-2">Download your admit card for the upcoming entrance examination securely.</p>
+                    <div class="text-treis-orange font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Download Now <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Service Card 3 -->
+                <a href="#" class="glass-card rounded-3xl p-8 group block relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-green-500 text-white text-[10px] font-bold px-3 py-1 rounded-bl-xl z-10">NEW</div>
+                    <div class="w-16 h-16 rounded-2xl bg-green-50 text-green-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-green-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fas fa-poll-h"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Exam Results</h3>
+                    <p class="text-gray-600 text-sm font-medium mb-6 line-clamp-2">Check your TSRJC CET scores, state rank, and download the official scorecard.</p>
+                    <div class="text-green-600 font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                        View Results <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Service Card 4 -->
+                <a href="#" class="glass-card rounded-3xl p-8 group block">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-6 group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">College Locator</h3>
+                    <p class="text-gray-600 text-sm font-medium mb-6 line-clamp-2">Find TSRJC institutions across Telangana. View facilities, courses, and intake capacity.</p>
+                    <div class="text-purple-600 font-bold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                        Explore Map <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Information / Latest Updates Section -->
+    <section class="py-20 bg-white/40 backdrop-blur-md border-y border-white/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                
+                <!-- Notice Board -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center justify-between mb-8">
+                        <h2 class="text-3xl font-extrabold text-gray-900 flex items-center gap-3">
+                            <i class="fas fa-clipboard-list text-treis-blue"></i> Latest Updates
+                        </h2>
+                        <a href="#" class="text-treis-blue font-bold text-sm hover:underline">View All</a>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Notice Item -->
+                        <div class="glass-card rounded-2xl p-5 flex gap-5 items-start hover:bg-white transition-colors cursor-pointer border-l-4 border-l-treis-orange">
+                            <div class="bg-orange-100 text-treis-orange rounded-xl p-3 text-center min-w-[70px]">
+                                <span class="block text-xl font-black">18</span>
+                                <span class="block text-xs font-bold uppercase">May</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Declaration of TSRJC CET 2026 Results</h4>
+                                <p class="text-gray-600 text-sm font-medium">The results for the entrance test conducted on May 3rd have been officially published. Students can check their ranks now.</p>
+                            </div>
+                        </div>
+
+                        <!-- Notice Item -->
+                        <div class="glass-card rounded-2xl p-5 flex gap-5 items-start hover:bg-white transition-colors cursor-pointer border-l-4 border-l-treis-blue">
+                            <div class="bg-blue-100 text-treis-blue rounded-xl p-3 text-center min-w-[70px]">
+                                <span class="block text-xl font-black">25</span>
+                                <span class="block text-xs font-bold uppercase">May</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">Commencement of Phase-I Counselling</h4>
+                                <p class="text-gray-600 text-sm font-medium">Phase-I counselling and document verification for MPC and BiPC streams will begin at designated centers.</p>
+                            </div>
+                        </div>
+
+                        <!-- Notice Item -->
+                        <div class="glass-card rounded-2xl p-5 flex gap-5 items-start hover:bg-white transition-colors cursor-pointer border-l-4 border-l-gray-300">
+                            <div class="bg-gray-100 text-gray-600 rounded-xl p-3 text-center min-w-[70px]">
+                                <span class="block text-xl font-black">03</span>
+                                <span class="block text-xs font-bold uppercase">May</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold text-gray-900 mb-1">TSRJC CET 2026 Examination Date</h4>
+                                <p class="text-gray-600 text-sm font-medium">The Common Entrance Test was successfully conducted across all districts in Telangana.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links & Contact -->
+                <div class="space-y-8">
+                    <!-- Helpdesk -->
+                    <div class="gradient-bg rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 opacity-10">
+                            <i class="fas fa-headset text-9xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 relative z-10">Need Help?</h3>
+                        <p class="text-blue-100 mb-6 text-sm relative z-10">Contact our support team for queries related to admissions and portals.</p>
+                        
+                        <div class="space-y-4 relative z-10">
+                            <div class="flex items-center gap-4 bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/20">
+                                <i class="fas fa-phone-alt text-treis-lightOrange"></i>
+                                <div>
+                                    <p class="text-xs text-blue-200">Helpline</p>
+                                    <p class="font-bold">040-24680400</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4 bg-white/10 rounded-xl p-3 backdrop-blur-sm border border-white/20">
+                                <i class="fas fa-envelope text-treis-lightOrange"></i>
+                                <div>
+                                    <p class="text-xs text-blue-200">Email Support</p>
+                                    <p class="font-bold">tsrjccet@cgg.gov.in</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Important Links -->
+                    <div class="glass-card rounded-3xl p-8">
+                        <h3 class="text-xl font-bold text-gray-900 mb-5 flex items-center gap-2">
+                            <i class="fas fa-link text-treis-orange"></i> Important Links
+                        </h3>
+                        <ul class="space-y-3">
+                            <li><a href="#" class="text-gray-600 font-medium hover:text-treis-blue hover:translate-x-1 inline-block transition-transform flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-treis-orange"></i> Prospectus 2026-27</a></li>
+                            <li><a href="#" class="text-gray-600 font-medium hover:text-treis-blue hover:translate-x-1 inline-block transition-transform flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-treis-orange"></i> Previous Year Papers</a></li>
+                            <li><a href="#" class="text-gray-600 font-medium hover:text-treis-blue hover:translate-x-1 inline-block transition-transform flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-treis-orange"></i> College Fee Structure</a></li>
+                            <li><a href="#" class="text-gray-600 font-medium hover:text-treis-blue hover:translate-x-1 inline-block transition-transform flex items-center gap-2"><i class="fas fa-chevron-right text-xs text-treis-orange"></i> CGG Telangana Portal</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8 border-t-4 border-treis-orange relative overflow-hidden">
+        <!-- Abstract BG elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-treis-blue opacity-10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-treis-orange opacity-10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Branding -->
+                <div class="col-span-1 lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-treis-blue font-bold text-lg">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h2 class="text-2xl font-extrabold tracking-tight">TREIS</h2>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Telangana Residential Educational Institutions Society. Providing high-quality education to talented rural children.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-treis-blue hover:text-white transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-treis-blue hover:text-white transition-colors"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-treis-blue hover:text-white transition-colors"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Links 1 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white border-b border-gray-700 pb-2 inline-block">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-treis-lightOrange transition-colors text-sm">About TREIS</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-treis-lightOrange transition-colors text-sm">Secretary Message</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-treis-lightOrange transition-colors text-sm">Academic Calendar</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-treis-lightOrange transition-colors text-sm">Gallery</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links 2 -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white border-b border-gray-700 pb-2 inline-block">Portals</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-treis-lightOrange transition-colors text-sm">Student Login</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-treis-lightOrange transition-colors text-sm">Principal Login</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-treis-lightOrange transition-colors text-sm">Staff Attendance</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-treis-lightOrange transition-colors text-sm">CGG Official</a></li>
+                    </ul>
+                </div>
+
+                <!-- Address -->
+                <div>
+                    <h4 class="text-lg font-bold mb-6 text-white border-b border-gray-700 pb-2 inline-block">Head Office</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-treis-orange mt-1"></i>
+                            <span class="text-gray-400 text-sm leading-relaxed">
+                                Telangana Residential Educational Institutions Society, <br>
+                                4th Floor, Gagan Vihar, Nampally, <br>
+                                Hyderabad, Telangana - 500001
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm text-center md:text-left">
+                    &copy; 2026 TREIS, Government of Telangana. All rights reserved. <br>
+                    <span class="text-xs">Designed & Developed by Centre for Good Governance (CGG).</span>
+                </p>
+                <div class="flex gap-4 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for Navbar scroll effect -->
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('top-0');
+                nav.classList.remove('top-[40px]');
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('top-0');
+                nav.classList.add('top-[40px]');
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>

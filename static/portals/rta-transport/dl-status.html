@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track DL/LLR Status | RTA Telangana</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        rta: {
+                            slate: '#0f172a',
+                            blue: '#1e3a8a',
+                            amber: '#f59e0b',
+                            cyan: '#06b6d4',
+                            dark: '#020617'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #f59e0b;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .input-glass {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .input-glass:focus {
+            outline: none;
+            border-color: #f59e0b;
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+        }
+        /* Custom calendar icon color for date input */
+        ::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            opacity: 0.7;
+            cursor: pointer;
+        }
+        ::-webkit-calendar-picker-indicator:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-rta-dark text-slate-200 font-sans antialiased overflow-x-hidden relative selection:bg-rta-amber selection:text-rta-dark min-h-screen flex flex-col">
+
+    <!-- Background Blobs -->
+    <div class="fixed inset-0 w-full h-full z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-20 -left-40 w-96 h-96 bg-rta-blue/20 rounded-full mix-blend-screen filter blur-3xl opacity-50 animate-blob"></div>
+        <div class="absolute top-40 -right-40 w-96 h-96 bg-rta-cyan/20 rounded-full mix-blend-screen filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-0 left-1/2 w-96 h-96 bg-rta-amber/10 rounded-full mix-blend-screen filter blur-3xl opacity-50 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="w-full z-50 glass border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-4 cursor-pointer group decoration-transparent">
+                    <div class="w-12 h-12 bg-gradient-to-br from-rta-amber to-orange-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-road text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white tracking-wide">RTA Telangana</h1>
+                        <p class="text-xs text-slate-400 font-medium">Govt. of Telangana</p>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="nav-link text-sm font-semibold text-slate-300 hover:text-white transition-colors">Home</a>
+                    <a href="index.html#services" class="nav-link text-sm font-semibold text-slate-300 hover:text-white transition-colors">Services</a>
+                    <a href="index.html#support" class="nav-link text-sm font-semibold text-slate-300 hover:text-white transition-colors">Support</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-300 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="w-full max-w-4xl mx-auto">
+            
+            <div class="text-center mb-10 animate-fade-in-up">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-blue-500/20 to-cyan-500/20 border border-cyan-500/30 mb-6 shadow-[0_0_30px_rgba(6,182,212,0.2)]">
+                    <i class="fa-solid fa-file-magnifying-glass text-2xl text-cyan-400"></i>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-4">
+                    Track <span class="gradient-text">Application</span> Status
+                </h2>
+                <p class="text-slate-400 max-w-xl mx-auto text-lg">
+                    Check the real-time status of your Learner's Licence (LLR) or Driving Licence (DL) application.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-8 md:p-12 shadow-2xl animate-fade-in-up" style="animation-delay: 0.1s;">
+                <form id="statusForm" class="space-y-8" onsubmit="event.preventDefault(); showResults();">
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Application Number -->
+                        <div class="space-y-2">
+                            <label for="appNumber" class="block text-sm font-medium text-slate-300 ml-1">Application Number</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-hashtag text-slate-400"></i>
+                                </div>
+                                <input type="text" id="appNumber" required
+                                    class="input-glass block w-full pl-11 pr-4 py-3.5 rounded-xl text-base placeholder-slate-500" 
+                                    placeholder="e.g. TG2023XXXXXXXX">
+                            </div>
+                            <p class="text-xs text-slate-500 ml-1 mt-1">16-digit application number received via SMS</p>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="space-y-2">
+                            <label for="dob" class="block text-sm font-medium text-slate-300 ml-1">Date of Birth</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-calendar-day text-slate-400"></i>
+                                </div>
+                                <input type="date" id="dob" required
+                                    class="input-glass block w-full pl-11 pr-4 py-3.5 rounded-xl text-base text-slate-200">
+                            </div>
+                            <p class="text-xs text-slate-500 ml-1 mt-1">As per your Aadhaar/SSC certificate</p>
+                        </div>
+                    </div>
+
+                    <!-- Captcha Placeholder -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 bg-black/20 p-5 rounded-2xl border border-white/5">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-white/10 px-4 py-2 rounded-lg font-mono text-xl tracking-[0.25em] text-white select-none border border-white/10 relative overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12"></div>
+                                X7<span class="text-rta-amber">K</span>9<span class="text-cyan-400">P</span>
+                            </div>
+                            <button type="button" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors text-slate-300 hover:text-white" title="Refresh Captcha">
+                                <i class="fa-solid fa-rotate-right"></i>
+                            </button>
+                        </div>
+                        <div class="w-full sm:w-auto flex-1 max-w-xs">
+                            <input type="text" required
+                                class="input-glass block w-full px-4 py-3 rounded-xl text-sm placeholder-slate-500 text-center tracking-widest uppercase" 
+                                placeholder="Enter Captcha">
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-end">
+                        <button type="reset" class="px-6 py-3.5 rounded-xl font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300" onclick="hideResults()">
+                            Reset Fields
+                        </button>
+                        <button type="submit" class="px-8 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-blue-600 hover:to-cyan-500 shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] transition-all duration-300 flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                            <span>Check Status</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Section (Hidden by default) -->
+            <div id="resultsCard" class="hidden mt-8 animate-fade-in-up">
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden border-t-4 border-t-emerald-500">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-bl-full pointer-events-none"></div>
+                    
+                    <div class="flex items-start justify-between mb-8 relative z-10">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="text-2xl font-bold text-white">Application Details</h3>
+                                <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full text-xs font-bold uppercase tracking-wide flex items-center gap-1.5">
+                                    <div class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></div>
+                                    Approved
+                                </span>
+                            </div>
+                            <p class="text-slate-400 text-sm">Application ID: <span class="text-white font-mono" id="displayAppNumber">TG202310293847</span></p>
+                        </div>
+                        <button class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors text-slate-300 hover:text-white border border-white/5">
+                            <i class="fa-solid fa-download"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 relative z-10">
+                        <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                            <p class="text-xs text-slate-400 mb-1">Applicant Name</p>
+                            <p class="font-semibold text-white">Rahul Sharma</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                            <p class="text-xs text-slate-400 mb-1">Transaction</p>
+                            <p class="font-semibold text-white">Issue of New DL</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                            <p class="text-xs text-slate-400 mb-1">RTO Office</p>
+                            <p class="font-semibold text-white">Hyderabad Central (TS09)</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                            <p class="text-xs text-slate-400 mb-1">Applied On</p>
+                            <p class="font-semibold text-white">12 Oct 2023</p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Tracker -->
+                    <div class="relative z-10 pt-4">
+                        <h4 class="text-sm font-semibold text-slate-300 mb-6">Processing Stages</h4>
+                        
+                        <div class="relative">
+                            <!-- Connecting Line -->
+                            <div class="absolute left-6 top-6 bottom-6 w-0.5 bg-slate-700 md:left-auto md:top-6 md:right-12 md:bottom-auto md:w-[calc(100%-6rem)] md:h-0.5 md:left-12"></div>
+                            
+                            <div class="flex flex-col md:flex-row justify-between gap-8 md:gap-4 relative">
+                                
+                                <!-- Stage 1 -->
+                                <div class="flex md:flex-col items-center gap-4 md:w-1/4 relative z-10 group">
+                                    <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)] border-4 border-[#0f172a]">
+                                        <i class="fa-solid fa-check text-white text-lg"></i>
+                                    </div>
+                                    <div class="md:text-center flex-1">
+                                        <h5 class="font-bold text-emerald-400 text-sm mb-1">Application Submitted</h5>
+                                        <p class="text-xs text-slate-400">12 Oct 2023, 10:30 AM</p>
+                                    </div>
+                                </div>
+
+                                <!-- Stage 2 -->
+                                <div class="flex md:flex-col items-center gap-4 md:w-1/4 relative z-10 group">
+                                    <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)] border-4 border-[#0f172a]">
+                                        <i class="fa-solid fa-check text-white text-lg"></i>
+                                    </div>
+                                    <div class="md:text-center flex-1">
+                                        <h5 class="font-bold text-emerald-400 text-sm mb-1">Document Scrutiny</h5>
+                                        <p class="text-xs text-slate-400">13 Oct 2023, 02:15 PM</p>
+                                    </div>
+                                </div>
+
+                                <!-- Stage 3 -->
+                                <div class="flex md:flex-col items-center gap-4 md:w-1/4 relative z-10 group">
+                                    <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.4)] border-4 border-[#0f172a]">
+                                        <i class="fa-solid fa-check text-white text-lg"></i>
+                                    </div>
+                                    <div class="md:text-center flex-1">
+                                        <h5 class="font-bold text-emerald-400 text-sm mb-1">Test Results</h5>
+                                        <p class="text-xs text-slate-400">Passed (15 Oct 2023)</p>
+                                    </div>
+                                </div>
+
+                                <!-- Stage 4 (Current) -->
+                                <div class="flex md:flex-col items-center gap-4 md:w-1/4 relative z-10 group">
+                                    <div class="w-12 h-12 rounded-full bg-rta-amber flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.5)] border-4 border-[#0f172a]">
+                                        <i class="fa-solid fa-truck-fast text-slate-900 text-sm"></i>
+                                    </div>
+                                    <div class="md:text-center flex-1">
+                                        <h5 class="font-bold text-rta-amber text-sm mb-1">DL Dispatched</h5>
+                                        <p class="text-xs text-white bg-white/10 px-2 py-0.5 rounded inline-block mt-1">India Post: EP123456789IN</p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer Simple -->
+    <footer class="bg-black/40 border-t border-white/5 py-6 mt-auto backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-slate-500 text-sm">
+                &copy; 2026 Transport Department, Government of Telangana.
+            </p>
+            <div class="flex gap-4">
+                <a href="#" class="text-slate-500 hover:text-slate-300 text-xs transition-colors">Help</a>
+                <a href="#" class="text-slate-500 hover:text-slate-300 text-xs transition-colors">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showResults() {
+            const appNum = document.getElementById('appNumber').value;
+            if(appNum) {
+                document.getElementById('displayAppNumber').innerText = appNum.toUpperCase();
+            }
+            const resultsCard = document.getElementById('resultsCard');
+            resultsCard.classList.remove('hidden');
+            // smooth scroll to results
+            setTimeout(() => {
+                resultsCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+        
+        function hideResults() {
+            document.getElementById('resultsCard').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

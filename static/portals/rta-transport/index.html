@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTA Telangana | Modern Transport Portal</title>
+    <meta name="description" content="Official portal of the Telangana Regional Transport Authority. Apply for Driving Licences, Vehicle Registrations, Permits, and pay Taxes online.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        rta: {
+                            slate: '#0f172a',
+                            blue: '#1e3a8a',
+                            amber: '#f59e0b',
+                            cyan: '#06b6d4',
+                            dark: '#020617'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #f59e0b, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #f59e0b;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-rta-dark text-slate-200 font-sans antialiased overflow-x-hidden relative selection:bg-rta-amber selection:text-rta-dark">
+
+    <!-- Background Blobs for Atmosphere -->
+    <div class="fixed inset-0 w-full h-full z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-0 -left-40 w-96 h-96 bg-rta-blue/20 rounded-full mix-blend-screen filter blur-3xl opacity-50 animate-blob"></div>
+        <div class="absolute top-0 -right-40 w-96 h-96 bg-rta-cyan/20 rounded-full mix-blend-screen filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-40 left-1/2 w-96 h-96 bg-rta-amber/10 rounded-full mix-blend-screen filter blur-3xl opacity-50 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300 border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-4 cursor-pointer group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-rta-amber to-orange-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-road text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-white tracking-wide">RTA Telangana</h1>
+                        <p class="text-xs text-slate-400 font-medium">Govt. of Telangana</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#" class="nav-link text-sm font-semibold text-white hover:text-rta-amber transition-colors">Home</a>
+                    <a href="#services" class="nav-link text-sm font-semibold text-slate-300 hover:text-white transition-colors">Services</a>
+                    <a href="#mwallet" class="nav-link text-sm font-semibold text-slate-300 hover:text-white transition-colors">M-Wallet</a>
+                    <a href="#support" class="nav-link text-sm font-semibold text-slate-300 hover:text-white transition-colors">Support</a>
+                    <button class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                        Login
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-300 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center">
+        <div class="absolute inset-0 z-[-1]">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&q=80&w=2000" alt="Highway" class="w-full h-full object-cover opacity-20 object-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-rta-dark via-rta-dark/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-rta-dark via-rta-dark/60 to-transparent"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in-up">
+                    <div class="inline-block px-4 py-1.5 rounded-full border border-rta-amber/30 bg-rta-amber/10 text-rta-amber text-xs font-bold tracking-wider uppercase mb-6 backdrop-blur-sm">
+                        <i class="fa-solid fa-bolt mr-2"></i> Fast, Secure, Digital
+                    </div>
+                    <h2 class="text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-6">
+                        Seamless <span class="gradient-text">Transport</span> Services
+                    </h2>
+                    <p class="text-lg text-slate-400 mb-8 max-w-xl leading-relaxed">
+                        Apply for Driving Licences, Register Vehicles, pay Road Taxes, and access essential citizen services online with the modernized Telangana Transport Department portal.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-gradient-to-r from-rta-amber to-orange-500 hover:from-orange-500 hover:to-rta-amber text-white px-8 py-3.5 rounded-xl font-bold shadow-lg shadow-orange-500/30 transition-all duration-300 hover:-translate-y-1 hover:shadow-orange-500/50 flex items-center gap-2">
+                            <span>Book Slot Now</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </button>
+                        <a href="dl-status.html" class="glass hover:bg-white/10 text-white px-8 py-3.5 rounded-xl font-bold transition-all duration-300 hover:-translate-y-1 flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Track Application</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Action Glass Panel -->
+                <div class="glass-card rounded-3xl p-8 lg:p-10 animate-fade-in-up" style="animation-delay: 0.2s;">
+                    <h3 class="text-2xl font-bold text-white mb-6 border-b border-white/10 pb-4">Quick Actions</h3>
+                    <div class="space-y-4">
+                        <a href="#" class="group block glass bg-white/5 hover:bg-white/10 rounded-2xl p-4 transition-all duration-300 border border-white/5 hover:border-rta-amber/50 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-id-card"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Apply for LLR / DL</h4>
+                                    <p class="text-xs text-slate-400">Via Sarathi Portal</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-rta-amber transition-colors"></i>
+                        </a>
+                        
+                        <a href="#" class="group block glass bg-white/5 hover:bg-white/10 rounded-2xl p-4 transition-all duration-300 border border-white/5 hover:border-rta-cyan/50 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-car"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">Pay Road Tax</h4>
+                                    <p class="text-xs text-slate-400">Quarterly, Life, Green Tax</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-rta-cyan transition-colors"></i>
+                        </a>
+
+                        <a href="#" class="group block glass bg-white/5 hover:bg-white/10 rounded-2xl p-4 transition-all duration-300 border border-white/5 hover:border-red-500/50 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-semibold">E-Challan</h4>
+                                    <p class="text-xs text-slate-400">Check & Pay Traffic Fines</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-500 group-hover:text-red-400 transition-colors"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Services Grid -->
+    <section id="services" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Core <span class="text-rta-amber">Services</span></h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Explore the full range of digital services provided by the Telangana Transport Department.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service Card 1 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group border border-white/5 hover:border-rta-amber/40">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center mb-6 border border-white/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-id-badge text-2xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Licence Services</h3>
+                    <p class="text-slate-400 text-sm mb-6 line-clamp-3">Learner's Licence (LLR), Driving Licence (DL), Renewal, and International Driving Permits via National Sarathi system.</p>
+                    <a href="#" class="inline-flex items-center text-sm font-semibold text-cyan-400 group-hover:text-cyan-300">
+                        Explore <i class="fa-solid fa-arrow-right ml-2 text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group border border-white/5 hover:border-rta-amber/40">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 flex items-center justify-center mb-6 border border-white/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-car-side text-2xl text-amber-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Vehicle Registration</h3>
+                    <p class="text-slate-400 text-sm mb-6 line-clamp-3">New vehicle registration, ownership transfer, address change, and NOC generation for interstate movement.</p>
+                    <a href="#" class="inline-flex items-center text-sm font-semibold text-amber-400 group-hover:text-amber-300">
+                        Explore <i class="fa-solid fa-arrow-right ml-2 text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group border border-white/5 hover:border-rta-amber/40">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-green-500/20 flex items-center justify-center mb-6 border border-white/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-signature text-2xl text-emerald-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Permits</h3>
+                    <p class="text-slate-400 text-sm mb-6 line-clamp-3">Apply for new temporary, special, or national permits for commercial vehicles, and manage renewals.</p>
+                    <a href="#" class="inline-flex items-center text-sm font-semibold text-emerald-400 group-hover:text-emerald-300">
+                        Explore <i class="fa-solid fa-arrow-right ml-2 text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group border border-white/5 hover:border-rta-amber/40">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mb-6 border border-white/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-clipboard-check text-2xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Fitness Certificates (FC)</h3>
+                    <p class="text-slate-400 text-sm mb-6 line-clamp-3">Book slots for vehicle fitness inspection, pay fees, and download electronic fitness certificates.</p>
+                    <a href="#" class="inline-flex items-center text-sm font-semibold text-purple-400 group-hover:text-purple-300">
+                        Explore <i class="fa-solid fa-arrow-right ml-2 text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group border border-white/5 hover:border-rta-amber/40">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-blue-500/20 flex items-center justify-center mb-6 border border-white/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-building text-2xl text-indigo-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Dealer Services</h3>
+                    <p class="text-slate-400 text-sm mb-6 line-clamp-3">Specialized portal for authorized vehicle dealers to initiate registration and temporary RC processes.</p>
+                    <a href="#" class="inline-flex items-center text-sm font-semibold text-indigo-400 group-hover:text-indigo-300">
+                        Explore <i class="fa-solid fa-arrow-right ml-2 text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="glass-card rounded-2xl p-8 hover:-translate-y-2 transition-all duration-300 group border border-white/5 hover:border-rta-amber/40">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-red-500/20 flex items-center justify-center mb-6 border border-white/10 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-star text-2xl text-rose-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Fancy Numbers</h3>
+                    <p class="text-slate-400 text-sm mb-6 line-clamp-3">Reserve choice or fancy registration numbers for your new vehicles through online bidding.</p>
+                    <a href="#" class="inline-flex items-center text-sm font-semibold text-rose-400 group-hover:text-rose-300">
+                        Explore <i class="fa-solid fa-arrow-right ml-2 text-xs transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- M-Wallet Banner -->
+    <section id="mwallet" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl border border-slate-700 p-8 lg:p-14 relative overflow-hidden shadow-2xl">
+                <!-- Decorative Elements -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-rta-amber/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-rta-blue/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+
+                <div class="grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-600 text-sm font-semibold text-slate-300 mb-6">
+                            <i class="fa-brands fa-apple"></i>
+                            <i class="fa-brands fa-android"></i>
+                            <span class="ml-1">Official App</span>
+                        </div>
+                        <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Download <span class="text-rta-amber">RTA M-Wallet</span></h2>
+                        <p class="text-slate-300 text-lg mb-8 leading-relaxed">
+                            Carry your Driving Licence, Registration Certificate, and other vehicle documents digitally. 100% accepted by traffic authorities across Telangana.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-4">
+                            <button class="bg-black border border-slate-700 hover:border-slate-500 text-white px-6 py-3 rounded-xl flex items-center gap-3 transition-colors">
+                                <i class="fa-brands fa-apple text-2xl"></i>
+                                <div class="text-left">
+                                    <div class="text-[10px] uppercase tracking-wider text-slate-400">Download on the</div>
+                                    <div class="text-sm font-bold leading-none">App Store</div>
+                                </div>
+                            </button>
+                            <button class="bg-black border border-slate-700 hover:border-slate-500 text-white px-6 py-3 rounded-xl flex items-center gap-3 transition-colors">
+                                <i class="fa-brands fa-google-play text-2xl text-green-400"></i>
+                                <div class="text-left">
+                                    <div class="text-[10px] uppercase tracking-wider text-slate-400">GET IT ON</div>
+                                    <div class="text-sm font-bold leading-none">Google Play</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="relative hidden lg:block h-[400px]">
+                        <!-- Abstract Phone Mockup -->
+                        <div class="absolute right-10 top-0 w-[240px] h-[480px] bg-slate-950 rounded-[40px] border-[8px] border-slate-800 shadow-2xl flex flex-col items-center justify-center overflow-hidden rotate-[-5deg] transform origin-bottom hover:rotate-0 transition-all duration-500">
+                            <!-- Notch -->
+                            <div class="absolute top-0 w-32 h-6 bg-slate-800 rounded-b-3xl z-20"></div>
+                            <!-- App UI placeholder -->
+                            <div class="w-full h-full bg-slate-900 p-4 pt-10 flex flex-col gap-4 relative">
+                                <div class="w-full bg-rta-amber text-slate-900 p-4 rounded-xl shadow-lg relative overflow-hidden">
+                                    <div class="absolute -right-4 -bottom-4 w-16 h-16 bg-white/20 rounded-full blur-md"></div>
+                                    <h5 class="text-xs font-bold mb-1 opacity-80">DRIVING LICENCE</h5>
+                                    <div class="w-12 h-12 bg-white/30 rounded-lg mb-4"></div>
+                                    <div class="h-2 w-3/4 bg-slate-900/20 rounded mb-2"></div>
+                                    <div class="h-2 w-1/2 bg-slate-900/20 rounded"></div>
+                                </div>
+                                <div class="w-full bg-rta-blue text-white p-4 rounded-xl shadow-lg">
+                                    <h5 class="text-xs font-bold mb-1 opacity-80">REGISTRATION (RC)</h5>
+                                    <div class="h-2 w-full bg-white/20 rounded mb-2 mt-4"></div>
+                                    <div class="h-2 w-2/3 bg-white/20 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 border-y border-white/5 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-3xl md:text-5xl font-extrabold text-white mb-2">1.5M+</div>
+                    <div class="text-sm text-slate-400 font-medium uppercase tracking-wider">Licences Issued</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-5xl font-extrabold text-white mb-2">2.8M+</div>
+                    <div class="text-sm text-slate-400 font-medium uppercase tracking-wider">Vehicles Registered</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-5xl font-extrabold text-white mb-2">500k+</div>
+                    <div class="text-sm text-slate-400 font-medium uppercase tracking-wider">M-Wallet Users</div>
+                </div>
+                <div>
+                    <div class="text-3xl md:text-5xl font-extrabold text-white mb-2">98%</div>
+                    <div class="text-sm text-slate-400 font-medium uppercase tracking-wider">Digital Transactions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-rta-dark pt-20 pb-10 border-t border-white/10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-rta-amber rounded-lg flex items-center justify-center">
+                            <i class="fa-solid fa-road text-slate-900"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">RTA Telangana</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Committed to providing transparent, efficient, and modern transport services to the citizens of Telangana.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-slate-400 hover:text-rta-amber text-sm transition-colors">Book Driving Test Slot</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-rta-amber text-sm transition-colors">Pay Vehicle Tax</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-rta-amber text-sm transition-colors">Know Your Vehicle Details</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-rta-amber text-sm transition-colors">Download Forms</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">External Portals</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-slate-400 hover:text-rta-amber text-sm transition-colors">Sarathi (Parivahan)</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-rta-amber text-sm transition-colors">Vahan Portal</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-rta-amber text-sm transition-colors">E-Challan Telangana</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-rta-amber text-sm transition-colors">Telangana State Portal</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Contact Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-rta-amber mt-1"></i>
+                            <span class="text-slate-400 text-sm">Transport Bhavan, Khairatabad, Hyderabad, Telangana 500004</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-rta-amber"></i>
+                            <span class="text-slate-400 text-sm">1800-425-XXXX (Toll Free)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-rta-amber"></i>
+                            <span class="text-slate-400 text-sm">support@transport.telangana.gov.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">
+                    &copy; 2026 Transport Department, Government of Telangana. All rights reserved.
+                </p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-slate-500 hover:text-white text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-slate-500 hover:text-white text-sm transition-colors">Terms of Service</a>
+                    <a href="#" class="text-slate-500 hover:text-white text-sm transition-colors">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll & Navbar Logic -->
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-slate-900/90', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-slate-900/90', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+    </script>
+</body>
+</html>

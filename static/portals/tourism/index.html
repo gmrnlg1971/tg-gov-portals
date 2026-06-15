@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telangana State Tourism | Modernized Portal</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="/static/tailwindcss.js"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config & Custom CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a36b56', // Terracotta / Heritage Red
+                            600: '#8a5a48',
+                            700: '#694436',
+                            800: '#4a3026',
+                            900: '#271914',
+                        },
+                        accent: {
+                            light: '#ffd600',
+                            DEFAULT: '#ffab00', // vibrant gold
+                            dark: '#ff6d00',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        /* Smooth scroll & base */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #f8fafc;
+        }
+
+        /* Micro-animations */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        .img-zoom {
+            transition: transform 0.6s ease;
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.08);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a36b56; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8a5a48; 
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo area -->
+                <div class="flex items-center gap-3">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Telangana_State_Emblem.svg/1024px-Telangana_State_Emblem.svg.png" alt="Govt Logo" class="h-12 w-auto drop-shadow-md">
+                    <div class="flex flex-col text-white transition-colors duration-300" id="nav-text">
+                        <span class="font-serif font-bold text-2xl leading-tight">Telangana Tourism</span>
+                        <span class="text-xs font-semibold tracking-wider uppercase opacity-80">Official Portal</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#" class="nav-link text-white font-medium hover:text-accent transition-colors">Destinations</a>
+                    <a href="#" class="nav-link text-white font-medium hover:text-accent transition-colors">Experiences</a>
+                    <a href="#" class="nav-link text-white font-medium hover:text-accent transition-colors">Haritha Hotels</a>
+                    <a href="#" class="nav-link text-white font-medium hover:text-accent transition-colors">Events</a>
+                    
+                    <div class="relative group">
+                        <button class="nav-link text-white font-medium hover:text-accent transition-colors flex items-center gap-1">
+                            Services <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </button>
+                        <!-- Dropdown -->
+                        <div class="absolute right-0 mt-2 w-48 glass-card rounded-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-right scale-95 group-hover:scale-100">
+                            <div class="py-2">
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-600">EoDB Approvals</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-600">Manage Booking</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-600">Travel Agents</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="bg-brand-600 text-white px-6 py-2.5 rounded-full font-medium hover:bg-brand-700 transition-colors shadow-lg shadow-brand-600/30">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-white nav-link focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden">
+        <!-- Background Video/Image -->
+        <div class="absolute inset-0 w-full h-full bg-brand-900">
+            <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?q=80&w=2070&auto=format&fit=crop" alt="Charminar" class="w-full h-full object-cover object-center opacity-80 animate-pulse-slow">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/70"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto mt-16">
+            <h1 class="font-serif text-5xl md:text-7xl text-white font-bold mb-4 drop-shadow-lg opacity-0 translate-y-8 animate-[fadeUp_1s_ease-out_forwards]">
+                It's All In It.
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-10 font-light drop-shadow opacity-0 translate-y-8 animate-[fadeUp_1s_ease-out_0.3s_forwards]">
+                Discover the majestic heritage, vibrant culture, and natural beauty of Telangana.
+            </p>
+
+            <!-- Search / Booking Widget -->
+            <div class="glass-dark rounded-2xl p-4 md:p-6 mx-auto max-w-4xl opacity-0 translate-y-8 animate-[fadeUp_1s_ease-out_0.6s_forwards] border border-white/20">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1">
+                        <label class="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1 text-left">Destination or Hotel</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-location-dot absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                            <input type="text" placeholder="Where do you want to go?" class="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 text-white placeholder-white/60 border border-white/20 focus:outline-none focus:ring-2 focus:ring-accent backdrop-blur-sm transition-all">
+                        </div>
+                    </div>
+                    <div class="flex-1 flex gap-4">
+                        <div class="w-1/2">
+                            <label class="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1 text-left">Check-In</label>
+                            <input type="date" class="w-full px-4 py-3 rounded-xl bg-white/10 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-accent backdrop-blur-sm transition-all [color-scheme:dark]">
+                        </div>
+                        <div class="w-1/2">
+                            <label class="block text-xs font-semibold text-white/80 uppercase tracking-wider mb-1 text-left">Check-Out</label>
+                            <input type="date" class="w-full px-4 py-3 rounded-xl bg-white/10 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-accent backdrop-blur-sm transition-all [color-scheme:dark]">
+                        </div>
+                    </div>
+                    <div class="flex items-end">
+                        <button class="w-full md:w-auto bg-accent hover:bg-accent-dark text-brand-900 font-bold px-8 py-3 rounded-xl transition-colors shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white animate-bounce">
+            <i class="fa-solid fa-arrow-down text-2xl opacity-70"></i>
+        </div>
+    </section>
+
+    <!-- Core Services -->
+    <section class="py-20 bg-brand-50 relative -mt-10 rounded-t-[3rem] z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl font-bold text-brand-900 mb-3">Explore Our Services</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">Seamless bookings and curated experiences to make your journey through Telangana unforgettable.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- Service 1 -->
+                <a href="#" class="group glass-card rounded-2xl p-6 text-center hover-lift flex flex-col items-center justify-center gap-4 h-full border border-white">
+                    <div class="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-hotel text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">Haritha Hotels</h3>
+                        <p class="text-sm text-gray-500">Premium stays across the state</p>
+                    </div>
+                </a>
+
+                <!-- Service 2 -->
+                <a href="#" class="group glass-card rounded-2xl p-6 text-center hover-lift flex flex-col items-center justify-center gap-4 h-full border border-white">
+                    <div class="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-map-location-dot text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">Tour Packages</h3>
+                        <p class="text-sm text-gray-500">Curated itineraries</p>
+                    </div>
+                </a>
+
+                <!-- Service 3 -->
+                <a href="#" class="group glass-card rounded-2xl p-6 text-center hover-lift flex flex-col items-center justify-center gap-4 h-full border border-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-accent text-brand-900 text-xs font-bold px-2 py-1 rounded-bl-lg z-10">Popular</div>
+                    <div class="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-ferry text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">Boat Cruises</h3>
+                        <p class="text-sm text-gray-500">Scenic river journeys</p>
+                    </div>
+                </a>
+
+                <!-- Service 4 -->
+                <a href="#" class="group glass-card rounded-2xl p-6 text-center hover-lift flex flex-col items-center justify-center gap-4 h-full border border-white">
+                    <div class="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-shoe-prints text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">Heritage Walks</h3>
+                        <p class="text-sm text-gray-500">Step back in time</p>
+                    </div>
+                </a>
+
+                <!-- Service 5 -->
+                <a href="#" class="group glass-card rounded-2xl p-6 text-center hover-lift flex flex-col items-center justify-center gap-4 h-full border border-white">
+                    <div class="w-16 h-16 rounded-full bg-brand-100 flex items-center justify-center text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-masks-theater text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">Festivals</h3>
+                        <p class="text-sm text-gray-500">Vibrant culture</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Destinations / Experiences (Masonry/Grid) -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-serif text-4xl font-bold text-brand-900 mb-3">Trending Destinations</h2>
+                    <div class="w-24 h-1 bg-accent rounded-full mb-4"></div>
+                    <p class="text-gray-600 max-w-xl">Immerse yourself in the architectural marvels, serene lakes, and spiritual centers of Telangana.</p>
+                </div>
+                <a href="#" class="text-brand-600 font-semibold hover:text-brand-800 transition-colors mt-4 md:mt-0 flex items-center gap-2 group">
+                    View All Destinations <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
+                <!-- Large Feature -->
+                <div class="md:col-span-8 relative rounded-3xl overflow-hidden group hover-lift md:h-full h-80">
+                    <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?q=80&w=2070&auto=format&fit=crop" alt="Hyderabad" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="flex justify-between items-end">
+                            <div>
+                                <span class="bg-brand-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-3 inline-block">Heritage</span>
+                                <h3 class="font-serif text-3xl font-bold text-white mb-2">Hyderabad City Tour</h3>
+                                <p class="text-gray-200 line-clamp-2 max-w-md">Explore the city of pearls, from the iconic Charminar to the majestic Golconda Fort.</p>
+                            </div>
+                            <button class="w-12 h-12 bg-white/20 backdrop-blur border border-white/40 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-brand-900 transition-colors">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="md:col-span-4 flex flex-col gap-6 md:h-full">
+                    <!-- Top Small -->
+                    <div class="relative rounded-3xl overflow-hidden group hover-lift flex-1 h-64 md:h-auto">
+                        <img src="https://images.unsplash.com/photo-1621213032599-2a91eefdd7d6?q=80&w=1000&auto=format&fit=crop" alt="Warangal" class="w-full h-full object-cover img-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-accent text-brand-900 text-xs font-bold px-3 py-1 rounded-full mb-2 inline-block">Temple</span>
+                            <h3 class="font-serif text-xl font-bold text-white">Ramappa Temple</h3>
+                            <p class="text-gray-300 text-sm mt-1">UNESCO World Heritage Site</p>
+                        </div>
+                    </div>
+                    <!-- Bottom Small -->
+                    <div class="relative rounded-3xl overflow-hidden group hover-lift flex-1 h-64 md:h-auto">
+                        <img src="https://images.unsplash.com/photo-1596423735880-5f2a689b903e?q=80&w=800&auto=format&fit=crop" alt="Lake" class="w-full h-full object-cover img-zoom">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-2 inline-block">Nature</span>
+                            <h3 class="font-serif text-xl font-bold text-white">Laknavaram Lake</h3>
+                            <p class="text-gray-300 text-sm mt-1">Suspension bridge & boating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Banner -->
+    <section class="relative py-16 overflow-hidden">
+        <div class="absolute inset-0 bg-brand-900"></div>
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/arabesque.png')] opacity-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="glass-card !bg-white/10 !border-white/20 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="text-white">
+                    <h2 class="font-serif text-3xl font-bold mb-2">Need Help Planning Your Trip?</h2>
+                    <p class="text-gray-300">Our tourism experts are available from 6:00 AM to 10:00 PM to assist you.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                    <a href="tel:180042546464" class="flex items-center justify-center gap-3 bg-white text-brand-900 px-6 py-4 rounded-xl font-bold hover:bg-gray-100 transition-colors shadow-lg">
+                        <div class="w-10 h-10 rounded-full bg-brand-100 flex items-center justify-center">
+                            <i class="fa-solid fa-phone text-brand-600"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-xs text-gray-500 uppercase tracking-wide">Toll Free</div>
+                            <div class="text-lg">1800 425 46464</div>
+                        </div>
+                    </a>
+                    <a href="mailto:info@tgtdc.in" class="flex items-center justify-center gap-3 bg-white/10 text-white border border-white/30 px-6 py-4 rounded-xl font-bold hover:bg-white/20 transition-colors">
+                        <i class="fa-regular fa-envelope text-xl"></i> Email Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 pt-20 pb-10 border-t-4 border-brand-600 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Col 1 -->
+                <div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Telangana_State_Emblem.svg/1024px-Telangana_State_Emblem.svg.png" alt="Govt Logo" class="h-16 w-auto mb-6 brightness-0 invert opacity-90">
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Official portal of Telangana State Tourism Development Corporation. Discover the heart of the Deccan through our world-class hospitality and guided experiences.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-brand-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">About TSTDC</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">Haritha Hotels</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">Tour Packages</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">Manage Booking</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors">Tenders</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 uppercase tracking-wider">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs"></i> EoDB Registrations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs"></i> Travel Agent Login</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs"></i> Employee Login</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-accent transition-colors flex items-center gap-2"><i class="fa-solid fa-chevron-right text-xs"></i> Right to Information</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 uppercase tracking-wider">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe to get updates on new packages and festive offers.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email address" class="w-full px-4 py-3 bg-gray-800 text-white border-none rounded-l-xl focus:outline-none focus:ring-1 focus:ring-accent">
+                        <button type="submit" class="bg-accent hover:bg-accent-dark text-brand-900 px-4 py-3 rounded-r-xl font-bold transition-colors">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">© 2026 Telangana State Tourism Development Corporation. All rights reserved.</p>
+                <div class="flex gap-4 text-sm">
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">Terms & Conditions</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">Cancellation Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CSS Animations defined inline for simplicity -->
+    <style>
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(2rem);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <!-- Simple JS for Navbar scroll effect -->
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const navText = document.getElementById('nav-text');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white/95', 'shadow-lg');
+                nav.classList.remove('bg-white/15', 'glass');
+                navText.classList.remove('text-white');
+                navText.classList.add('text-brand-900');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-gray-900');
+                });
+            } else {
+                nav.classList.remove('bg-white/95', 'shadow-lg');
+                nav.classList.add('bg-white/15', 'glass');
+                navText.classList.add('text-white');
+                navText.classList.remove('text-brand-900');
+                navLinks.forEach(link => {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-gray-900');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

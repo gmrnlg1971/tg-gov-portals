@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Endowments Department | Government of Telangana</title>
+    <script src="/static/tailwindcss.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        saffron: '#FF6F00',
+                        maroon: '#800000',
+                        gold: '#FFD700',
+                        darkMaroon: '#4A0000',
+                        lightGold: '#FFF3E0'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    boxShadow: {
+                        'glow': '0 0 15px rgba(255, 215, 0, 0.5)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)'
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .glass-nav {
+            background: rgba(128, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, #FF6F00, #FFD700);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(128, 0, 0, 0.15), 0 10px 10px -5px rgba(128, 0, 0, 0.04);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .service-card:hover .icon-wrapper {
+            background-color: #800000;
+            color: #FFD700;
+            transform: rotateY(180deg);
+        }
+        
+        .icon-wrapper {
+            transition: all 0.6s ease;
+            transform-style: preserve-3d;
+        }
+
+        .icon-inner {
+            transition: all 0.6s ease;
+        }
+        
+        .service-card:hover .icon-inner {
+            transform: rotateY(180deg);
+        }
+
+        .hero-section {
+            background-image: url('https://images.unsplash.com/photo-1621688647037-33d31b7470b1?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(74, 0, 0, 0.9) 0%, rgba(128, 0, 0, 0.7) 50%, rgba(255, 111, 0, 0.4) 100%);
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(to bottom right, #FFD700, #FDB931, #FFD700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6F00, #D35400);
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #800000, #FF6F00);
+            z-index: -1;
+            transform: scaleY(0);
+            transform-origin: bottom center;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn-primary:hover::after {
+            transform: scaleY(1);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #FFD700, #FDB931);
+            color: #4A0000;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-gold:hover {
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        .mandala-bg {
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M50 0 C60 40 100 50 100 50 C60 60 50 100 50 100 C40 60 0 50 0 50 C40 40 50 0 50 0 Z" fill="rgba(255, 215, 0, 0.05)"/></svg>');
+            background-size: 150px;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Top Bar -->
+    <div class="bg-darkMaroon text-white text-xs md:text-sm py-2 px-4 md:px-8 flex justify-between items-center border-b border-gold border-opacity-30">
+        <div class="flex items-center space-x-4">
+            <span class="flex items-center"><i class="fas fa-envelope text-gold mr-2"></i> info@endowments.telangana.gov.in</span>
+            <span class="hidden md:flex items-center"><i class="fas fa-phone-alt text-gold mr-2"></i> 1800-425-XXXX (Toll Free)</span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <a href="#" class="hover:text-gold transition">A-</a>
+            <a href="#" class="hover:text-gold transition">A</a>
+            <a href="#" class="hover:text-gold transition">A+</a>
+            <div class="border-l border-gray-500 h-4 mx-2"></div>
+            <a href="#" class="hover:text-gold transition">English</a>
+            <a href="#" class="hover:text-gold transition font-telugu">తెలుగు</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed w-full z-50 top-8 md:top-[36px] transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <img class="h-14 w-auto" src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Seal_of_Telangana.svg" alt="Telangana Logo">
+                    <div class="ml-3">
+                        <h1 class="text-white font-serif font-bold text-lg md:text-xl leading-tight tracking-wide">Endowments Department</h1>
+                        <p class="text-gold text-xs md:text-sm tracking-wider font-medium">Government of Telangana</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-white hover:text-gold font-medium transition duration-300 relative group">
+                        Home
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#" class="text-gray-200 hover:text-gold font-medium transition duration-300 relative group">
+                        Temples
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-gold transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#" class="text-gray-200 hover:text-gold font-medium transition duration-300 relative group flex items-center">
+                        E-Services <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                    </a>
+                    <a href="#" class="text-gray-200 hover:text-gold font-medium transition duration-300 relative group">
+                        Announcements
+                    </a>
+                    <a href="#" class="text-gray-200 hover:text-gold font-medium transition duration-300 relative group">
+                        Contact
+                    </a>
+                    <button class="btn-gold px-6 py-2 rounded-full shadow-lg">Login / Register</button>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-gold hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- News Marquee -->
+    <div class="bg-saffron text-white py-2 mt-[116px] border-b-2 border-gold flex items-center px-4 relative z-40 shadow-md">
+        <div class="font-bold whitespace-nowrap mr-4 px-3 py-1 bg-maroon rounded text-xs uppercase tracking-wider text-gold shadow-inner border border-gold border-opacity-30">Latest Updates</div>
+        <div class="marquee-container w-full">
+            <div class="marquee-content text-sm font-medium">
+                <span class="mx-4"><i class="fas fa-om text-gold mr-2"></i> Online Darshan Booking for Sri Raja Rajeshwara Swamy Temple, Vemulawada is now open.</span>
+                <span class="mx-4"><i class="fas fa-om text-gold mr-2"></i> Apply for Archaka Welfare Trust Scholarships before 30th Next Month.</span>
+                <span class="mx-4"><i class="fas fa-om text-gold mr-2"></i> E-Hundi services are operational for 50+ major temples across Telangana.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero-section min-h-[600px] flex items-center relative">
+        <div class="hero-overlay"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-12 pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <div class="text-left">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full bg-black bg-opacity-30 border border-gold border-opacity-30 backdrop-blur-md mb-6">
+                        <span class="animate-pulse h-2 w-2 bg-gold rounded-full mr-2"></span>
+                        <span class="text-gold text-xs font-semibold tracking-wider uppercase">Divine Heritage & Service</span>
+                    </div>
+                    
+                    <h2 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white leading-tight mb-4 drop-shadow-lg">
+                        Preserving the <span class="gold-text-gradient block mt-2">Spiritual Legacy</span> of Telangana
+                    </h2>
+                    
+                    <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-xl font-light drop-shadow-md">
+                        Official portal for transparent administration, devotee services, and preservation of charitable Hindu religious institutions.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button class="btn-primary px-8 py-3.5 rounded-md font-semibold text-white shadow-xl flex items-center">
+                            <i class="fas fa-ticket-alt mr-2"></i> Book Darshan
+                        </button>
+                        <button class="bg-transparent border border-gold text-gold hover:bg-gold hover:text-maroon px-8 py-3.5 rounded-md font-semibold transition duration-300 shadow-xl flex items-center backdrop-blur-sm">
+                            <i class="fas fa-rupee-sign mr-2"></i> Donate E-Hundi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Quick Services Glass Card -->
+                <div class="hidden lg:block relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-gold to-saffron rounded-2xl blur opacity-30 animate-pulse"></div>
+                    <div class="glass-card rounded-2xl p-8 relative">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-serif font-bold text-maroon">Quick E-Services</h3>
+                            <div class="w-16 h-1 bg-gold mx-auto mt-2 rounded"></div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="#" class="group flex flex-col items-center justify-center p-4 rounded-xl bg-white bg-opacity-60 hover:bg-opacity-100 border border-gray-200 hover:border-gold transition shadow-sm hover:shadow-md">
+                                <div class="w-12 h-12 rounded-full bg-lightGold text-saffron flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition duration-300 group-hover:bg-saffron group-hover:text-white">
+                                    <i class="fas fa-bed"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-gray-800 text-center">Accommodation</span>
+                            </a>
+                            <a href="#" class="group flex flex-col items-center justify-center p-4 rounded-xl bg-white bg-opacity-60 hover:bg-opacity-100 border border-gray-200 hover:border-gold transition shadow-sm hover:shadow-md">
+                                <div class="w-12 h-12 rounded-full bg-lightGold text-saffron flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition duration-300 group-hover:bg-saffron group-hover:text-white">
+                                    <i class="fas fa-hands-holding-circle"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-gray-800 text-center">Annadanam</span>
+                            </a>
+                            <a href="#" class="group flex flex-col items-center justify-center p-4 rounded-xl bg-white bg-opacity-60 hover:bg-opacity-100 border border-gray-200 hover:border-gold transition shadow-sm hover:shadow-md">
+                                <div class="w-12 h-12 rounded-full bg-lightGold text-saffron flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition duration-300 group-hover:bg-saffron group-hover:text-white">
+                                    <i class="fas fa-om"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-gray-800 text-center">Seva Tickets</span>
+                            </a>
+                            <a href="#" class="group flex flex-col items-center justify-center p-4 rounded-xl bg-white bg-opacity-60 hover:bg-opacity-100 border border-gray-200 hover:border-gold transition shadow-sm hover:shadow-md">
+                                <div class="w-12 h-12 rounded-full bg-lightGold text-saffron flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition duration-300 group-hover:bg-saffron group-hover:text-white">
+                                    <i class="fas fa-archway"></i>
+                                </div>
+                                <span class="text-sm font-semibold text-gray-800 text-center">Kalyana Mandapam</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+        <!-- Bottom Wave -->
+        <div class="absolute bottom-0 w-full leading-none z-10">
+            <svg class="w-full h-12 md:h-24" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="#f9fafb">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,120.22,201.5,115.1,242.45,112.16,282.8,103.85,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Core Services Section -->
+    <section class="py-20 mandala-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <p class="text-saffron font-bold tracking-widest uppercase text-sm mb-2">Explore</p>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">Core Departmental Services</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-saffron to-gold mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card rounded-xl p-8 cursor-pointer group">
+                    <div class="icon-wrapper w-16 h-16 rounded-2xl bg-lightGold text-saffron flex items-center justify-center text-3xl mb-6 shadow-sm">
+                        <i class="fas fa-rupee-sign icon-inner"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-serif group-hover:text-maroon transition">E-Hundi Donations</h3>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">Make secure online donations to the central pool or specific temples. 100% transparent and direct routing to temple trust boards.</p>
+                    <a href="#" class="inline-flex items-center text-saffron font-semibold text-sm group-hover:text-maroon transition">
+                        Proceed to Donate <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card rounded-xl p-8 cursor-pointer group">
+                    <div class="icon-wrapper w-16 h-16 rounded-2xl bg-lightGold text-saffron flex items-center justify-center text-3xl mb-6 shadow-sm">
+                        <i class="fas fa-utensils icon-inner"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-serif group-hover:text-maroon transition">Nitya Annadanam</h3>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">Contribute to the sacred practice of serving free food to thousands of devotees daily across major temples in the state.</p>
+                    <a href="#" class="inline-flex items-center text-saffron font-semibold text-sm group-hover:text-maroon transition">
+                        Contribute <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card rounded-xl p-8 cursor-pointer group">
+                    <div class="icon-wrapper w-16 h-16 rounded-2xl bg-lightGold text-saffron flex items-center justify-center text-3xl mb-6 shadow-sm">
+                        <i class="fas fa-ticket-alt icon-inner"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-serif group-hover:text-maroon transition">Darshan & Sevas</h3>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">Book VIP Darshan, Special Entry Darshan, or participate in specific Arjitha Sevas online without standing in long queues.</p>
+                    <a href="#" class="inline-flex items-center text-saffron font-semibold text-sm group-hover:text-maroon transition">
+                        Book Now <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card rounded-xl p-8 cursor-pointer group">
+                    <div class="icon-wrapper w-16 h-16 rounded-2xl bg-lightGold text-saffron flex items-center justify-center text-3xl mb-6 shadow-sm">
+                        <i class="fas fa-users icon-inner"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-serif group-hover:text-maroon transition">Archaka Welfare</h3>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">Services for temple priests, including health insurance registration, pension applications, and scholarship schemes for their children.</p>
+                    <a href="#" class="inline-flex items-center text-saffron font-semibold text-sm group-hover:text-maroon transition">
+                        Access Portal <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card rounded-xl p-8 cursor-pointer group">
+                    <div class="icon-wrapper w-16 h-16 rounded-2xl bg-lightGold text-saffron flex items-center justify-center text-3xl mb-6 shadow-sm">
+                        <i class="fas fa-scroll icon-inner"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-serif group-hover:text-maroon transition">Land Management</h3>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">Information regarding temple endowment lands, lease renewals, online rent payments, and encroachment reporting.</p>
+                    <a href="#" class="inline-flex items-center text-saffron font-semibold text-sm group-hover:text-maroon transition">
+                        View Details <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card rounded-xl p-8 cursor-pointer group">
+                    <div class="icon-wrapper w-16 h-16 rounded-2xl bg-lightGold text-saffron flex items-center justify-center text-3xl mb-6 shadow-sm">
+                        <i class="fas fa-book-open icon-inner"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-serif group-hover:text-maroon transition">Veda Pathashalas</h3>
+                    <p class="text-gray-600 mb-4 text-sm leading-relaxed">Enrollment details, syllabus, and support for traditional Vedic schools preserving our ancient scriptures and rituals.</p>
+                    <a href="#" class="inline-flex items-center text-saffron font-semibold text-sm group-hover:text-maroon transition">
+                        Learn More <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section (Parallax effect) -->
+    <section class="py-16 relative bg-fixed bg-center bg-cover" style="background-image: url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=2000&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-maroon bg-opacity-90 mix-blend-multiply"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-darkMaroon to-transparent opacity-80"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-gold divide-opacity-30">
+                <div class="p-4">
+                    <div class="text-4xl md:text-5xl font-bold text-gold mb-2 drop-shadow-md">12,000+</div>
+                    <div class="text-white text-sm md:text-base font-medium uppercase tracking-wider">Temples</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-4xl md:text-5xl font-bold text-gold mb-2 drop-shadow-md">50L+</div>
+                    <div class="text-white text-sm md:text-base font-medium uppercase tracking-wider">Monthly Devotees</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-4xl md:text-5xl font-bold text-gold mb-2 drop-shadow-md">1.5Cr+</div>
+                    <div class="text-white text-sm md:text-base font-medium uppercase tracking-wider">Annadanam Served</div>
+                </div>
+                <div class="p-4">
+                    <div class="text-4xl md:text-5xl font-bold text-gold mb-2 drop-shadow-md">8,500+</div>
+                    <div class="text-white text-sm md:text-base font-medium uppercase tracking-wider">Registered Archakas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prominent Temples Slider Concept -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-2">Major Piligrimage Centers</h2>
+                    <div class="w-24 h-1 bg-saffron rounded-full"></div>
+                </div>
+                <a href="#" class="text-saffron font-semibold hover:text-maroon transition hidden md:block">View All Temples <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Temple 1 -->
+                <div class="group rounded-2xl overflow-hidden shadow-lg relative h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1629851603504-297eb094392a?q=80&w=1000&auto=format&fit=crop" alt="Yadagirigutta" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-90 transition"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 transform translate-y-2 group-hover:translate-y-0 transition duration-300">
+                        <span class="bg-saffron text-white text-xs px-2 py-1 rounded mb-2 inline-block">Yadadri Bhuvanagiri</span>
+                        <h3 class="text-2xl font-serif font-bold text-white mb-1">Sri Lakshmi Narasimha Swamy Temple</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition duration-500 delay-100">The most prominent pilgrimage center in Telangana, recently renovated with magnificent architecture.</p>
+                    </div>
+                </div>
+
+                <!-- Temple 2 -->
+                <div class="group rounded-2xl overflow-hidden shadow-lg relative h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1632782782803-cc56b7c53d47?q=80&w=1000&auto=format&fit=crop" alt="Bhadrachalam" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-90 transition"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 transform translate-y-2 group-hover:translate-y-0 transition duration-300">
+                        <span class="bg-saffron text-white text-xs px-2 py-1 rounded mb-2 inline-block">Bhadradri Kothagudem</span>
+                        <h3 class="text-2xl font-serif font-bold text-white mb-1">Sri Sita Ramachandra Swamy Temple</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition duration-500 delay-100">Located on the banks of Godavari, known for the magnificent Sri Rama Navami Brahmotsavams.</p>
+                    </div>
+                </div>
+
+                <!-- Temple 3 -->
+                <div class="group rounded-2xl overflow-hidden shadow-lg relative h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?q=80&w=1000&auto=format&fit=crop" alt="Vemulawada" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-90 transition"></div>
+                    <div class="absolute bottom-0 left-0 w-full p-6 transform translate-y-2 group-hover:translate-y-0 transition duration-300">
+                        <span class="bg-saffron text-white text-xs px-2 py-1 rounded mb-2 inline-block">Rajanna Sircilla</span>
+                        <h3 class="text-2xl font-serif font-bold text-white mb-1">Sri Raja Rajeshwara Swamy Temple</h3>
+                        <p class="text-gray-300 text-sm opacity-0 group-hover:opacity-100 transition duration-500 delay-100">Known as the 'Dakshina Kasi', it is one of the most famous Shiva temples in the state.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden">
+                <a href="#" class="btn-primary inline-block px-6 py-2 rounded-full text-sm">View All Temples</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darkMaroon text-white pt-16 border-t-4 border-gold mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center mb-6">
+                        <img class="h-16 w-auto" src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Seal_of_Telangana.svg" alt="Telangana Logo">
+                        <div class="ml-3">
+                            <h2 class="font-serif font-bold text-xl leading-tight">Endowments Dept</h2>
+                            <p class="text-gold text-xs">Govt of Telangana</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-6 leading-relaxed">
+                        Dedicated to the administration, protection, and promotion of Hindu public religious institutions and charitable endowments across Telangana State.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center hover:bg-gold hover:text-maroon transition duration-300"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center hover:bg-gold hover:text-maroon transition duration-300"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center hover:bg-gold hover:text-maroon transition duration-300"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-gold font-bold text-lg mb-6 border-b border-gray-700 pb-2 inline-block">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> About Department</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> Endowment Acts & Rules</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> Circulars & GOs</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> Tenders & Notifications</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> Temple Directory</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> Archaka Portal</a></li>
+                    </ul>
+                </div>
+
+                <!-- Other Services -->
+                <div>
+                    <h3 class="text-gold font-bold text-lg mb-6 border-b border-gray-700 pb-2 inline-block">Citizen Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> Online Donations</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> Darshan Tickets</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> Grievance Redressal</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> Common Good Fund (CGF)</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white hover:translate-x-1 inline-block transition"><i class="fas fa-angle-right text-gold mr-2 text-xs"></i> RTI Act Information</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-gold font-bold text-lg mb-6 border-b border-gray-700 pb-2 inline-block">Contact Us</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 text-gold mr-3"></i>
+                            <span class="text-gray-300 text-sm">Office of the Commissioner, Endowments Department, Boggulakunta, Tilak Road, Abids, Hyderabad - 500001</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-gold mr-3"></i>
+                            <span class="text-gray-300 text-sm">040-2332XXXX</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-gold mr-3"></i>
+                            <span class="text-gray-300 text-sm">commr_endow@telangana.gov.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 py-6 text-center md:flex md:justify-between md:text-left">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                    &copy; 2026 Endowments Department, Government of Telangana. All rights reserved.
+                </p>
+                <div class="space-x-4 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-gold transition">Privacy Policy</a>
+                    <span class="text-gray-600">|</span>
+                    <a href="#" class="text-gray-400 hover:text-gold transition">Terms of Use</a>
+                    <span class="text-gray-600">|</span>
+                    <a href="#" class="text-gray-400 hover:text-gold transition">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS for Navbar scroll effect -->
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.replace('top-8', 'top-0');
+                navbar.classList.replace('md:top-[36px]', 'md:top-0');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.replace('top-0', 'top-8');
+                navbar.classList.replace('md:top-0', 'md:top-[36px]');
+            }
+        });
+    </script>
+</body>
+</html>

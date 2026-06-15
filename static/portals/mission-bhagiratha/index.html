@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Bhagiratha | Government of Telangana</title>
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        water: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        pure: '#ffffff',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .glass-dark {
+            background: rgba(12, 74, 110, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .wave-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        .wave-bottom svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 70px;
+        }
+        .wave-bottom .shape-fill {
+            fill: #f8fafc;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="glass border-b border-white/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-water-400 to-water-600 flex items-center justify-center shadow-lg shadow-water-500/30">
+                            <i class="fa-solid fa-droplet text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-heading font-bold text-xl text-water-900 leading-tight">Mission Bhagiratha</h1>
+                            <p class="text-xs text-water-700 font-medium tracking-wider uppercase">Govt. of Telangana</p>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#" class="text-slate-700 hover:text-water-600 font-medium transition-colors">Home</a>
+                        <a href="#about" class="text-slate-700 hover:text-water-600 font-medium transition-colors">About Us</a>
+                        <a href="#services" class="text-slate-700 hover:text-water-600 font-medium transition-colors">Services</a>
+                        <a href="#dashboard" class="text-slate-700 hover:text-water-600 font-medium transition-colors">Dashboard</a>
+                        <button class="bg-water-600 hover:bg-water-700 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                            Login Portal
+                        </button>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <div class="md:hidden flex items-center">
+                        <button class="text-slate-700 hover:text-water-600 focus:outline-none">
+                            <i class="fa-solid fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-gradient-to-br from-water-50 via-white to-water-100">
+        <!-- Abstract Background Shapes -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-water-300 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-water-400 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-blob" style="animation-delay: 2s;"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-water-200 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-blob" style="animation-delay: 4s;"></div>
+        
+        <!-- Decorative Water Pipeline SVG -->
+        <svg class="absolute right-0 top-1/4 opacity-10 pointer-events-none w-1/2 h-full text-water-600" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M0,50 Q25,25 50,50 T100,50" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M0,70 Q25,45 50,70 T100,70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full py-12 lg:py-0">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
+                <!-- Text Content -->
+                <div class="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-water-100 border border-water-200 text-water-700 font-medium text-sm mb-6 shadow-sm">
+                        <span class="relative flex h-3 w-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-water-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-water-500"></span>
+                        </span>
+                        100% Surface Water Sourcing
+                    </div>
+                    <h2 class="text-4xl tracking-tight font-heading font-extrabold text-slate-900 sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl">
+                        <span class="block">Crystal Clear Water,</span>
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-water-600 to-water-400">In Every Home.</span>
+                    </h2>
+                    <p class="mt-4 text-base text-slate-600 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0 font-medium">
+                        Ensuring safe, treated, and sustainable piped drinking water to all rural and urban households in Telangana. Shifting from groundwater to river sources for a healthier tomorrow.
+                    </p>
+                    <div class="mt-8 sm:max-w-lg sm:mx-auto sm:text-center lg:text-left lg:mx-0 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button class="bg-gradient-to-r from-water-600 to-water-500 text-white px-8 py-3.5 rounded-full font-semibold shadow-lg shadow-water-500/40 hover:shadow-xl hover:shadow-water-500/50 transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2">
+                            <span>Apply for Connection</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </button>
+                        <button class="bg-white text-water-700 border-2 border-water-100 hover:border-water-300 px-8 py-3.5 rounded-full font-semibold shadow-sm hover:bg-water-50 transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>Project Progress</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Image/Graphic -->
+                <div class="mt-12 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-span-6 lg:flex lg:items-center animate-float">
+                    <div class="relative mx-auto w-full rounded-2xl shadow-2xl lg:max-w-md overflow-hidden ring-4 ring-white/50 border-8 border-white">
+                        <img class="w-full object-cover rounded-xl" src="https://images.unsplash.com/photo-1541888086925-920a0b225695?q=80&w=1200&auto=format&fit=crop" alt="Pure flowing water">
+                        <!-- Floating Glass Card -->
+                        <div class="absolute -bottom-4 -left-4 glass p-4 rounded-xl shadow-xl border border-white/40 flex items-center gap-4 m-8">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i class="fa-solid fa-check-double text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm text-slate-800 font-bold">Fluorosis Free</p>
+                                <p class="text-xs text-slate-600 font-medium">100% Eradicated</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Wave -->
+        <div class="wave-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="relative -mt-16 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass bg-white/80 rounded-3xl p-8 shadow-2xl border border-white/50">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 divide-y md:divide-y-0 md:divide-x divide-water-200">
+                <div class="text-center md:px-4">
+                    <div class="w-12 h-12 mx-auto bg-water-100 text-water-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-house-chimney-water"></i>
+                    </div>
+                    <h3 class="text-3xl font-heading font-bold text-slate-900">100%</h3>
+                    <p class="text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Habitations Reached</p>
+                </div>
+                <div class="text-center md:px-4 pt-6 md:pt-0">
+                    <div class="w-12 h-12 mx-auto bg-water-100 text-water-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-faucet-drip"></i>
+                    </div>
+                    <h3 class="text-3xl font-heading font-bold text-slate-900">100<span class="text-xl text-slate-500 font-normal">LPCD</span></h3>
+                    <p class="text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Rural Water Supply</p>
+                </div>
+                <div class="text-center md:px-4 pt-6 md:pt-0">
+                    <div class="w-12 h-12 mx-auto bg-water-100 text-water-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <h3 class="text-3xl font-heading font-bold text-slate-900">135<span class="text-xl text-slate-500 font-normal">LPCD</span></h3>
+                    <p class="text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Urban Water Supply</p>
+                </div>
+                <div class="text-center md:px-4 pt-6 md:pt-0">
+                    <div class="w-12 h-12 mx-auto bg-water-100 text-water-600 rounded-full flex items-center justify-center mb-4 text-xl">
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-3xl font-heading font-bold text-slate-900">1.3L<span class="text-xl text-slate-500 font-normal">+ km</span></h3>
+                    <p class="text-sm font-medium text-slate-500 mt-1 uppercase tracking-wider">Pipeline Network</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Services -->
+    <div id="services" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-water-600 font-bold tracking-wider uppercase text-sm border-b-2 border-water-300 pb-1">Citizen Services</span>
+                <h2 class="mt-4 text-3xl font-heading font-extrabold text-slate-900 sm:text-4xl">Digital Access to Water Utilities</h2>
+                <p class="mt-4 text-lg text-slate-600">Access essential services related to your drinking water supply securely and transparently.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service Card 1 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-slate-100 cursor-pointer relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-water-50 rounded-full group-hover:bg-water-500 transition-colors duration-500 z-0"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-water-100 text-water-600 group-hover:text-white group-hover:bg-water-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm transition-all duration-300 transform group-hover:rotate-12">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-water-700 transition-colors">Water Quality Testing</h3>
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">Request laboratory testing for water samples in your habitation to ensure purity and safety.</p>
+                        <a href="#" class="inline-flex items-center text-water-600 font-semibold group-hover:text-water-800">
+                            Apply Now <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-slate-100 cursor-pointer relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-water-50 rounded-full group-hover:bg-water-500 transition-colors duration-500 z-0"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-water-100 text-water-600 group-hover:text-white group-hover:bg-water-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm transition-all duration-300 transform group-hover:rotate-12">
+                            <i class="fa-solid fa-faucet"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-water-700 transition-colors">New Connection</h3>
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">Apply for a new Functional Household Tap Connection (FHTC) or modify an existing one.</p>
+                        <a href="#" class="inline-flex items-center text-water-600 font-semibold group-hover:text-water-800">
+                            Apply Now <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-slate-100 cursor-pointer relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-water-50 rounded-full group-hover:bg-water-500 transition-colors duration-500 z-0"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-water-100 text-water-600 group-hover:text-white group-hover:bg-water-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm transition-all duration-300 transform group-hover:rotate-12">
+                            <i class="fa-regular fa-comment-dots"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-water-700 transition-colors">Grievance Redressal</h3>
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">Report issues like pipeline leaks, irregular supply, or pressure problems for quick resolution.</p>
+                        <a href="#" class="inline-flex items-center text-water-600 font-semibold group-hover:text-water-800">
+                            File Grievance <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="group bg-white rounded-3xl p-8 shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border border-slate-100 cursor-pointer relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-water-50 rounded-full group-hover:bg-water-500 transition-colors duration-500 z-0"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-water-100 text-water-600 group-hover:text-white group-hover:bg-water-600 rounded-2xl flex items-center justify-center text-2xl mb-6 shadow-sm transition-all duration-300 transform group-hover:rotate-12">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-water-700 transition-colors">Project Dashboard</h3>
+                        <p class="text-slate-600 mb-6 text-sm leading-relaxed">View real-time statistics, reservoir levels, and progress reports of Mission Bhagiratha.</p>
+                        <a href="#" class="inline-flex items-center text-water-600 font-semibold group-hover:text-water-800">
+                            View Data <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Mission Section -->
+    <div id="about" class="py-24 bg-white relative overflow-hidden">
+        <!-- Abstract Water Drops -->
+        <div class="absolute top-20 right-10 w-8 h-8 rounded-full border-4 border-water-200 opacity-50"></div>
+        <div class="absolute bottom-20 left-10 w-16 h-16 rounded-full border-4 border-water-100 opacity-50"></div>
+        <div class="absolute top-1/2 left-1/4 w-4 h-4 rounded-full bg-water-300 opacity-30"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Image side -->
+                <div class="relative">
+                    <div class="aspect-w-4 aspect-h-3 rounded-3xl overflow-hidden shadow-2xl relative z-10">
+                        <img src="https://images.unsplash.com/photo-1540061596773-45508a8f17bb?q=80&w=1200&auto=format&fit=crop" alt="Rural water supply" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-water-900/60 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-8">
+                            <p class="text-white font-bold text-xl drop-shadow-md">Empowering Rural Women</p>
+                            <p class="text-white/80 text-sm mt-1">Eliminating the daily burden of fetching water.</p>
+                        </div>
+                    </div>
+                    <!-- Background accent -->
+                    <div class="absolute -top-6 -right-6 w-full h-full border-2 border-water-200 rounded-3xl z-0"></div>
+                    <div class="absolute -bottom-6 -left-6 w-3/4 h-3/4 bg-water-50 rounded-3xl z-0"></div>
+                </div>
+
+                <!-- Content side -->
+                <div>
+                    <h2 class="text-3xl font-heading font-extrabold text-slate-900 sm:text-4xl mb-6">A Vision for Sustainable Public Health</h2>
+                    <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                        Mission Bhagiratha is a massive undertaking by the Government of Telangana to provide treated drinking water to every household. By shifting the state's reliance from contaminated groundwater to sustainable surface water from the Krishna and Godavari rivers, the project addresses core health challenges.
+                    </p>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-water-100 flex items-center justify-center text-water-600 mt-1">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <p class="ml-3 text-slate-700"><strong>Eradication of Water-Borne Diseases:</strong> Elimination of fluorosis and drastic reduction in typhoid and diarrhea cases.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-water-100 flex items-center justify-center text-water-600 mt-1">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <p class="ml-3 text-slate-700"><strong>Gravity-Based Flow:</strong> An engineering marvel utilizing gravity to distribute water, significantly reducing pumping and energy costs.</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 w-6 h-6 rounded-full bg-water-100 flex items-center justify-center text-water-600 mt-1">
+                                <i class="fa-solid fa-check text-xs"></i>
+                            </div>
+                            <p class="ml-3 text-slate-700"><strong>Industrial Growth:</strong> 10% of the total water allocation is reserved for industrial use to spur economic development.</p>
+                        </li>
+                    </ul>
+                    <a href="#" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-slate-900 hover:bg-slate-800 transition-colors duration-300">
+                        Read Full Project Report
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="relative py-20 bg-water-900 overflow-hidden">
+        <!-- Abstract Waves in Background -->
+        <svg class="absolute top-0 left-0 transform -translate-x-1/2 -translate-y-1/2 text-water-800 opacity-50" width="800" height="800" fill="none" viewBox="0 0 800 800">
+            <circle cx="400" cy="400" r="400" stroke="currentColor" stroke-width="2" />
+            <circle cx="400" cy="400" r="300" stroke="currentColor" stroke-width="2" />
+            <circle cx="400" cy="400" r="200" stroke="currentColor" stroke-width="2" />
+        </svg>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-heading font-bold text-white sm:text-4xl">Have an issue with your water supply?</h2>
+            <p class="mt-4 text-xl text-water-100 opacity-90 max-w-2xl mx-auto">Our rapid response team is ready. Register your grievance online or track an existing complaint.</p>
+            <div class="mt-10 flex justify-center gap-4">
+                <button class="bg-white text-water-900 px-8 py-4 rounded-full font-bold shadow-lg hover:bg-water-50 transform hover:-translate-y-1 transition-all duration-300">
+                    Register Complaint
+                </button>
+                <button class="glass-dark text-white px-8 py-4 rounded-full font-bold hover:bg-water-800/80 transition-all duration-300">
+                    Track Status
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-water-400 to-water-600 flex items-center justify-center">
+                            <i class="fa-solid fa-droplet text-white text-sm"></i>
+                        </div>
+                        <h2 class="font-heading font-bold text-lg text-white">Mission Bhagiratha</h2>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-6">Rural Water Supply and Sanitation Department, Government of Telangana.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-semibold mb-4 tracking-wider text-sm uppercase">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-water-400 transition-colors">About Mission</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Tenders & Procurement</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Govt. Orders (GOs)</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">RTI Information</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-semibold mb-4 tracking-wider text-sm uppercase">Services</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-water-400 transition-colors">New Connection</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Pay Bills</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Water Quality Reports</a></li>
+                        <li><a href="#" class="hover:text-water-400 transition-colors">Grievance Status</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-semibold mb-4 tracking-wider text-sm uppercase">Contact Us</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-location-dot mt-1 mr-3 text-water-500"></i>
+                            <span>Engineer-in-Chief, RWS&S, Errum Manzil, Hyderabad, Telangana</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone mr-3 text-water-500"></i>
+                            <span>Toll Free: 1800-425-XXXX</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-envelope mr-3 text-water-500"></i>
+                            <span>enc_rws@telangana.gov.in</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-slate-500">&copy; 2026 Mission Bhagiratha, Government of Telangana. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-slate-500 hover:text-white transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for Navbar scroll effect -->
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+                nav.firstElementChild.classList.remove('border-b');
+                nav.firstElementChild.classList.add('bg-white/90');
+                nav.firstElementChild.classList.remove('glass');
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.firstElementChild.classList.add('border-b');
+                nav.firstElementChild.classList.remove('bg-white/90');
+                nav.firstElementChild.classList.add('glass');
+            }
+        });
+    </script>
+</body>
+</html>

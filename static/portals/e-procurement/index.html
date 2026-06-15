@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telangana e-Procurement Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        tgBlue: {
+                            50: '#f0f5fe',
+                            100: '#e1ebfd',
+                            500: '#3b82f6',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        tgGold: {
+                            500: '#d4af37',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-dark {
+            background: rgba(30, 58, 138, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .bg-pattern {
+            background-color: #f8fafc;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231e3a8a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-pattern font-sans text-gray-800 antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+    <!-- Background Blobs for Hero -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-96 h-96 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Top Bar -->
+    <div class="bg-tgBlue-900 text-white text-xs py-2 px-4 md:px-8 flex justify-between items-center z-50">
+        <div class="flex items-center space-x-4">
+            <span class="hidden sm:inline"><i class="fa-solid fa-phone mr-1"></i> Helpdesk: 1800-425-XXXX</span>
+            <span class="hidden sm:inline"><i class="fa-solid fa-envelope mr-1"></i> eprocsupport@telangana.gov.in</span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <a href="#" class="hover:text-blue-200 transition">Skip to Main Content</a>
+            <div class="flex space-x-2">
+                <button class="bg-blue-800 hover:bg-blue-700 px-2 py-1 rounded text-[10px] font-bold">A-</button>
+                <button class="bg-blue-800 hover:bg-blue-700 px-2 py-1 rounded text-[10px] font-bold">A</button>
+                <button class="bg-blue-800 hover:bg-blue-700 px-2 py-1 rounded text-[10px] font-bold">A+</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="glass sticky top-0 z-40 shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Government_of_Telangana_Logo.png" alt="Telangana State Emblem" class="h-12 w-auto object-contain">
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-tgBlue-900 leading-tight">e-Procurement Portal</h1>
+                    <p class="text-xs md:text-sm text-gray-500 font-medium">Government of Telangana</p>
+                </div>
+            </div>
+            
+            <nav class="hidden lg:flex items-center space-x-8">
+                <a href="#" class="text-tgBlue-900 font-semibold hover:text-blue-600 transition">Home</a>
+                <a href="#" class="text-gray-600 font-medium hover:text-tgBlue-900 transition">Active Tenders</a>
+                <a href="#" class="text-gray-600 font-medium hover:text-tgBlue-900 transition">e-Auctions</a>
+                <a href="#" class="text-gray-600 font-medium hover:text-tgBlue-900 transition">Bidder Help</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <button class="hidden md:flex items-center text-sm font-semibold text-tgBlue-900 border border-tgBlue-900 px-4 py-2 rounded-lg hover:bg-tgBlue-50 transition">
+                    <i class="fa-solid fa-user-plus mr-2"></i> Register
+                </button>
+                <button class="flex items-center text-sm font-semibold text-white bg-tgBlue-700 px-4 py-2 rounded-lg hover:bg-tgBlue-800 shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-right-to-bracket mr-2"></i> Login
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Marquee Alert -->
+    <div class="bg-blue-50 border-b border-blue-100 py-2 overflow-hidden flex items-center">
+        <div class="bg-tgBlue-700 text-white text-xs font-bold px-4 py-1 ml-4 z-10 whitespace-nowrap rounded shadow">LATEST UPDATES</div>
+        <div class="relative flex-1 overflow-hidden h-6 ml-4">
+            <div class="absolute whitespace-nowrap text-sm text-tgBlue-900 font-medium animate-marquee">
+                <i class="fa-solid fa-circle-info text-blue-500 mr-2"></i> Mandatory requirement of Class-3 DSC for all bidders. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+                <i class="fa-solid fa-bullhorn text-red-500 mr-2"></i> Scheduled maintenance on Saturday, 02:00 AM to 04:00 AM IST. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <i class="fa-solid fa-file-contract text-green-500 mr-2"></i> New tender for IT Infrastructure setup released by Dept. of IT&C.
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-blue-100 text-tgBlue-800 font-semibold text-sm border border-blue-200 shadow-sm">
+                        Secure • Transparent • Efficient
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">
+                        Transforming <span class="text-tgBlue-700">Public Procurement</span> in Telangana
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-lg">
+                        End-to-end digital procurement platform for government departments, PSUs, and local bodies. Facilitating secure electronic tendering and e-auctions.
+                    </p>
+                    
+                    <!-- Search Card (Glassmorphism) -->
+                    <div class="glass p-2 rounded-2xl shadow-xl border border-white/50 max-w-md focus-within:ring-2 focus-within:ring-tgBlue-500 transition-all">
+                        <form class="flex items-center">
+                            <div class="pl-4 pr-2 text-gray-400">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </div>
+                            <input type="text" placeholder="Search by Tender ID or Keyword..." class="w-full bg-transparent border-none focus:ring-0 text-gray-700 py-3 outline-none placeholder-gray-400">
+                            <button type="button" class="bg-tgBlue-700 text-white font-semibold px-6 py-3 rounded-xl hover:bg-tgBlue-800 transition shadow-md">
+                                Search
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="flex space-x-6 pt-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-3">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div class="text-sm">
+                                <p class="font-bold text-gray-900">100%</p>
+                                <p class="text-gray-500">Encrypted Bidding</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-tgBlue-700 mr-3">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <div class="text-sm">
+                                <p class="font-bold text-gray-900">Class-3</p>
+                                <p class="text-gray-500">DSC Integrated</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats / Quick Links Widget -->
+                <div class="relative lg:ml-auto">
+                    <div class="glass-dark rounded-3xl p-8 text-white shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-blue-500 rounded-full mix-blend-overlay filter blur-2xl opacity-50"></div>
+                        
+                        <h3 class="text-2xl font-bold mb-6">Portal Statistics</h3>
+                        
+                        <div class="grid grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <p class="text-blue-200 text-sm font-medium mb-1">Active Tenders</p>
+                                <p class="text-4xl font-extrabold">2,451</p>
+                            </div>
+                            <div>
+                                <p class="text-blue-200 text-sm font-medium mb-1">Registered Bidders</p>
+                                <p class="text-4xl font-extrabold">45K+</p>
+                            </div>
+                            <div>
+                                <p class="text-blue-200 text-sm font-medium mb-1">Departments</p>
+                                <p class="text-3xl font-bold">120+</p>
+                            </div>
+                            <div>
+                                <p class="text-blue-200 text-sm font-medium mb-1">e-Auctions</p>
+                                <p class="text-3xl font-bold">342</p>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-blue-400/30 pt-6">
+                            <button class="w-full bg-white text-tgBlue-900 font-bold py-3 rounded-xl hover:bg-gray-50 transition flex justify-center items-center">
+                                View Live Dashboard <i class="fa-solid fa-arrow-right ml-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Services Section -->
+        <section class="py-16 bg-white relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Core Procurement Services</h2>
+                    <div class="w-24 h-1 bg-tgBlue-500 mx-auto rounded"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card 1 -->
+                    <a href="#" class="group card-hover bg-gray-50 rounded-2xl p-6 border border-gray-100 relative overflow-hidden flex flex-col h-full">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-100 rounded-bl-full -z-10 group-hover:bg-blue-200 transition-colors duration-300"></div>
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-tgBlue-600 text-2xl mb-6">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Active Tenders</h3>
+                        <p class="text-gray-600 text-sm flex-grow mb-6">Browse and search for currently open tenders (NITs), RFPs, and quotes published by various state departments.</p>
+                        <div class="text-tgBlue-700 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform">
+                            View Tenders <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </div>
+                    </a>
+
+                    <!-- Service Card 2 -->
+                    <a href="#" class="group card-hover bg-gray-50 rounded-2xl p-6 border border-gray-100 relative overflow-hidden flex flex-col h-full">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-purple-100 rounded-bl-full -z-10 group-hover:bg-purple-200 transition-colors duration-300"></div>
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-purple-600 text-2xl mb-6">
+                            <i class="fa-solid fa-gavel"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">e-Auctions</h3>
+                        <p class="text-gray-600 text-sm flex-grow mb-6">Participate in transparent online forward and reverse auctions for government assets and procurements.</p>
+                        <div class="text-purple-700 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform">
+                            Join Auction <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </div>
+                    </a>
+
+                    <!-- Service Card 3 -->
+                    <a href="#" class="group card-hover bg-gray-50 rounded-2xl p-6 border border-gray-100 relative overflow-hidden flex flex-col h-full">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-bl-full -z-10 group-hover:bg-green-200 transition-colors duration-300"></div>
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-green-600 text-2xl mb-6">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Vendor Registration</h3>
+                        <p class="text-gray-600 text-sm flex-grow mb-6">Register as a supplier or contractor to participate in the state's procurement lifecycle. Free and mandatory.</p>
+                        <div class="text-green-700 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform">
+                            Register Now <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </div>
+                    </a>
+
+                    <!-- Service Card 4 -->
+                    <a href="#" class="group card-hover bg-gray-50 rounded-2xl p-6 border border-gray-100 relative overflow-hidden flex flex-col h-full">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-orange-100 rounded-bl-full -z-10 group-hover:bg-orange-200 transition-colors duration-300"></div>
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-orange-600 text-2xl mb-6">
+                            <i class="fa-solid fa-file-pen"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Corrigendums</h3>
+                        <p class="text-gray-600 text-sm flex-grow mb-6">View latest amendments, date extensions, and clarifications issued for ongoing tenders.</p>
+                        <div class="text-orange-700 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform">
+                            Check Updates <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </div>
+                    </a>
+
+                    <!-- Service Card 5 -->
+                    <a href="#" class="group card-hover bg-gray-50 rounded-2xl p-6 border border-gray-100 relative overflow-hidden flex flex-col h-full">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-teal-100 rounded-bl-full -z-10 group-hover:bg-teal-200 transition-colors duration-300"></div>
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-teal-600 text-2xl mb-6">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Track Bid Status</h3>
+                        <p class="text-gray-600 text-sm flex-grow mb-6">Monitor the evaluation status of your submitted bids, from technical evaluation to financial opening.</p>
+                        <div class="text-teal-700 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform">
+                            Track Status <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </div>
+                    </a>
+
+                    <!-- Service Card 6 -->
+                    <a href="#" class="group card-hover bg-gray-50 rounded-2xl p-6 border border-gray-100 relative overflow-hidden flex flex-col h-full">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-100 rounded-bl-full -z-10 group-hover:bg-yellow-200 transition-colors duration-300"></div>
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-yellow-600 text-2xl mb-6">
+                            <i class="fa-solid fa-usb"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">DSC Setup</h3>
+                        <p class="text-gray-600 text-sm flex-grow mb-6">Download tools and drivers required for Class-3 Digital Signature Certificate (DSC) mapping and usage.</p>
+                        <div class="text-yellow-700 font-semibold text-sm flex items-center group-hover:translate-x-2 transition-transform">
+                            Download Tools <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tenders Table Preview Section -->
+        <section class="py-16 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">Recently Published Tenders</h2>
+                        <p class="text-sm text-gray-600">Latest procurement notices across departments</p>
+                    </div>
+                    <a href="#" class="text-tgBlue-600 font-semibold hover:text-tgBlue-800 transition mt-4 md:mt-0">View All Tenders &rarr;</a>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Tender ID / Ref No</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Department / Subject</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Estimated Value</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Closing Date</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-blue-50 transition">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-tgBlue-600">NIT_45892_2026</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">
+                                        <div class="font-bold">Dept of Municipal Admin (CDMA)</div>
+                                        <div class="text-gray-500 text-xs mt-1 truncate max-w-xs">Supply & Installation of LED Streetlights in Warangal</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">₹ 4.50 Cr</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        <div class="flex items-center text-red-600 font-medium">
+                                            <i class="fa-regular fa-clock mr-1"></i> 20 Jun 2026, 15:00
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 px-3 py-1.5 rounded shadow-sm text-xs transition">Details</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-blue-50 transition">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-tgBlue-600">RFP_ITE_1102</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">
+                                        <div class="font-bold">ITE&C Department</div>
+                                        <div class="text-gray-500 text-xs mt-1 truncate max-w-xs">Cloud Hosting Services for State Data Centre</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">₹ 12.00 Cr</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        <div class="flex items-center">
+                                            <i class="fa-regular fa-clock mr-1"></i> 25 Jun 2026, 17:00
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 px-3 py-1.5 rounded shadow-sm text-xs transition">Details</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-blue-50 transition">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-tgBlue-600">PWD_RD_2026_88</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">
+                                        <div class="font-bold">Roads & Buildings Dept</div>
+                                        <div class="text-gray-500 text-xs mt-1 truncate max-w-xs">Upgradation of State Highway 14 (Karimnagar limits)</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">₹ 45.80 Cr</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        <div class="flex items-center">
+                                            <i class="fa-regular fa-clock mr-1"></i> 02 Jul 2026, 14:00
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <button class="bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 px-3 py-1.5 rounded shadow-sm text-xs transition">Details</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust & Security Banner -->
+        <section class="bg-tgBlue-900 text-white py-12 relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-8 md:mb-0 md:mr-8 max-w-2xl">
+                    <h3 class="text-2xl font-bold mb-3">Secure Bidding Environment</h3>
+                    <p class="text-blue-100 text-sm leading-relaxed">
+                        The Telangana e-Procurement portal strictly mandates the use of Class-3 Digital Signature Certificates (DSC) with strong encryption. Your bid data, including Earnest Money Deposit (EMD) and commercial details, remains encrypted and confidential until the official bid opening time.
+                    </p>
+                </div>
+                <div class="flex space-x-6">
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-2 backdrop-blur-sm border border-white/20">
+                            <i class="fa-solid fa-lock text-2xl"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider">256-bit Encryption</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mb-2 backdrop-blur-sm border border-white/20">
+                            <i class="fa-solid fa-fingerprint text-2xl"></i>
+                        </div>
+                        <span class="text-xs font-semibold uppercase tracking-wider">PKI Enabled</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-1">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Government_of_Telangana_Logo.png" alt="Emblem" class="h-16 w-auto object-contain brightness-0 invert opacity-80 mb-4">
+                    <h4 class="text-white font-bold text-lg mb-2">e-Procurement Portal</h4>
+                    <p class="text-sm text-gray-400">Government of Telangana</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition">About e-Procurement</a></li>
+                        <li><a href="#" class="hover:text-white transition">Tender Search</a></li>
+                        <li><a href="#" class="hover:text-white transition">Corrigendums</a></li>
+                        <li><a href="#" class="hover:text-white transition">Results of Tenders</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition">Bidder Manual Kit</a></li>
+                        <li><a href="#" class="hover:text-white transition">System Requirements</a></li>
+                        <li><a href="#" class="hover:text-white transition">Download DSC Software</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Helpdesk Support</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-headset mt-1 mr-3 text-gray-500"></i>
+                            <div>
+                                <p class="font-medium text-white">Toll Free Numbers:</p>
+                                <p class="text-gray-400">1800-425-XXXX</p>
+                                <p class="text-gray-400">040-232XXXXX</p>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-envelope mr-3 text-gray-500"></i>
+                            <a href="mailto:eprocsupport@telangana.gov.in" class="hover:text-white transition">eprocsupport@telangana.gov.in</a>
+                        </li>
+                        <li class="flex items-center text-xs text-gray-500 mt-2">
+                            Timings: 09:00 AM to 08:00 PM (Mon-Sat)
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
+                <p>&copy; 2026 Government of Telangana. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 space-x-4">
+                    <a href="#" class="hover:text-gray-300">Privacy Policy</a>
+                    <a href="#" class="hover:text-gray-300">Disclaimer</a>
+                    <a href="#" class="hover:text-gray-300">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

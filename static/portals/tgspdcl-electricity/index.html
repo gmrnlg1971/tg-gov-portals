@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TGSPDCL | Southern Power Distribution Company of Telangana</title>
+    <script src="/static/tailwindcss.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        electric: {
+                            blue: '#0EA5E9',
+                            dark: '#0B1120',
+                            accent: '#38BDF8'
+                        },
+                        lightning: {
+                            yellow: '#EAB308',
+                            glow: '#FEF08A'
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B1120;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(15, 23, 32, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.4) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(234, 179, 8, 0.4);
+            box-shadow: 0 10px 40px -10px rgba(234, 179, 8, 0.2), 0 0 20px -5px rgba(56, 189, 248, 0.2);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.6) 100%);
+        }
+
+        .icon-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .icon-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--tw-gradient-stops);
+            filter: blur(15px);
+            opacity: 0.5;
+            z-index: -1;
+            transition: opacity 0.3s ease;
+        }
+
+        .glass-card:hover .icon-container::after {
+            opacity: 0.8;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #38BDF8, #EAB308);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .alert-banner {
+            animation: slideInDown 0.5s ease-out forwards;
+        }
+        
+        @keyframes slideInDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Decorative Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-[-1]">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-electric-blue/10 blur-[100px] animate-blob"></div>
+        <div class="absolute top-[20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-lightning-yellow/5 blur-[120px] animate-blob" style="animation-delay: 2s"></div>
+        <div class="absolute bottom-[-20%] left-[20%] w-[60%] h-[60%] rounded-full bg-purple-900/10 blur-[150px] animate-blob" style="animation-delay: 4s"></div>
+    </div>
+
+    <!-- Security Advisory Banner -->
+    <div class="bg-red-500/20 border-b border-red-500/30 text-red-100 px-4 py-2 text-sm text-center alert-banner backdrop-blur-md relative z-50">
+        <span class="font-bold tracking-wider"><i class="fas fa-shield-alt mr-2"></i> SECURITY ALERT:</span> TGSPDCL never sends links via SMS/WhatsApp for bill payments. Always use the official portal or app to avoid fraud.
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric-blue to-blue-700 flex items-center justify-center shadow-[0_0_15px_rgba(14,165,233,0.5)] group-hover:shadow-[0_0_25px_rgba(234,179,8,0.5)] transition-shadow duration-300">
+                        <i class="fas fa-bolt text-lightning-yellow text-xl group-hover:animate-pulse"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight text-white leading-tight">TGSPDCL</h1>
+                        <p class="text-xs text-electric-accent font-medium tracking-wider">Govt. of Telangana</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-1">
+                        <a href="#" class="px-4 py-2 rounded-lg text-sm font-medium text-white bg-white/5 hover:bg-white/10 transition-colors">Home</a>
+                        <a href="#services" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Services</a>
+                        <a href="#" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Net Metering</a>
+                        <a href="#" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Dashboards</a>
+                        <a href="#" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="hidden md:flex items-center gap-4">
+                    <button class="text-sm font-medium text-slate-300 hover:text-white transition-colors">
+                        <i class="fas fa-language mr-1"></i> తెలుగు
+                    </button>
+                    <button class="px-5 py-2.5 rounded-lg text-sm font-semibold text-electric-dark bg-gradient-to-r from-lightning-yellow to-yellow-400 hover:from-yellow-400 hover:to-yellow-300 shadow-[0_0_15px_rgba(234,179,8,0.3)] hover:shadow-[0_0_20px_rgba(234,179,8,0.5)] transition-all duration-300 transform hover:-translate-y-0.5">
+                        <i class="fas fa-user-circle mr-2"></i> Consumer Login
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-300 hover:text-white p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative pt-20 pb-32 lg:pt-32 lg:pb-40 overflow-hidden">
+        <div class="absolute inset-0 hero-bg z-[-2]"></div>
+        <div class="absolute inset-0 bg-electric-dark/80 backdrop-blur-sm z-[-1]"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-electric-dark via-transparent to-transparent z-[-1]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border-electric-accent/30 text-sm text-electric-accent mb-8 animate-float">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-electric-accent opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-electric-accent"></span>
+                    </span>
+                    Empowering 15 Districts of Southern Telangana
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                    Smart Energy for a <br />
+                    <span class="gradient-text">Brighter Tomorrow</span>
+                </h1>
+                
+                <p class="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-slate-300 mb-10 leading-relaxed">
+                    Experience seamless digital services. Pay bills, track usage, request new connections, and monitor outages—all in one unified platform.
+                </p>
+
+                <!-- Quick Search / Bill Input -->
+                <form action="pay-bill.html" method="GET" class="max-w-2xl mx-auto glass rounded-2xl p-2 flex flex-col sm:flex-row gap-2 focus-within:ring-2 focus-within:ring-electric-accent/50 transition-all shadow-2xl">
+                    <div class="relative flex-grow flex items-center">
+                        <i class="fas fa-bolt text-lightning-yellow absolute left-4"></i>
+                        <input type="text" name="usc" placeholder="Enter 14-digit Unique Service Number (USC)" class="w-full bg-transparent border-none text-white px-12 py-3 focus:outline-none placeholder-slate-400 font-mono tracking-wider">
+                    </div>
+                    <button type="submit" class="bg-electric-blue hover:bg-blue-500 text-white px-8 py-3 rounded-xl font-semibold transition-colors whitespace-nowrap shadow-lg shadow-electric-blue/30">
+                        Pay Bill
+                    </button>
+                </form>
+                <div class="mt-4 text-sm text-slate-400 flex items-center justify-center gap-4">
+                    <span><i class="fab fa-apple mr-1"></i> iOS App Available</span>
+                    <span><i class="fab fa-google-play mr-1"></i> Android App Available</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Services Grid -->
+    <main id="services" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-10 pb-20 w-full">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Service 1 -->
+            <a href="pay-bill.html" class="glass-card rounded-2xl p-6 group block">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-container bg-gradient-to-br from-blue-500 to-electric-blue p-3 rounded-xl w-12 h-12 flex items-center justify-center">
+                        <i class="fas fa-file-invoice-dollar text-white text-xl"></i>
+                    </div>
+                    <span class="bg-blue-500/10 text-electric-accent text-xs px-2 py-1 rounded-md font-medium border border-blue-500/20">Popular</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-electric-accent transition-colors">Online Bill Payment</h3>
+                <p class="text-slate-400 text-sm mb-4 leading-relaxed">View and pay your HT/LT electricity bills securely using Cards, UPI, or Net Banking.</p>
+                <div class="flex items-center text-sm font-semibold text-electric-accent group-hover:translate-x-2 transition-transform duration-300">
+                    Pay Now <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </div>
+            </a>
+
+            <!-- Service 2 -->
+            <a href="#" class="glass-card rounded-2xl p-6 group block">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-container bg-gradient-to-br from-purple-500 to-indigo-500 p-3 rounded-xl w-12 h-12 flex items-center justify-center">
+                        <i class="fas fa-plug text-white text-xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">New Connection</h3>
+                <p class="text-slate-400 text-sm mb-4 leading-relaxed">Apply for new LT/HT service connections, temporary power, or track application status.</p>
+                <div class="flex items-center text-sm font-semibold text-purple-400 group-hover:translate-x-2 transition-transform duration-300">
+                    Apply Online <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </div>
+            </a>
+
+            <!-- Service 3 -->
+            <a href="#" class="glass-card rounded-2xl p-6 group block">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-container bg-gradient-to-br from-rose-500 to-red-500 p-3 rounded-xl w-12 h-12 flex items-center justify-center">
+                        <i class="fas fa-exclamation-triangle text-white text-xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-rose-400 transition-colors">Register Complaint</h3>
+                <p class="text-slate-400 text-sm mb-4 leading-relaxed">Report power outages, billing issues, or safety hazards. Track resolution in real-time.</p>
+                <div class="flex items-center text-sm font-semibold text-rose-400 group-hover:translate-x-2 transition-transform duration-300">
+                    Report Issue <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </div>
+            </a>
+
+            <!-- Service 4 -->
+            <a href="#" class="glass-card rounded-2xl p-6 group block">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-container bg-gradient-to-br from-emerald-500 to-green-500 p-3 rounded-xl w-12 h-12 flex items-center justify-center">
+                        <i class="fas fa-solar-panel text-white text-xl"></i>
+                    </div>
+                    <span class="bg-green-500/10 text-emerald-400 text-xs px-2 py-1 rounded-md font-medium border border-green-500/20">Green Energy</span>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Solar Net Metering</h3>
+                <p class="text-slate-400 text-sm mb-4 leading-relaxed">Register for rooftop solar net metering, view guidelines, and check feasibility.</p>
+                <div class="flex items-center text-sm font-semibold text-emerald-400 group-hover:translate-x-2 transition-transform duration-300">
+                    Explore Solar <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </div>
+            </a>
+
+            <!-- Service 5 -->
+            <a href="#" class="glass-card rounded-2xl p-6 group block">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="icon-container bg-gradient-to-br from-amber-500 to-orange-500 p-3 rounded-xl w-12 h-12 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">Consumption History</h3>
+                <p class="text-slate-400 text-sm mb-4 leading-relaxed">Analyze your past electricity usage, download older bills, and view payment receipts.</p>
+                <div class="flex items-center text-sm font-semibold text-amber-400 group-hover:translate-x-2 transition-transform duration-300">
+                    View Dashboard <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                </div>
+            </a>
+
+            <!-- Service 6 -->
+            <a href="#" class="glass-card rounded-2xl p-6 group block border-dashed border-slate-600 hover:border-solid hover:border-electric-accent">
+                <div class="flex items-center justify-center h-full flex-col text-center">
+                    <div class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center mb-3 group-hover:bg-electric-blue/20 transition-colors">
+                        <i class="fas fa-ellipsis-h text-slate-400 group-hover:text-electric-accent"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-1">More Services</h3>
+                    <p class="text-slate-400 text-sm">Title Transfer, Load Change, Category Conversion</p>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Outage Dashboard Banner -->
+        <div class="mt-12 glass rounded-3xl p-1 overflow-hidden relative">
+            <div class="absolute inset-0 bg-gradient-to-r from-electric-blue/10 to-purple-500/10 z-0"></div>
+            <div class="bg-[#0f172a]/80 backdrop-blur-xl rounded-[22px] p-8 md:p-10 relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/5">
+                <div class="flex-1">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-electric-accent mb-3">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Live Status
+                    </div>
+                    <h2 class="text-3xl font-bold text-white mb-4">Outage Information Dashboard</h2>
+                    <p class="text-slate-400 leading-relaxed max-w-xl">
+                        Stay informed about planned maintenance, emergency breakdowns, and real-time restoration progress in your specific circle, division, or section.
+                    </p>
+                </div>
+                <div class="flex-shrink-0 flex gap-4 w-full md:w-auto flex-col sm:flex-row">
+                    <button class="px-6 py-3 rounded-xl font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/10 transition-colors text-center">
+                        View Map
+                    </button>
+                    <button class="px-6 py-3 rounded-xl font-semibold text-electric-dark bg-electric-accent hover:bg-blue-400 shadow-[0_0_20px_rgba(56,189,248,0.3)] transition-all text-center">
+                        Check My Area
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#070b14] pt-16 pb-8 mt-auto relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fas fa-bolt text-lightning-yellow text-2xl"></i>
+                        <h2 class="text-2xl font-bold text-white tracking-tight">TGSPDCL</h2>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">
+                        Southern Power Distribution Company of Telangana Limited. Ensuring reliable and quality power to 15 southern districts.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-300 hover:bg-electric-blue hover:text-white transition-all"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-300 hover:bg-blue-600 hover:text-white transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-300 hover:bg-pink-600 hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-semibold mb-6">Quick Links</h3>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="pay-bill.html" class="hover:text-electric-accent transition-colors">Pay Bill Online</a></li>
+                        <li><a href="#" class="hover:text-electric-accent transition-colors">Apply New Connection</a></li>
+                        <li><a href="#" class="hover:text-electric-accent transition-colors">Tariff Regulations</a></li>
+                        <li><a href="#" class="hover:text-electric-accent transition-colors">Tenders & Procurements</a></li>
+                        <li><a href="#" class="hover:text-electric-accent transition-colors">Recruitment</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-semibold mb-6">Consumer Corner</h3>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-electric-accent transition-colors">Register Grievance (CGRF)</a></li>
+                        <li><a href="#" class="hover:text-electric-accent transition-colors">Vidyut Ombudsman</a></li>
+                        <li><a href="#" class="hover:text-electric-accent transition-colors">RTI Act 2005</a></li>
+                        <li><a href="#" class="hover:text-electric-accent transition-colors">Citizen Charter</a></li>
+                        <li><a href="#" class="hover:text-electric-accent transition-colors">Safety Guidelines</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white font-semibold mb-6">Contact Us</h3>
+                    <div class="space-y-4 text-sm text-slate-400">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-headset text-electric-accent mt-1"></i>
+                            <div>
+                                <p class="text-white font-medium mb-1">Toll Free Helpline</p>
+                                <p class="text-2xl font-bold text-lightning-yellow">1912</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-electric-accent"></i>
+                            <a href="mailto:customerservice@tgsouthernpower.org" class="hover:text-white transition-colors">customerservice@tgsouthernpower.org</a>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-map-marker-alt text-electric-accent mt-1"></i>
+                            <p class="leading-relaxed">Corporate Office, Mint Compound, Hyderabad, Telangana - 500063</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">
+                    &copy; 2026 TGSPDCL. All rights reserved. Designed for official presentation.
+                </p>
+                <div class="flex gap-4 text-sm text-slate-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+                    <a href="#" class="hover:text-white transition-colors">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive micro-animations script -->
+    <script>
+        // Simple script to add dynamic hover effects for mouse tracking
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                
+                // Optional: subtle tilt effect
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -5;
+                const rotateY = ((x - centerX) / centerX) * 5;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
+            });
+        });
+    </script>
+</body>
+</html>

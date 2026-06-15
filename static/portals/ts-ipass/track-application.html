@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Application | TG-iPASS</title>
+    <script src="/static/tailwindcss.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            light: '#f8fafc',
+                            accent: '#cbd5e1',
+                            primary: '#1e3a8a',
+                            secondary: '#3b82f6',
+                            gold: '#bf953f',
+                            success: '#10b981',
+                            pending: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1557683311-eac922347aa1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2029&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .gradient-overlay {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.85) 100%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .text-silver {
+            background: linear-gradient(to right, #757f9a, #d7dde8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Timeline specific styles */
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            bottom: 20px;
+            width: 2px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+        
+        .timeline-line-active {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+            height: 50%; /* adjust based on progress */
+            width: 2px;
+            background: #10b981;
+            z-index: 1;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-line {
+                left: 0;
+                right: 0;
+                top: 30px;
+                bottom: auto;
+                width: 100%;
+                height: 2px;
+            }
+            .timeline-line-active {
+                left: 0;
+                top: 30px;
+                bottom: auto;
+                height: 2px;
+                width: 50%; /* adjust based on progress */
+            }
+        }
+
+        .timeline-step {
+            position: relative;
+            z-index: 2;
+        }
+
+        .input-glass {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        
+        .input-glass::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .input-glass:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased hero-bg min-h-screen flex flex-col relative selection:bg-brand-primary selection:text-white">
+    <div class="absolute inset-0 gradient-overlay fixed z-0"></div>
+
+    <!-- Navigation (Simplified for subpage) -->
+    <nav class="relative w-full z-50 py-4 bg-transparent border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center backdrop-blur-sm group-hover:bg-white/20 transition-all">
+                        <i class="fa-solid fa-arrow-left text-white text-lg group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-bold text-white leading-none"><span class="text-silver">TG</span>-iPASS</span>
+                        <span class="text-[0.65rem] text-slate-300 uppercase tracking-widest mt-1">Back to Home</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="flex items-center gap-2 text-white/80 text-sm">
+                        <i class="fa-regular fa-clock"></i> Server Time: <span id="time" class="font-mono">10:45 AM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-grow flex items-center justify-center py-12 px-4 sm:px-6">
+        <div class="max-w-4xl w-full">
+            
+            <div class="text-center mb-10">
+                <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-4 tracking-tight">Application Status</h1>
+                <p class="text-slate-300 text-lg max-w-2xl mx-auto font-light">Track the real-time progress of your clearance applications, permits, and incentives.</p>
+            </div>
+
+            <!-- Glass Dashboard Container -->
+            <div class="glass-panel rounded-3xl p-6 md:p-10 overflow-hidden relative">
+                
+                <!-- Search Section -->
+                <div class="max-w-2xl mx-auto mb-12">
+                    <label class="block text-sm font-medium text-slate-300 mb-2 ml-1">Enter your Application ID or Company PAN</label>
+                    <div class="relative flex items-center">
+                        <div class="absolute left-4 text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <input type="text" class="w-full input-glass rounded-xl py-4 pl-12 pr-32 text-lg transition-all" placeholder="e.g. TGI-2026-8942A" value="TGI-2026-8942A">
+                        <button class="absolute right-2 px-6 py-2 bg-brand-secondary hover:bg-blue-400 text-white font-semibold rounded-lg transition-colors shadow-lg">
+                            Track
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Section (Visible when tracked) -->
+                <div class="glass-card rounded-2xl p-6 md:p-8">
+                    <!-- App Header Info -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10 pb-6 border-b border-slate-200">
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <h2 class="text-2xl font-bold text-brand-dark">NeoTech Manufacturing Pvt. Ltd.</h2>
+                                <span class="bg-blue-100 text-brand-primary text-xs font-bold px-2 py-1 rounded-md uppercase tracking-wide">Mega Project</span>
+                            </div>
+                            <p class="text-slate-500 text-sm">App ID: <span class="font-mono font-medium text-slate-700">TGI-2026-8942A</span> &bull; Submitted: 10 Jun 2026</p>
+                        </div>
+                        <div class="text-left md:text-right">
+                            <div class="text-sm text-slate-500 mb-1">Current Status</div>
+                            <div class="inline-flex items-center gap-2 text-brand-secondary font-bold text-lg bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100">
+                                <span class="relative flex h-3 w-3">
+                                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                                  <span class="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                                </span>
+                                Department Review
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Timeline -->
+                    <div class="relative py-4 md:py-8 pl-4 md:pl-0">
+                        <!-- Connecting Lines -->
+                        <div class="timeline-line"></div>
+                        <div class="timeline-line-active"></div>
+
+                        <div class="flex flex-col md:flex-row justify-between gap-8 md:gap-4 relative">
+                            
+                            <!-- Step 1: Completed -->
+                            <div class="timeline-step flex md:flex-col items-center md:items-center gap-4 md:gap-3 flex-1 md:text-center">
+                                <div class="w-10 h-10 md:w-14 md:h-14 rounded-full bg-brand-success text-white flex items-center justify-center border-4 border-white shadow-md z-10 flex-shrink-0 transition-transform hover:scale-110">
+                                    <i class="fa-solid fa-check md:text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm md:text-base">Application Submitted</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">10 Jun 2026, 09:30 AM</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Completed -->
+                            <div class="timeline-step flex md:flex-col items-center md:items-center gap-4 md:gap-3 flex-1 md:text-center">
+                                <div class="w-10 h-10 md:w-14 md:h-14 rounded-full bg-brand-success text-white flex items-center justify-center border-4 border-white shadow-md z-10 flex-shrink-0 transition-transform hover:scale-110">
+                                    <i class="fa-solid fa-file-circle-check md:text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm md:text-base">Document Scrutiny</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">11 Jun 2026, 02:15 PM</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: In Progress -->
+                            <div class="timeline-step flex md:flex-col items-center md:items-center gap-4 md:gap-3 flex-1 md:text-center">
+                                <div class="w-10 h-10 md:w-14 md:h-14 rounded-full bg-brand-secondary text-white flex items-center justify-center border-4 border-white shadow-lg z-10 flex-shrink-0 ring-4 ring-blue-100 transition-transform hover:scale-110">
+                                    <i class="fa-solid fa-spinner fa-spin md:text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-brand-primary text-sm md:text-base">Department Review</h4>
+                                    <p class="text-xs text-brand-secondary font-medium mt-0.5">In Progress (Expected by 18 Jun)</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Pending -->
+                            <div class="timeline-step flex md:flex-col items-center md:items-center gap-4 md:gap-3 flex-1 md:text-center opacity-50">
+                                <div class="w-10 h-10 md:w-14 md:h-14 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center border-4 border-white shadow-sm z-10 flex-shrink-0">
+                                    <i class="fa-solid fa-stamp md:text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-600 text-sm md:text-base">Final Approval</h4>
+                                    <p class="text-xs text-slate-500 mt-0.5">Pending</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Detailed Department Breakdown -->
+                    <div class="mt-12">
+                        <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-building-columns text-slate-400"></i> Departmental Status
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Dept Card -->
+                            <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 flex justify-between items-center hover:shadow-md transition-shadow">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-green-100 text-green-600 flex items-center justify-center"><i class="fa-solid fa-check"></i></div>
+                                    <div>
+                                        <div class="font-semibold text-slate-800 text-sm">TSSPDCL</div>
+                                        <div class="text-xs text-slate-500">Power Feasibility</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">Approved</span>
+                            </div>
+
+                            <!-- Dept Card -->
+                            <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 flex justify-between items-center hover:shadow-md transition-shadow">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-green-100 text-green-600 flex items-center justify-center"><i class="fa-solid fa-check"></i></div>
+                                    <div>
+                                        <div class="font-semibold text-slate-800 text-sm">HMWS&SB</div>
+                                        <div class="text-xs text-slate-500">Water Supply</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">Approved</span>
+                            </div>
+
+                            <!-- Dept Card -->
+                            <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 flex justify-between items-center shadow-sm">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-clock"></i></div>
+                                    <div>
+                                        <div class="font-semibold text-brand-dark text-sm">TSPCB</div>
+                                        <div class="text-xs text-slate-500">Pollution Control Board CFE</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-blue-600 bg-blue-100 px-2 py-1 rounded">Under Process</span>
+                            </div>
+                            
+                            <!-- Dept Card -->
+                            <div class="bg-slate-50 border border-slate-100 rounded-xl p-4 flex justify-between items-center hover:shadow-md transition-shadow">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-slate-200 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-hourglass-start"></i></div>
+                                    <div>
+                                        <div class="font-semibold text-slate-800 text-sm">Fire Services</div>
+                                        <div class="text-xs text-slate-500">NOC</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded">Awaiting Prev. Steps</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-slate-100 flex justify-end gap-3">
+                        <button class="px-4 py-2 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-print"></i> Print Status
+                        </button>
+                        <button class="px-4 py-2 text-sm font-semibold text-white bg-brand-primary hover:bg-blue-800 rounded-lg transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-envelope"></i> Contact Case Worker
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-6 text-center border-t border-white/10 mt-auto backdrop-blur-sm bg-black/20">
+        <p class="text-slate-400 text-xs tracking-wider uppercase font-medium">© 2026 Government of Telangana. Single Window System.</p>
+    </footer>
+
+</body>
+</html>

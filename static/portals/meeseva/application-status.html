@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Status | MeeSeva Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="/static/tailwindcss.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        tsPrimary: '#E85B2A',
+                        tsDark: '#1A1A2E',
+                        tsLight: '#F3F4F6',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+        }
+        .glass-panel-dark {
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(232, 91, 42, 0.3);
+            border-color: rgba(232, 91, 42, 0.5);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .shape-1 {
+            width: 500px;
+            height: 500px;
+            background: #E85B2A;
+            top: -100px;
+            left: -100px;
+            opacity: 0.4;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+
+        .shape-2 {
+            width: 600px;
+            height: 600px;
+            background: #4F46E5;
+            bottom: -200px;
+            right: -100px;
+            opacity: 0.3;
+            animation: float 10s ease-in-out infinite alternate-reverse;
+        }
+
+        .shape-3 {
+            width: 400px;
+            height: 400px;
+            background: #10B981;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.2;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3); 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.5); 
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            z-index: 10;
+        }
+        .step-line {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: calc(100% - 40px);
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            z-index: 0;
+        }
+        .step-active .step-circle {
+            background: #10B981;
+            color: white;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+        }
+        .step-completed .step-circle {
+            background: #10B981;
+            color: white;
+        }
+        .step-completed .step-line {
+            background: #10B981;
+        }
+        .step-pending .step-circle {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px dashed rgba(255,255,255,0.4);
+        }
+
+    </style>
+</head>
+<body class="text-white min-h-screen font-sans selection:bg-tsPrimary selection:text-white flex flex-col">
+
+    <!-- Background Dynamic Shapes -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="w-full z-50 transition-all duration-300 py-4 px-6 md:px-12" id="navbar">
+        <div class="max-w-7xl mx-auto glass-panel rounded-full px-6 py-3 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-4 hover:opacity-90 transition-opacity">
+                <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center p-1 shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/f7/Government_of_Telangana_Logo.png" alt="Telangana State Logo" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-xl md:text-2xl tracking-tight text-white leading-none">MeeSeva</h1>
+                    <p class="text-xs text-white/80 font-medium">Government of Telangana</p>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a href="index.html" class="text-white/90 hover:text-tsPrimary transition-colors relative group">
+                    Home
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-tsPrimary transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#" class="text-white/90 hover:text-tsPrimary transition-colors relative group">
+                    Services
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-tsPrimary transition-all group-hover:w-full"></span>
+                </a>
+                <a href="application-status.html" class="text-tsPrimary transition-colors relative group">
+                    Track Application
+                    <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-tsPrimary transition-all"></span>
+                </a>
+            </div>
+
+            <div class="flex gap-3">
+                <button class="hidden md:block glass-panel px-5 py-2 rounded-full font-medium hover:bg-white/20 transition-colors">
+                    Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col items-center justify-center px-6 py-12 w-full max-w-5xl mx-auto z-10">
+        <div class="w-full mb-10 text-center">
+            <h2 class="font-heading text-4xl md:text-5xl font-bold mb-4 drop-shadow-lg">
+                Track Application Status
+            </h2>
+            <p class="text-white/70 text-lg max-w-xl mx-auto">
+                Enter your application tracking number below to view the current status of your certificate or service request.
+            </p>
+        </div>
+
+        <div class="w-full glass-panel rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+            <!-- Decorative gradient blur -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-tsPrimary/10 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl -z-10"></div>
+
+            <div class="max-w-3xl mx-auto">
+                <form onsubmit="event.preventDefault(); showStatus();" class="flex flex-col md:flex-row gap-4 mb-12">
+                    <div class="relative flex-grow group">
+                        <div class="absolute inset-0 bg-tsPrimary/20 rounded-2xl blur-lg group-focus-within:blur-xl transition-all duration-300"></div>
+                        <div class="relative glass-panel rounded-2xl flex items-center shadow-inner h-full">
+                            <div class="px-4 text-white/50">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                            </div>
+                            <input id="trackingInput" type="text" placeholder="e.g. MS-2026-INC-8492" required class="w-full bg-transparent border-none outline-none py-4 pr-4 text-white placeholder-white/50 text-lg font-medium tracking-wide uppercase">
+                        </div>
+                    </div>
+                    <button type="submit" class="bg-gradient-to-r from-tsPrimary to-orange-500 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-orange-500/30 hover:shadow-orange-500/50 hover:-translate-y-1 transition-all md:w-auto w-full text-lg whitespace-nowrap">
+                        Track Now
+                    </button>
+                </form>
+
+                <!-- Status Results (Hidden by default) -->
+                <div id="statusResult" class="hidden opacity-0 transition-opacity duration-500 ease-in-out">
+                    <div class="glass-panel-dark rounded-2xl p-6 md:p-8 border-t-4 border-t-green-400 relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-32 h-32 bg-green-500/10 rounded-full blur-2xl"></div>
+                        
+                        <div class="flex justify-between items-start mb-10 flex-wrap gap-4 relative z-10">
+                            <div>
+                                <p class="text-sm text-white/60 mb-1">Application Type</p>
+                                <h3 class="font-heading text-xl md:text-2xl font-bold text-white">Income Certificate</h3>
+                            </div>
+                            <div class="text-left md:text-right">
+                                <p class="text-sm text-white/60 mb-1">Submission Date</p>
+                                <p class="font-medium text-white text-lg">12 Jun 2026</p>
+                            </div>
+                        </div>
+
+                        <!-- Tracking Stepper -->
+                        <div class="relative flex justify-between mb-10 overflow-x-auto pb-4 hide-scrollbar">
+                            <!-- Step 1 -->
+                            <div class="flex flex-col items-center relative w-1/4 min-w-[100px] step-completed">
+                                <div class="step-line"></div>
+                                <div class="step-circle mb-3">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                                <p class="text-xs md:text-sm font-medium text-center">Submitted</p>
+                                <p class="text-[10px] md:text-xs text-white/50 mt-1 whitespace-nowrap">12 Jun, 10:30 AM</p>
+                            </div>
+                            
+                            <!-- Step 2 -->
+                            <div class="flex flex-col items-center relative w-1/4 min-w-[100px] step-completed">
+                                <div class="step-line"></div>
+                                <div class="step-circle mb-3">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                                <p class="text-xs md:text-sm font-medium text-center">Verified</p>
+                                <p class="text-[10px] md:text-xs text-white/50 mt-1 whitespace-nowrap">13 Jun, 02:15 PM</p>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="flex flex-col items-center relative w-1/4 min-w-[100px] step-active">
+                                <div class="step-line"></div>
+                                <div class="step-circle mb-3 animate-pulse">
+                                    <span class="w-2.5 h-2.5 bg-white rounded-full"></span>
+                                </div>
+                                <p class="text-xs md:text-sm font-medium text-center text-green-400">Processing</p>
+                                <p class="text-[10px] md:text-xs text-white/50 mt-1 whitespace-nowrap">In Progress</p>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="flex flex-col items-center relative w-1/4 min-w-[100px] step-pending">
+                                <div class="step-circle mb-3">
+                                    <svg class="w-5 h-5 text-white/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                </div>
+                                <p class="text-xs md:text-sm font-medium text-center text-white/50">Approved</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-5 flex flex-col md:flex-row gap-4 items-start relative z-10">
+                            <div class="bg-blue-500/20 p-3 rounded-lg text-blue-400 shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-blue-400 mb-1.5 text-lg">Current Status: Under Mandal Revenue Officer Review</h4>
+                                <p class="text-sm md:text-base text-white/80 leading-relaxed">Your application has passed initial verification and is currently being reviewed by the MRO. Expected completion in 2-3 working days.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 glass-panel-dark relative z-10 w-full mt-auto">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 py-8 flex flex-col md:flex-row justify-between items-center text-xs text-white/40">
+            <p>&copy; 2026 Government of Telangana. All Rights Reserved.</p>
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+
+    <script>
+        function showStatus() {
+            const input = document.getElementById('trackingInput').value;
+            if(!input) return;
+            
+            const resultDiv = document.getElementById('statusResult');
+            resultDiv.classList.remove('hidden');
+            
+            // Trigger reflow to animate opacity
+            void resultDiv.offsetWidth;
+            
+            resultDiv.classList.remove('opacity-0');
+            resultDiv.classList.add('opacity-100');
+        }
+    </script>
+</body>
+</html>
